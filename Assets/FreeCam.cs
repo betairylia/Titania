@@ -52,6 +52,7 @@ public class FreeCam : MonoBehaviour
 
     private ICinemachineCamera cam;
     private CinemachineBrain brain;
+    private bool autoRotate = false;
     
     void Awake()
     {
@@ -113,15 +114,16 @@ public class FreeCam : MonoBehaviour
         {
             float newRotationX = transform.localEulerAngles.y + Input.GetAxis("Mouse X") * freeLookSensitivity;
             float newRotationY = transform.localEulerAngles.x - Input.GetAxis("Mouse Y") * freeLookSensitivity;
+            if(autoRotate) newRotationX += 20.0f * Time.deltaTime;
             transform.localEulerAngles = new Vector3(newRotationY, newRotationX, 0f);
         }
 
-        float axis = Input.GetAxis("Mouse ScrollWheel");
-        if (axis != 0)
-        {
-            var zoomSensitivity = fastMode ? this.fastZoomSensitivity : this.zoomSensitivity;
-            transform.position = transform.position + transform.forward * axis * zoomSensitivity;
-        }
+        // float axis = Input.GetAxis("Mouse ScrollWheel");
+        // if (axis != 0)
+        // {
+        //     var zoomSensitivity = fastMode ? this.fastZoomSensitivity : this.zoomSensitivity;
+        //     transform.position = transform.position + transform.forward * axis * zoomSensitivity;
+        // }
 
         if (Input.GetKeyDown(KeyCode.C))
         {
@@ -133,6 +135,11 @@ public class FreeCam : MonoBehaviour
             {
                 StartLooking();
             }
+        }
+
+        if (Input.GetKeyDown(KeyCode.O))
+        {
+            autoRotate = !autoRotate;
         }
     }
 

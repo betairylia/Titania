@@ -26,7 +26,7 @@ public class WorldUpdaterSample : MonoBehaviour
         
         public void Execute()
         {
-            Sector cloned = Sector.CloneNoRecord(sector, Allocator.Temp);
+            Sector cloned = Sector.CloneWithUndefinedDirtiness(sector, Allocator.Temp);
             var rng = new Unity.Mathematics.Random((uint)tick);
             
             for (int x = 1; x < 127; x++)

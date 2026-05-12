@@ -81,10 +81,10 @@ namespace Titania
                             {
                                 sector.SetBlock(x, y, z, IDBlocks.STONE);
                             }
-                            // else if (wy < 63)
-                            // {
-                            //     sector.SetBlock(x, y, z, IDBlocks.WATER);
-                            // }
+                            else if (wy < 63)
+                            {
+                                sector.SetBlock(x, y, z, IDBlocks.WATER);
+                            }
                         }
                     }
                 }
@@ -101,9 +101,6 @@ namespace Titania
         [ContextMenu("Initialize")]
         public void Initialize()
         {
-            Dispose();
-            throw new NotImplementedException();
-
             NativeList<JobHandle> fillWorldJobs = new NativeList<JobHandle>(Allocator.Temp);
 
             for (int i = 0; i < numSectors.x; i++)
@@ -115,17 +112,16 @@ namespace Titania
                         var secPos = new int3(i, k, j);
                         if (!Sectors.ContainsKey(secPos))
                         {
-                            var sec = Sector.New(Allocator.Persistent, 128);
-                            // sectors.Add(secPos, sec);
+                            AddEmptySectorAt(secPos);
                         }
 
-                        // var job = new FillWorldSectorJob()
-                        // {
-                        //     sectorPos = secPos,
-                        //     sector = sectors[secPos]
-                        // };
-                        //
-                        // fillWorldJobs.Add(job.Schedule());
+                        var job = new FillWorldSectorJob()
+                        {
+                            sectorPos = secPos,
+                            sector = Sectors[secPos]
+                        };
+                        
+                        fillWorldJobs.Add(job.Schedule());
                     }
                 }
             }
@@ -137,7 +133,7 @@ namespace Titania
             int totalBricks = 0;
             foreach (var kvp in Sectors)
             {
-                // totalBricks += sectors[kvp.Key].NonEmptyBrickCount;
+                totalBricks += kvp.Value.NonEmptyBrickCount;
             }
 
             Debug.Log($"Total: {totalBricks} Bricks ({totalBricks * 2 / 1024} MiB)");

@@ -14,8 +14,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Active: 1
   tracer: {fileID: 4807578003741378534, guid: 0a8898fad81af1f44a367cc11e23e37a, type: 3}
+  indirectPipelineShader: {fileID: 4800000, guid: 96cc1c6f5c8a4f8a98fd70a9d7d3ad4e, type: 3}
+  indirectATrousShader: {fileID: 4800000, guid: a60ea48abaf34144a879c32616e87010, type: 3}
   postProcessMaterialFlip: {fileID: 2100000, guid: 8840ef036211180419e16f4e18e1b94d, type: 2}
-  maximumAverageFrames: 0
+  maximumAverageFrames: 5
+  bounceCountOpaque: 2
+  bounceCountTransparent: 10
+  samplesPerPixel: 1
+  blueNoiseTexture: {fileID: 2800000, guid: deb148f9b4ff32a4483185b8d7ae5984, type: 3}
+  enableSkySun: 1
+  sunDiskRadiusRadians: 0.004363323
+  sunFlareRadiusRadians: 0.03490659
+  indirectDenoising:
+    mode: 2
+    separable15Tap:
+      radius: 7
+      distanceSigma: 10
+    aTrous:
+      iterations: 2
+      useFaceHash: 0
+      normalPower: 64
+      depthSigma: 0.25
+      relativeDepthSigma: 0.02
+      radianceSigma: 2
+  enableTemporalRadiance: 1
+  temporalRadianceCurrentFrameMinWeight: 0
+  temporalRadianceDepthRejection: 0
+  temporalRadianceDepthTolerance: 1
+  temporalRadianceRelativeDepthTolerance: 0.01
+  temporalRadianceNormalRejection: 0
+  temporalRadianceNormalThreshold: 0.85
+  temporalRadianceBilinearHistory: 0
+  debugView: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104,7 +134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f62c9c65cf3354c93be831c8bc075510, type: 3}
   m_Name: ScreenSpaceAmbientOcclusion
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ScreenSpaceAmbientOcclusion
-  m_Active: 1
+  m_Active: 0
   m_Settings:
     AOMethod: 0
     Downsample: 0
