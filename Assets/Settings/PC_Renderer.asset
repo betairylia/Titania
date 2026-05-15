@@ -17,31 +17,32 @@ MonoBehaviour:
   indirectPipelineShader: {fileID: 4800000, guid: 96cc1c6f5c8a4f8a98fd70a9d7d3ad4e, type: 3}
   indirectATrousShader: {fileID: 4800000, guid: a60ea48abaf34144a879c32616e87010, type: 3}
   postProcessMaterialFlip: {fileID: 2100000, guid: 8840ef036211180419e16f4e18e1b94d, type: 2}
-  maximumAverageFrames: 5
-  bounceCountOpaque: 2
-  bounceCountTransparent: 10
+  maximumAverageFrames: 10
+  buildAccelerationStructure: 1
+  bounceCountOpaque: 3
+  bounceCountTransparent: 5
   samplesPerPixel: 1
   blueNoiseTexture: {fileID: 2800000, guid: deb148f9b4ff32a4483185b8d7ae5984, type: 3}
-  enableSkySun: 1
+  enableSkySun: 0
   sunDiskRadiusRadians: 0.004363323
   sunFlareRadiusRadians: 0.03490659
   indirectDenoising:
-    mode: 2
+    mode: 0
     separable15Tap:
       radius: 7
-      distanceSigma: 10
+      distanceSigma: 18
     aTrous:
-      iterations: 2
+      iterations: 3
       useFaceHash: 0
       normalPower: 64
       depthSigma: 0.25
       relativeDepthSigma: 0.02
       radianceSigma: 2
-  enableTemporalRadiance: 1
+  enableTemporalRadiance: 0
   temporalRadianceCurrentFrameMinWeight: 0
-  temporalRadianceDepthRejection: 0
-  temporalRadianceDepthTolerance: 1
-  temporalRadianceRelativeDepthTolerance: 0.01
+  temporalRadianceDepthRejection: 1
+  temporalRadianceDepthTolerance: 5
+  temporalRadianceRelativeDepthTolerance: 0.05
   temporalRadianceNormalRejection: 0
   temporalRadianceNormalThreshold: 0.85
   temporalRadianceBilinearHistory: 0

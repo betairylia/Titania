@@ -48,7 +48,10 @@ public class HandBlockInventoryView : MonoBehaviour
         }
         else
         {
-            // TODO
+            int margin = (viewportSizePx - rowPx) / 2;
+            int middleId = (viewportSizePx / rowPx) / 2;
+            container.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, (location - (middleId)) * rowPx);
+            cursor.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -margin);
         }
     }
 }

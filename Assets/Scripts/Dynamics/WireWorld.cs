@@ -1,3 +1,4 @@
+using Titania;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
@@ -9,15 +10,10 @@ namespace Dynamics
 {
     public static class WireWorldStates
     {
-        public const ushort Empty = 0;
-        public const ushort Conductor = 20;
-        public const ushort ElectronHead = 65484;
-        public const ushort ElectronTail = 52478;
-
         public static readonly Block EmptyBlock = default;
-        public static readonly Block ConductorBlock = new Block(Conductor);
-        public static readonly Block ElectronHeadBlock = new Block(ElectronHead);
-        public static readonly Block ElectronTailBlock = new Block(ElectronTail);
+        public static readonly Block ConductorBlock = Blocks.CONDUCTOR;
+        public static readonly Block ElectronHeadBlock = Blocks.ELEC_HEAD;
+        public static readonly Block ElectronTailBlock = Blocks.ELEC_TAIL;
     }
 
     /// <summary>
@@ -96,22 +92,22 @@ namespace Dynamics
 
         private static Block NextState(ushort currentId, int3 blockPos, VoxelNeighborhoodReader readerHelper)
         {
-            if (currentId == WireWorldStates.Empty)
+            if (currentId == WireWorldStates.EmptyBlock.id)
             {
                 return WireWorldStates.EmptyBlock;
             }
 
-            if (currentId == WireWorldStates.ElectronHead)
+            if (currentId == WireWorldStates.ElectronHeadBlock.id)
             {
                 return WireWorldStates.ElectronTailBlock;
             }
 
-            if (currentId == WireWorldStates.ElectronTail)
+            if (currentId == WireWorldStates.ElectronTailBlock.id)
             {
                 return WireWorldStates.ConductorBlock;
             }
 
-            if (currentId != WireWorldStates.Conductor)
+            if (currentId != WireWorldStates.ConductorBlock.id)
             {
                 return new Block(currentId);
             }
@@ -129,7 +125,7 @@ namespace Dynamics
                         }
 
                         int3 neighborPos = blockPos + new int3(dx, dy, dz);
-                        if (readerHelper.GetBlock(neighborPos).id == WireWorldStates.ElectronHead)
+                        if (readerHelper.GetBlock(neighborPos).id == WireWorldStates.ElectronHeadBlock.id)
                         {
                             headNeighbors++;
                             if (headNeighbors > 2)

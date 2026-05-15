@@ -20,23 +20,27 @@ public class HandInventory : MonoBehaviour
 
     private void Start()
     {
-        AddItem(new HandItem()
+        availableItems.Clear();
+
+        foreach (BlockDefinition definition in BlockDefinitions.All)
         {
-            block = IDBlocks.STONE,
-            label = "Stone"
-        });
-        
-        AddItem(new HandItem()
+            AddItem(new HandItem
+            {
+                block = definition.Block,
+                label = definition.DisplayName
+            });
+        }
+
+        if (availableItems.Count > 0)
         {
-            block = IDBlocks.WATER,
-            label = "Water"
-        });
+            Navigate(0);
+        }
     }
 
     private void Update()
     {
         // Debug.Log(Input.mouseScrollDelta);
-        Navigate(Mathf.FloorToInt(Input.mouseScrollDelta.y / 1.0f));
+        Navigate(Mathf.FloorToInt(-Input.mouseScrollDelta.y / 1.0f));
     }
 
     public void AddItem(HandItem data)
@@ -47,9 +51,14 @@ public class HandInventory : MonoBehaviour
 
     public void Navigate(int dx)
     {
+        if (availableItems.Count == 0)
+        {
+            return;
+        }
+
         cursorPosition += dx;
         cursorPosition = ((cursorPosition % availableItems.Count) + availableItems.Count) % availableItems.Count;
-        
+
         view.MoveTo(cursorPosition);
         rayCaster.handblock = availableItems[cursorPosition].block.data;
     }

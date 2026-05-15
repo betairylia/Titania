@@ -79,3 +79,6 @@ NSight/
 .DS_Store
 mono_crash.*
 .idea/
+
+Assets/_Recovery/
+Assets/_Recovery.*
