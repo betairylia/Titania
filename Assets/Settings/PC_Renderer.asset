@@ -27,7 +27,7 @@ MonoBehaviour:
   sunDiskRadiusRadians: 0.004363323
   sunFlareRadiusRadians: 0.03490659
   indirectDenoising:
-    mode: 0
+    mode: 2
     separable15Tap:
       radius: 7
       distanceSigma: 18
@@ -38,9 +38,9 @@ MonoBehaviour:
       depthSigma: 0.25
       relativeDepthSigma: 0.02
       radianceSigma: 2
-  enableTemporalRadiance: 0
+  enableTemporalRadiance: 1
   temporalRadianceCurrentFrameMinWeight: 0
-  temporalRadianceDepthRejection: 1
+  temporalRadianceDepthRejection: 0
   temporalRadianceDepthTolerance: 5
   temporalRadianceRelativeDepthTolerance: 0.05
   temporalRadianceNormalRejection: 0

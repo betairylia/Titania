@@ -264,7 +264,6 @@ namespace Titania.Editor
             builder.AppendLine("        public readonly string Name;");
             builder.AppendLine("        public readonly string DisplayName;");
             builder.AppendLine("        public readonly ushort Id;");
-            builder.AppendLine("        public readonly uint Data;");
             builder.AppendLine("        public readonly Block Block;");
             builder.AppendLine("        public readonly BlockAppearance Appearance;");
             builder.AppendLine();
@@ -277,8 +276,7 @@ namespace Titania.Editor
             builder.AppendLine("            Name = name;");
             builder.AppendLine("            DisplayName = displayName;");
             builder.AppendLine("            Id = id;");
-            builder.AppendLine("            Data = (uint)id << 16;");
-            builder.AppendLine("            Block = new Block { data = Data };");
+            builder.AppendLine("            Block = new Block(id);");
             builder.AppendLine("            Appearance = appearance;");
             builder.AppendLine("        }");
             builder.AppendLine("    }");
@@ -287,7 +285,7 @@ namespace Titania.Editor
             builder.AppendLine("    {");
             foreach (BlockDefinitionRow block in blocks)
             {
-                builder.AppendLine($"        public static readonly Block {block.Name} = new Block {{ data = {block.Data}U }};");
+                builder.AppendLine($"        public static readonly Block {block.Name} = new Block({block.Id});");
             }
             builder.AppendLine("    }");
             builder.AppendLine();
@@ -633,7 +631,6 @@ namespace Titania.Editor
             public bool IsOpaque => (Id & 0x8000) != 0;
             public int OpaqueIndex => Id - 0x8000;
             public int TransparentIndex => Id & 0x01FF;
-            public uint Data => (uint)Id << 16;
         }
 
         private readonly struct MaterialDefinition

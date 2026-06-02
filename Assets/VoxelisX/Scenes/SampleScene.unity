@@ -276,7 +276,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 222511518}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
   m_Name: 
@@ -340,7 +340,7 @@ GameObject:
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
   - component: {fileID: 330585548}
-  - component: {fileID: 330585549}
+  - component: {fileID: 330585551}
   - component: {fileID: 330585550}
   m_Layer: 0
   m_Name: Main Camera
@@ -416,8 +416,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.03315951, y: -0.61029994, z: -0.025582358, w: -0.7910626}
-  m_LocalPosition: {x: 833.09564, y: 62.21909, z: 353.72598}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 10, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -484,24 +484,6 @@ MonoBehaviour:
   freeLookSensitivity: 3
   zoomSensitivity: 10
   fastZoomSensitivity: 50
---- !u!114 &330585549
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f43a0a7aa034a644998c89b770d6fcc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pointed: {fileID: 677507417}
-  targetWorld: {fileID: 1323362755}
-  handblock: 4291559424
-  maxDistance: 20
-  placeContinuously: 0
-  autoTick: 0
 --- !u!114 &330585550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -534,6 +516,24 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!114 &330585551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 862e2f2dff5044d5b83f06ff537e459f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.TitaniaRayCast
+  pointed: {fileID: 677507417}
+  targetWorld: {fileID: 1323362755}
+  handblock: 0
+  maxDistance: 20
+  placeContinuously: 0
+  autoTick: 0
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -560,14 +560,14 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 410087039}
   m_Enabled: 1
-  serializedVersion: 11
+  serializedVersion: 12
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 2.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
-  m_CookieSize: 10
+  m_CookieSize2D: {x: 10, y: 10}
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
@@ -1616,9 +1616,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _persistentGuid: 
   numSectors:
-    x: 6
-    y: 6
-    z: 6
+    x: 8
+    y: 8
+    z: 8
   CorruptionTick: 0
 --- !u!4 &1096133962
 Transform:
@@ -1672,7 +1672,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1161193842
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2199,7 +2199,7 @@ MonoBehaviour:
   - {fileID: 174666787}
   - {fileID: 904656434}
   staticBodies:
-  - {fileID: 1417524163}
+  - {fileID: 2093278297}
   AxisOfRotation: {x: 1, y: 0, z: 0}
   TargetAngularVelocity: 90
   RotatingDynamicObjectID: 0
@@ -2217,16 +2217,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelisXWorld
   entities: []
   physicsWorld: {fileID: 1323362754}
-  rayCaster: {fileID: 330585549}
+  rayCaster: {fileID: 330585551}
   rayTracedRenderer: {fileID: 1323362753}
   meshingRenderer: {fileID: 1323362756}
-  targetTPS: 100
+  targetTPS: 50
   slowmo: 5
   alienSpatialCellSize: 64
   alienMotionDirtyMask: 1
   alienDirtyHaloVoxels: 1
-  alienMotionDirtyThreshold: 0
-  freeze: 1
+  freeze: 0
   isFirst: 1
   saveLoadPath: F:/RP_Games/VoxelisX-screenshots/World/voxelisx-world.vxw
 --- !u!114 &1323362756
@@ -2474,7 +2473,7 @@ MonoBehaviour:
   jumpHeight: 0.4
   cameraTransform: {fileID: 780538860}
   hand: {x: 1, y: 1, z: 0}
-  raycast: {fileID: 330585549}
+  raycast: {fileID: 0}
 --- !u!1 &1417524158
 GameObject:
   m_ObjectHideFlags: 0
@@ -2560,7 +2559,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1417524158}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
@@ -2586,7 +2585,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1417524158}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
@@ -3142,6 +3141,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1740090252
 MeshFilter:
@@ -3269,7 +3269,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1983184929
 Transform:
   m_ObjectHideFlags: 0
@@ -3308,13 +3308,14 @@ GameObject:
   - component: {fileID: 2093278294}
   - component: {fileID: 2093278295}
   - component: {fileID: 2093278296}
+  - component: {fileID: 2093278297}
   m_Layer: 0
   m_Name: TestWorld
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2093278292
 Transform:
   m_ObjectHideFlags: 0
@@ -3343,7 +3344,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _persistentGuid: 
-  numSectors: {x: 4, y: 2, z: 4}
+  numSectors: {x: 16, y: 2, z: 16}
 --- !u!114 &2093278294
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3401,6 +3402,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &2093278297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093278290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  physicsEnabled: 0
+  isStatic: 1
 --- !u!1 &2123379487
 GameObject:
   m_ObjectHideFlags: 0
@@ -3863,7 +3878,7 @@ PrefabInstance:
     - target: {fileID: 4674052632887694381, guid: c2bc19146367c68468c23b4ddd334085, type: 3}
       propertyPath: rayCaster
       value: 
-      objectReference: {fileID: 330585549}
+      objectReference: {fileID: 330585551}
     - target: {fileID: 4733850642627673939, guid: c2bc19146367c68468c23b4ddd334085, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

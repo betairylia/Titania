@@ -37,7 +37,8 @@ public class WorldUpdaterSample : MonoBehaviour
                     {
                         var b = cloned.GetBlock(x, y, z);
 
-                        if (b == TemporaryBlocks.LIGHT)
+                        // if (b == TemporaryBlocks.LIGHT)
+                        if (false)
                         {
                             sector.SetBlock(x, y, z, new Block((ushort)(b.id + 1)));
                         }
@@ -45,8 +46,9 @@ public class WorldUpdaterSample : MonoBehaviour
                         int r = rng.NextInt(4);
                         // int r = 0;
                         
-                        if (b == TemporaryBlocks.SAND)
+                        // if (b == TemporaryBlocks.SAND)
                         // if (b != Block.Empty)
+                        if (false)
                         {
                             for (int offi = 0; offi < offsetsPowder.Length; offi++)
                             {
@@ -66,7 +68,8 @@ public class WorldUpdaterSample : MonoBehaviour
                                 }
                             }
                         }
-                        else if (b == TemporaryBlocks.WATER)
+                        // else if (b == TemporaryBlocks.WATER)
+                        else
                         {
                             for (int offi = 0; offi < offsetsLiquid.Length; offi++)
                             {
