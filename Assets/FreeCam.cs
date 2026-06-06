@@ -50,6 +50,8 @@ public class FreeCam : MonoBehaviour
     /// </summary>
     private bool looking = false;
 
+    public GameObject instantiatingPrefab;
+
     private ICinemachineCamera cam;
     private CinemachineBrain brain;
     private bool autoRotate = false;
@@ -108,6 +110,12 @@ public class FreeCam : MonoBehaviour
         if (Input.GetKey(KeyCode.F) || Input.GetKey(KeyCode.PageDown))
         {
             transform.position = transform.position + (-Vector3.up * movementSpeed * Time.deltaTime);
+        }
+
+        if (Input.GetKeyDown(KeyCode.U))
+        {
+            var go = GameObject.Instantiate(instantiatingPrefab, transform.position, transform.rotation, null);
+            go.SetActive(true);
         }
 
         if (looking)
