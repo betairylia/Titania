@@ -32,20 +32,21 @@ MonoBehaviour:
       radius: 7
       distanceSigma: 18
     aTrous:
-      iterations: 3
+      iterations: 4
       useFaceHash: 0
+      jitterTaps: 1
       normalPower: 64
-      depthSigma: 0.25
-      relativeDepthSigma: 0.02
-      radianceSigma: 2
+      depthSigma: 1
+      relativeDepthSigma: 0.01
+      radianceSigma: 4
   enableTemporalRadiance: 1
-  temporalRadianceCurrentFrameMinWeight: 0
+  temporalRadianceCurrentFrameMinWeight: 0.03
   temporalRadianceDepthRejection: 1
-  temporalRadianceDepthTolerance: 5
-  temporalRadianceRelativeDepthTolerance: 0.05
-  temporalRadianceNormalRejection: 0
+  temporalRadianceDepthTolerance: 0.05
+  temporalRadianceRelativeDepthTolerance: 0.02
+  temporalRadianceNormalRejection: 1
   temporalRadianceNormalThreshold: 0.85
-  temporalRadianceBilinearHistory: 0
+  temporalRadianceBilinearHistory: 1
   debugView: 0
 --- !u!114 &11400000
 MonoBehaviour:
