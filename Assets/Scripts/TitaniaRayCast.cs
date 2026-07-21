@@ -5,15 +5,105 @@ using VoxelisX;
 
 namespace DefaultNamespace
 {
+    public enum VoxelInteractionTool
+    {
+        BreakPlace,
+        FreezeMove
+    }
+
     public class TitaniaRayCast : VoxelRayCast
     {
+        [Header("Voxel Interaction")]
+        [SerializeField] private VoxelInteractionTool interactionTool = VoxelInteractionTool.BreakPlace;
+
+        [Tooltip("The main world entity. It cannot be unfrozen or dragged.")]
+        [SerializeField] private VoxelEntity protectedWorldEntity;
+
+        [Tooltip("Closest distance at which a grabbed voxel body can be held.")]
+        [SerializeField, Min(0.0f)] private float minimumDragDistance = 1.0f;
+
+        [Tooltip("Farthest distance at which a grabbed voxel body can be held.")]
+        [SerializeField, Min(0.0f)] private float maximumDragDistance = 40.0f;
+
+        [Tooltip("Acceleration toward the held point per unit of positional error.")]
+        [SerializeField, Min(0.0f)] private float dragSpring = 80.0f;
+
+        [Tooltip("Acceleration opposing motion at the grabbed point.")]
+        [SerializeField, Min(0.0f)] private float dragDamping = 18.0f;
+
+        [Tooltip("Caps drag acceleration to keep the physics solver stable.")]
+        [SerializeField, Min(0.0f)] private float maximumDragAcceleration = 250.0f;
+
+        private VoxelBody draggedBody;
+        private VoxelEntity draggedEntity;
+        private bool draggedBodyWasStatic;
+        private Vector3 dragAnchorLocal;
+        private float dragDistance;
+
+        public VoxelInteractionTool InteractionTool => interactionTool;
+        public bool IsDragging => draggedBody != null;
+
+        private void Start()
+        {
+            if (protectedWorldEntity == null)
+            {
+                Debug.LogWarning(
+                    "Assign the main world VoxelEntity to Protected World Entity before using Freeze-Move.",
+                    this);
+            }
+        }
+
+        private void Update()
+        {
+            if (draggedBody == null)
+            {
+                return;
+            }
+
+            if (!Input.GetMouseButton(1))
+            {
+                EndDrag();
+                return;
+            }
+
+            ApplyDragForce();
+        }
+
+        private void OnDisable()
+        {
+            EndDrag();
+        }
+
+        public void SelectInteractionTool(VoxelInteractionTool tool)
+        {
+            if (interactionTool == tool)
+            {
+                return;
+            }
+
+            EndDrag();
+            interactionTool = tool;
+        }
+
         protected override void HandleLeftClick()
         {
+            if (interactionTool == VoxelInteractionTool.FreezeMove)
+            {
+                ToggleFreeze(hitTarget);
+                return;
+            }
+
             hitTarget.SetBlock(hit, Block.Empty);
         }
 
         protected override void HandleRightClick()
         {
+            if (interactionTool == VoxelInteractionTool.FreezeMove)
+            {
+                BeginDrag(hitTarget);
+                return;
+            }
+
             int3 placePosition = hit + hitNormal;
             Block block = new Block(handblock);
             Meta meta = new Meta { data = 0x1532 };
@@ -49,6 +139,174 @@ namespace DefaultNamespace
             obj.AddComponent<VoxelBody>();
             obj.SetActive(true);
             return entity;
+        }
+
+        private void ToggleFreeze(VoxelEntity entity)
+        {
+            if (!TryGetInteractiveBody(entity, out VoxelBody body))
+            {
+                return;
+            }
+
+            if (body == draggedBody)
+            {
+                EndDrag();
+            }
+
+            bool willBeStatic = !body.isStatic;
+            if (!willBeStatic && IsProtectedWorld(entity))
+            {
+                Debug.Log("The protected world entity cannot be unfrozen.", entity);
+                return;
+            }
+
+            if (willBeStatic)
+            {
+                StopBodyMotion(body);
+            }
+
+            body.isStatic = willBeStatic;
+            Debug.Log($"{entity.name} is now {(willBeStatic ? "frozen" : "moving")}.", entity);
+        }
+
+        private void BeginDrag(VoxelEntity entity)
+        {
+            if (draggedBody != null || !TryGetInteractiveBody(entity, out VoxelBody body))
+            {
+                return;
+            }
+
+            if (IsProtectedWorld(entity))
+            {
+                Debug.Log("The protected world entity cannot be dragged.", entity);
+                return;
+            }
+
+            draggedBody = body;
+            draggedEntity = entity;
+            draggedBodyWasStatic = body.isStatic;
+
+            Vector3 localFaceCenter = new Vector3(
+                hit.x + 0.5f + hitNormal.x * 0.5f,
+                hit.y + 0.5f + hitNormal.y * 0.5f,
+                hit.z + 0.5f + hitNormal.z * 0.5f);
+            Vector3 faceCenterWorld = entity.transform.TransformPoint(localFaceCenter);
+            Ray cameraRay = CenterCameraRay();
+
+            dragAnchorLocal = entity.transform.InverseTransformPoint(faceCenterWorld);
+            dragDistance = Vector3.Dot(faceCenterWorld - cameraRay.origin, cameraRay.direction);
+            dragDistance = Mathf.Clamp(
+                dragDistance,
+                minimumDragDistance,
+                Mathf.Max(minimumDragDistance, maximumDragDistance));
+
+            // Static bodies do not consume force commands. Make a frozen body dynamic only
+            // for the duration of the grab, then restore its prior state in EndDrag.
+            if (draggedBodyWasStatic)
+            {
+                body.isStatic = false;
+            }
+
+            ApplyDragForce();
+        }
+
+        private void ApplyDragForce()
+        {
+            if (draggedBody == null || draggedEntity == null)
+            {
+                EndDrag();
+                return;
+            }
+
+            Ray cameraRay = CenterCameraRay();
+            Vector3 targetAnchorWorld = cameraRay.GetPoint(dragDistance);
+            Vector3 currentAnchorWorld = draggedEntity.transform.TransformPoint(dragAnchorLocal);
+            Vector3 anchorVelocity = GetPointVelocity(draggedBody, draggedEntity, currentAnchorWorld);
+            Vector3 acceleration =
+                (targetAnchorWorld - currentAnchorWorld) * dragSpring -
+                anchorVelocity * dragDamping;
+
+            if (maximumDragAcceleration > 0.0f)
+            {
+                acceleration = Vector3.ClampMagnitude(acceleration, maximumDragAcceleration);
+            }
+
+            draggedBody.AddForceAtPosition(
+                acceleration,
+                currentAnchorWorld,
+                VoxelBodyForceMode.Acceleration);
+        }
+
+        private void EndDrag()
+        {
+            if (draggedBody != null)
+            {
+                if (draggedBodyWasStatic)
+                {
+                    StopBodyMotion(draggedBody);
+                    draggedBody.isStatic = true;
+                }
+            }
+
+            draggedBody = null;
+            draggedEntity = null;
+        }
+
+        private bool TryGetInteractiveBody(VoxelEntity entity, out VoxelBody body)
+        {
+            if (entity != null && entity.TryGetComponent(out body) && body.enabled)
+            {
+                return true;
+            }
+
+            body = null;
+            Debug.Log("The targeted voxel entity does not have an enabled VoxelBody.", entity);
+            return false;
+        }
+
+        private bool IsProtectedWorld(VoxelEntity entity)
+        {
+            return protectedWorldEntity != null && entity == protectedWorldEntity;
+        }
+
+        private Ray CenterCameraRay()
+        {
+            return mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0.0f));
+        }
+
+        private static Vector3 GetPointVelocity(
+            VoxelBody body,
+            VoxelEntity entity,
+            Vector3 pointWorld)
+        {
+            VoxelBodyData data = body.GetDataCopy();
+            Vector3 linearVelocity = new Vector3(
+                data.motionVelocity.LinearVelocity.x,
+                data.motionVelocity.LinearVelocity.y,
+                data.motionVelocity.LinearVelocity.z);
+            Vector3 angularVelocityLocal = new Vector3(
+                data.motionVelocity.AngularVelocity.x,
+                data.motionVelocity.AngularVelocity.y,
+                data.motionVelocity.AngularVelocity.z);
+            Vector3 angularVelocityWorld = entity.transform.rotation * angularVelocityLocal;
+            Vector3 centerOfMassWorld = entity.transform.TransformPoint(new Vector3(
+                data.massProperties.centerOfMass.x,
+                data.massProperties.centerOfMass.y,
+                data.massProperties.centerOfMass.z));
+
+            return linearVelocity + Vector3.Cross(
+                angularVelocityWorld,
+                pointWorld - centerOfMassWorld);
+        }
+
+        private static void StopBodyMotion(VoxelBody body)
+        {
+            VoxelBodyData data = body.GetDataCopy();
+            Unity.Physics.MotionVelocity velocity = data.motionVelocity;
+            velocity.LinearVelocity = float3.zero;
+            velocity.AngularVelocity = float3.zero;
+            data.motionVelocity = velocity;
+            body.CopyDataFrom(data);
         }
 
         protected override void HandleMiddleClick()

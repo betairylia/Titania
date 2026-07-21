@@ -7,14 +7,21 @@ public class HandBlockInventoryEntryView : MonoBehaviour
 {
     [SerializeField] private TMPro.TextMeshProUGUI label;
     [SerializeField] private Image icon;
-    
+
     public void Set(HandInventory.HandItem itemData)
     {
-        label.text = itemData.label;
-        icon.color = Color.magenta;
+        Color color = Color.magenta;
         if (BlockDefinitions.TryGet(itemData.block, out var def))
         {
-            icon.color = def.Appearance.Albedo;
+            color = def.Appearance.Albedo;
         }
+
+        Set(itemData.label, color);
+    }
+
+    public void Set(string itemLabel, Color itemColor)
+    {
+        label.text = itemLabel;
+        icon.color = itemColor;
     }
 }
