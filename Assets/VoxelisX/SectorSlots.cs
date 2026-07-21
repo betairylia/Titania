@@ -30,7 +30,8 @@ namespace VoxelisX
         public enum TitaniaSectorSlots
         {
             Block = 0,
-            Meta = 1,
+            PhysicsInfo = 1,
+            Meta = 2,
         }
         
         [MethodImpl(MethodImplOptions.AggressiveInlining)]

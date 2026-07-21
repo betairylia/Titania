@@ -1094,7 +1094,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &796669354
 Transform:
   m_ObjectHideFlags: 0
@@ -2170,13 +2170,14 @@ MonoBehaviour:
   meshingRenderer: {fileID: 1323362756}
   targetTPS: 100
   slowmo: 5
-  doAlienPropagation: 0
+  doAlienPropagation: 1
   alienSpatialCellSize: 64
   alienMotionDirtyMask: 1
   alienDirtyHaloVoxels: 1
   freeze: 0
   isFirst: 1
-  saveLoadPath: F:/RP_Games/VoxelisX-screenshots/World/voxelisx-world.vxw
+  autoLoadOnStart: 0
+  saveLoadPath: F:/RP_Games/VoxelisX-screenshots/World/voxelisx-world-physics-debug.vxw
 --- !u!114 &1323362756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3157,7 +3158,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1983184929
 Transform:
   m_ObjectHideFlags: 0
