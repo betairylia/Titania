@@ -48,6 +48,11 @@ public sealed class VoxelInteractionToolInventory : MonoBehaviour
 
     private void Update()
     {
+        if (DevConsole.IsOpen)
+        {
+            return; // console is capturing keyboard input
+        }
+
         if (toggleKey != KeyCode.None && Input.GetKeyDown(toggleKey))
         {
             Navigate(1);

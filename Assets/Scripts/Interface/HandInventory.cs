@@ -39,6 +39,11 @@ public class HandInventory : MonoBehaviour
 
     private void Update()
     {
+        if (DevConsole.IsOpen)
+        {
+            return; // console is capturing input
+        }
+
         // Debug.Log(Input.mouseScrollDelta);
         Navigate(Mathf.FloorToInt(-Input.mouseScrollDelta.y / 1.0f));
     }

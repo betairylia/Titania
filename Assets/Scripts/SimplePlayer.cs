@@ -29,6 +29,11 @@ public class SimplePlayer : MonoBehaviour
     
     void Update()
     {
+        if (DevConsole.IsOpen)
+        {
+            return; // console is capturing keyboard input
+        }
+
         // Update handblock
         Block b;
         b.data = raycast.handblock;

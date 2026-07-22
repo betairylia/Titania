@@ -64,11 +64,16 @@ public class FreeCam : MonoBehaviour
 
     void Update()
     {
+        if (DevConsole.IsOpen)
+        {
+            return; // console is capturing keyboard input
+        }
+
         if (cam != null && brain.ActiveVirtualCamera != cam)
         {
             return;
         }
-        
+
         var fastMode = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
         var movementSpeed = fastMode ? this.fastMovementSpeed : this.movementSpeed;
 

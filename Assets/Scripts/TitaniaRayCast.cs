@@ -55,6 +55,12 @@ namespace DefaultNamespace
 
         private void Update()
         {
+            if (DevConsole.IsOpen)
+            {
+                EndDrag(); // don't keep dragging while the console has focus
+                return;
+            }
+
             if (draggedBody == null)
             {
                 return;
@@ -87,6 +93,11 @@ namespace DefaultNamespace
 
         protected override void HandleLeftClick()
         {
+            if (DevConsole.IsOpen)
+            {
+                return;
+            }
+
             if (interactionTool == VoxelInteractionTool.FreezeMove)
             {
                 ToggleFreeze(hitTarget);
@@ -98,6 +109,11 @@ namespace DefaultNamespace
 
         protected override void HandleRightClick()
         {
+            if (DevConsole.IsOpen)
+            {
+                return;
+            }
+
             if (interactionTool == VoxelInteractionTool.FreezeMove)
             {
                 BeginDrag(hitTarget);
@@ -311,6 +327,11 @@ namespace DefaultNamespace
 
         protected override void HandleMiddleClick()
         {
+            if (DevConsole.IsOpen)
+            {
+                return;
+            }
+
             Block block = hitTarget.GetBlock(hit);
             handblock = block.data;
             Debug.Log($"Picked block: {block.data} | meta: {hitTarget.GetMeta(hit).data}");
