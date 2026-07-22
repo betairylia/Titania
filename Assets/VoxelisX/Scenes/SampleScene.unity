@@ -2177,14 +2177,14 @@ MonoBehaviour:
   meshingRenderer: {fileID: 1323362756}
   targetTPS: 100
   slowmo: 5
-  doAlienPropagation: 1
+  doAlienPropagation: 0
   alienSpatialCellSize: 64
   alienMotionDirtyMask: 1
   alienDirtyHaloVoxels: 1
   freeze: 0
   isFirst: 1
-  autoLoadOnStart: 0
-  saveLoadPath: F:/RP_Games/VoxelisX-screenshots/World/voxelisx-world-physics-debug.vxw
+  autoLoadOnStart: 1
+  saveLoadPath: F:/RP_Games/VoxelisX-screenshots/World/voxelisx-world-physics-pressure-test-v4.vxw
 --- !u!114 &1323362756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2237,7 +2237,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ff74003d9f2400485d992eb64b0d6f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.Simulation.VoxelisXPhysicsWorld
-  enableContactDebugLogging: 1
+  enableContactDebugLogging: 0
   contactDebugSpikeSpeedDelta: 1
   contactDebugForceFrames: 0
   gravity: {x: 0, y: -9.81, z: 0}
@@ -2477,7 +2477,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1417524160
 MonoBehaviour:
   m_ObjectHideFlags: 0

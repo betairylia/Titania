@@ -34,24 +34,24 @@ namespace Dynamics
         {
         }
 
-        private List<VoxelCollisionSolver.ContactPoint> contacts = new();
+        // private List<VoxelCollisionSolver.ContactPoint> contacts = new();
         
-        private void FixedUpdate()
-        {
-            var nativeBuf = new NativeList<VoxelCollisionSolver.ContactPoint>(Allocator.TempJob);
+        // private void FixedUpdate()
+        // {
+        //     var nativeBuf = new NativeList<VoxelCollisionSolver.ContactPoint>(Allocator.TempJob);
             
-            // Collision test
-            for (int i = 0; i < world.AllEntities.Count; i++)
-            {
-                var entity = world.AllEntities[i]; 
-                for (int j = i+1; j < world.AllEntities.Count; j++)
-                {
-                    var otherEntity = world.AllEntities[j];
-                    // entity.TestCollision(otherEntity, contacts, nativeBuf);
-                }
-            }
+        //     // Collision test
+        //     for (int i = 0; i < world.AllEntities.Count; i++)
+        //     {
+        //         var entity = world.AllEntities[i]; 
+        //         for (int j = i+1; j < world.AllEntities.Count; j++)
+        //         {
+        //             var otherEntity = world.AllEntities[j];
+        //             // entity.TestCollision(otherEntity, contacts, nativeBuf);
+        //         }
+        //     }
 
-            nativeBuf.Dispose();
-        }
+        //     nativeBuf.Dispose();
+        // }
     }
 }
