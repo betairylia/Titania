@@ -2183,7 +2183,7 @@ MonoBehaviour:
   alienDirtyHaloVoxels: 1
   freeze: 0
   isFirst: 1
-  autoLoadOnStart: 1
+  autoLoadOnStart: 0
   saveLoadPath: F:/RP_Games/VoxelisX-screenshots/World/voxelisx-world-physics-pressure-test-v4.vxw
 --- !u!114 &1323362756
 MonoBehaviour:
@@ -2477,7 +2477,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1417524160
 MonoBehaviour:
   m_ObjectHideFlags: 0
