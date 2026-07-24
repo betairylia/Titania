@@ -149,6 +149,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   doTick: 1
+  motorImpulse: 5
+  debugMotor: 0
 --- !u!4 &101197919
 Transform:
   m_ObjectHideFlags: 0
@@ -251,6 +253,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  isProtected: 0
 --- !u!1 &222511518
 GameObject:
   m_ObjectHideFlags: 0
@@ -785,6 +788,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isProtected: 0
 --- !u!114 &418377516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1169,6 +1173,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  isProtected: 0
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1305,6 +1310,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  isProtected: 0
 --- !u!1 &904656432
 GameObject:
   m_ObjectHideFlags: 0
@@ -1392,6 +1398,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  isProtected: 0
 --- !u!1 &912271788
 GameObject:
   m_ObjectHideFlags: 0
@@ -1598,6 +1605,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3bbac7d361946edaa4754b3a65205d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isProtected: 0
   numSectors:
     x: 8
     y: 8
@@ -1709,6 +1717,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  isProtected: 0
 --- !u!4 &1161193846
 Transform:
   m_ObjectHideFlags: 0
@@ -1799,6 +1808,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  isProtected: 0
 --- !u!114 &1229203755
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2016,6 +2026,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isProtected: 0
 --- !u!1 &1318984025
 GameObject:
   m_ObjectHideFlags: 0
@@ -2103,6 +2114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  isProtected: 0
 --- !u!1 &1323362751
 GameObject:
   m_ObjectHideFlags: 0
@@ -2241,6 +2253,8 @@ MonoBehaviour:
   contactDebugSpikeSpeedDelta: 1
   contactDebugForceFrames: 0
   gravity: {x: 0, y: -9.81, z: 0}
+  linearAirFriction: 0.05
+  angularAirFriction: 0.05
   substepCount: 1
   solverIterationCount: 4
   maxDynamicDepenetrationVelocity: 10
@@ -2338,6 +2352,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  isProtected: 0
 --- !u!1 &1413039592
 GameObject:
   m_ObjectHideFlags: 0
@@ -2384,6 +2399,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isProtected: 0
 --- !u!4 &1413039596
 Transform:
   m_ObjectHideFlags: 0
@@ -2477,7 +2493,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1417524160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2503,6 +2519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  isProtected: 0
 --- !u!4 &1417524162
 Transform:
   m_ObjectHideFlags: 0
@@ -2671,6 +2688,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  isProtected: 0
 --- !u!1 &1513280953
 GameObject:
   m_ObjectHideFlags: 0
@@ -2917,6 +2935,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isProtected: 0
 --- !u!4 &1638671887
 Transform:
   m_ObjectHideFlags: 0
@@ -2991,6 +3010,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  isProtected: 0
 --- !u!4 &1693632875
 Transform:
   m_ObjectHideFlags: 0
@@ -3211,7 +3231,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2093278292
 Transform:
   m_ObjectHideFlags: 0
@@ -3239,6 +3259,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ca9afce25f0455eb669557ea3fc8b54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isProtected: 0
   numSectors: {x: 16, y: 2, z: 16}
 --- !u!114 &2093278294
 MonoBehaviour:

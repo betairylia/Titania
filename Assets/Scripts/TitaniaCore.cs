@@ -17,21 +17,45 @@ namespace Dynamics
         // private VoxelRayCast rayCaster;
 
         [SerializeField] private bool doTick = false;
-        
+
+        [Header("Motor Wires")]
+        [Tooltip("Impulse magnitude applied to a body per motor-wire voxel each time current arrives " +
+                 "(rising edge). Keep it small; net thrust scales with how many motor voxels fire.")]
+        [SerializeField, UnityEngine.Min(0f)] private float motorImpulse = 0.02f;
+
+        [Tooltip("Logs per-tick motor-wire diagnostics (how many fired, how many were applied, and why " +
+                 "any were dropped). Use this to confirm motors are firing.")]
+        [SerializeField] private bool debugMotor;
+
+        private WireWorld wireWorld;
+
         void Start()
         {
             world = (VoxelisXWorld)(VoxelisXWorld.instance);
             // renderer = FindFirstObjectByType<VoxelisXRenderer>();
             // meshingRenderer = FindFirstObjectByType<VoxelMeshRendererComponent>();
             // rayCaster = FindFirstObjectByType<VoxelRayCast>();
-            
-            world.automataStage.RegisterHook(new WireWorld());
+
+            wireWorld = new WireWorld(world, motorImpulse);
+            world.automataStage.RegisterHook(wireWorld);
         }
-        
+
         // TODO: FIXME: Implement proper input handling and change ticking to FixedUpdate
         // public void FixedUpdate()
         public void Update()
         {
+            // Keep the motor settings live-tunable from the inspector while playing.
+            if (wireWorld != null)
+            {
+                wireWorld.MotorImpulse = motorImpulse;
+                wireWorld.DebugMotor = debugMotor;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            wireWorld?.Dispose();
+            wireWorld = null;
         }
 
         // private List<VoxelCollisionSolver.ContactPoint> contacts = new();

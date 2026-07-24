@@ -16,7 +16,9 @@ namespace DefaultNamespace
         [Header("Voxel Interaction")]
         [SerializeField] private VoxelInteractionTool interactionTool = VoxelInteractionTool.BreakPlace;
 
-        [Tooltip("The main world entity. It cannot be unfrozen or dragged.")]
+        [Tooltip("Optional authoring convenience: the main world entity. On Start its VoxelEntity.IsProtected " +
+                 "flag is set true, which is what actually protects it (and persists through save/load). " +
+                 "Protection is keyed by the per-entity flag, not this reference, so it survives a /load.")]
         [SerializeField] private VoxelEntity protectedWorldEntity;
 
         [Tooltip("Closest distance at which a grabbed voxel body can be held.")]
@@ -45,11 +47,13 @@ namespace DefaultNamespace
 
         private void Start()
         {
-            if (protectedWorldEntity == null)
+            // Seed the persistent per-entity flag from the (optional) scene reference. After this,
+            // protection is driven entirely by VoxelEntity.IsProtected, which is saved into the .vxw
+            // and restored on load — so the protected world stays protected across a save/load cycle
+            // even though loading spawns brand-new GameObjects that this reference can't point at.
+            if (protectedWorldEntity != null)
             {
-                Debug.LogWarning(
-                    "Assign the main world VoxelEntity to Protected World Entity before using Freeze-Move.",
-                    this);
+                protectedWorldEntity.IsProtected = true;
             }
         }
 
@@ -282,7 +286,8 @@ namespace DefaultNamespace
 
         private bool IsProtectedWorld(VoxelEntity entity)
         {
-            return protectedWorldEntity != null && entity == protectedWorldEntity;
+            // Flag-based (not reference-based) so it keeps working for entities materialized by /load.
+            return entity != null && entity.IsProtected;
         }
 
         private Ray CenterCameraRay()

@@ -113,8 +113,9 @@ Custom indirect-lighting denoise pipeline (A-Trous + temporal) — internals doc
 family CLAUDE.md. Titania supplies material tables to shaders via generated `VoxelMaterials.hlsl`
 (`GET_MATERIAL`).
 
-**Save/load**: `.vxw` single-file format, v4 (v3 added per-entity body state Off/Static/Dynamic,
-v4 persists dynamic-body velocity). `world.Save(path)` / `world.Load(path[, entityFactory])`;
+**Save/load**: `.vxw` single-file format, v5 (v3 added per-entity body state Off/Static/Dynamic,
+v4 persists dynamic-body velocity, v5 persists per-entity `VoxelEntity.IsProtected`).
+`world.Save(path)` / `world.Load(path[, entityFactory])`;
 entities keep persistent GUIDs. Factory-spawned entities must get `VoxelBody` configured while the
 GameObject is inactive (`Awake` consumes the flags). Version-gate any new fields.
 

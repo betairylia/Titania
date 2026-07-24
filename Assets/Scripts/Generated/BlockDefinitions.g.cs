@@ -63,9 +63,9 @@ namespace Titania
         public static readonly Block GRASS = new Block(32770);
         public static readonly Block PLANT = new Block(32771);
         public static readonly Block FLOWER = new Block(32772);
-        public static readonly Block CONDUCTOR = new Block(20);
-        public static readonly Block ELEC_HEAD = new Block(65484);
-        public static readonly Block ELEC_TAIL = new Block(52478);
+        public static readonly Block CONDUCTOR = new Block(33192);
+        public static readonly Block ELEC_HEAD = new Block(33208);
+        public static readonly Block ELEC_TAIL = new Block(33200);
         public static readonly Block MOTOR = new Block(33193);
         public static readonly Block JOINT = new Block(33536);
         public static readonly Block M_CORE = new Block(33194);
@@ -189,7 +189,7 @@ namespace Titania
         public static readonly BlockDefinition CONDUCTOR = new BlockDefinition(
             "CONDUCTOR",
             "Wire",
-            0x0014,
+            0x81A8,
             new BlockAppearance(
                 new Color(0.149f, 0.216f, 0.29f, 1f),
                 new Color(0f, 0f, 0f, 1f),
@@ -201,7 +201,7 @@ namespace Titania
         public static readonly BlockDefinition ELEC_HEAD = new BlockDefinition(
             "ELEC_HEAD",
             "Spark Head",
-            0xFFCC,
+            0x81B8,
             new BlockAppearance(
                 new Color(1f, 0.937f, 0.424f, 1f),
                 new Color(1f, 1f, 0.5f, 1f),
@@ -213,7 +213,7 @@ namespace Titania
         public static readonly BlockDefinition ELEC_TAIL = new BlockDefinition(
             "ELEC_TAIL",
             "Spark Tail",
-            0xCCFE,
+            0x81B0,
             new BlockAppearance(
                 new Color(0.369f, 0.49f, 0.624f, 1f),
                 new Color(0.1f, 0.1f, 0.2f, 1f),

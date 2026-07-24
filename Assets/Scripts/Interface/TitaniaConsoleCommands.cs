@@ -22,8 +22,8 @@ public static class TitaniaConsoleCommands
             "/load <path>");
 
         DevConsole.RegisterCommand("tick", Tick,
-            "Freeze (pause) or run the world simulation. '/tick freeze' toggles.",
-            "/tick freeze|run|status");
+            "Freeze/run the world sim, or get/set the target TPS (physics stepsize). '/tick freeze' toggles.",
+            "/tick freeze|run|status|tps [value]");
     }
 
     // Resolved lazily at execution time; the world may not exist yet at registration.
@@ -104,12 +104,50 @@ public static class TitaniaConsoleCommands
                 break;
             case "status":
                 break;
+            case "tps":
+                if (!TrySetTps(world, args))
+                {
+                    return;
+                }
+                break;
             default:
-                DevConsole.PrintError($"Unknown /tick option '{option}'. Use: freeze | run | status.");
+                DevConsole.PrintError($"Unknown /tick option '{option}'. Use: freeze | run | status | tps [value].");
                 return;
         }
 
-        DevConsole.Print($"Simulation is {(world.freeze ? "FROZEN" : "RUNNING")}.");
+        DevConsole.Print(FormatTickStatus(world));
+    }
+
+    /// <summary>
+    /// Handles '/tick tps' (report the configured target TPS) and '/tick tps &lt;value&gt;' (set it).
+    /// This is the world's configured target ticks-per-second — it sets the fixed physics stepsize
+    /// (dt = 1/TPS), not the measured/actual frame rate. Returns false on a bad argument so the
+    /// caller skips the trailing status print.
+    /// </summary>
+    private static bool TrySetTps(VoxelisXWorld world, string[] args)
+    {
+        if (args.Length < 2)
+        {
+            // Bare '/tick tps' just reports; fall through to the status print.
+            return true;
+        }
+
+        if (!float.TryParse(args[1], System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out float tps) || tps <= 0f)
+        {
+            DevConsole.PrintError($"Invalid TPS '{args[1]}'. Provide a positive number, e.g. '/tick tps 100'.");
+            return false;
+        }
+
+        world.targetTPS = tps;
+        return true;
+    }
+
+    private static string FormatTickStatus(VoxelisXWorld world)
+    {
+        float tps = world.targetTPS;
+        string dt = tps > 0f ? $"{1000f / tps:F2} ms" : "Time.deltaTime";
+        return $"Simulation is {(world.freeze ? "FROZEN" : "RUNNING")}. Target TPS: {tps:0.###} (fixed dt = {dt}).";
     }
 
     private static VoxelisXWorld RequireWorld()

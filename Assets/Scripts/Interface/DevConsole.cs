@@ -118,7 +118,7 @@ public sealed class DevConsole : MonoBehaviour
 
     // Panel geometry (screen pixels, reference resolution 1920x1080).
     private const float PanelWidth = 720f;
-    private const float PanelHeight = 300f;
+    private const float PanelHeight = 200f;
     private const float PanelMargin = 12f;
     private const int FontSize = 15;
 
