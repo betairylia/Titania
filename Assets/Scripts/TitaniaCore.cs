@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Titania;
 using Unity.Collections;
 using UnityEngine;
 using Voxelis;
@@ -27,7 +28,13 @@ namespace Dynamics
                  "any were dropped). Use this to confirm motors are firing.")]
         [SerializeField] private bool debugMotor;
 
+        [Header("Plants (grass / flower)")]
+        [Tooltip("Chance that each newly grown grass voxel is flower-capable (GrowFlower = 1). Flowers " +
+                 "then bloom in sheltered air pockets beside such grass. Live-tunable while playing.")]
+        [SerializeField, Range(0f, 1f)] private float flowerProbability = 0.1f;
+
         private WireWorld wireWorld;
+        private PlantWorld plantWorld;
 
         void Start()
         {
@@ -38,6 +45,9 @@ namespace Dynamics
 
             wireWorld = new WireWorld(world, motorImpulse);
             world.automataStage.RegisterHook(wireWorld);
+
+            plantWorld = new PlantWorld(Blocks.GRASS.id, Blocks.FLOWER.id, flowerProbability);
+            world.automataStage.RegisterHook(plantWorld);
         }
 
         // TODO: FIXME: Implement proper input handling and change ticking to FixedUpdate
@@ -49,6 +59,11 @@ namespace Dynamics
             {
                 wireWorld.MotorImpulse = motorImpulse;
                 wireWorld.DebugMotor = debugMotor;
+            }
+
+            if (plantWorld != null)
+            {
+                plantWorld.FlowerProbability = flowerProbability;
             }
         }
 

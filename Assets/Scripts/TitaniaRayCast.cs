@@ -1,4 +1,6 @@
-﻿using Unity.Mathematics;
+﻿using Dynamics;
+using Titania;
+using Unity.Mathematics;
 using UnityEngine;
 using Voxelis;
 using VoxelisX;
@@ -126,7 +128,9 @@ namespace DefaultNamespace
 
             int3 placePosition = hit + hitNormal;
             Block block = new Block(handblock);
-            Meta meta = new Meta { data = 0x1532 };
+            // Grass carries per-voxel CA state; everything else is placed with cleared metadata.
+            // Placing grass (re)seeds a random GrowthPotential/Direction so the Plants CA can grow it.
+            Meta meta = handblock == Blocks.GRASS.id ? RandomGrassMeta() : new Meta { data = 0 };
 
             if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
             {
@@ -159,6 +163,15 @@ namespace DefaultNamespace
             obj.AddComponent<VoxelBody>();
             obj.SetActive(true);
             return entity;
+        }
+
+        // Fresh grass state for the Plants CA: random GrowthPotential 2..7 and GrowthDirection 1..9,
+        // GrowFlower = 0, Growth = 0. Both are non-zero, so an initialised grass never reads as blank.
+        private static Meta RandomGrassMeta()
+        {
+            int potential = UnityEngine.Random.Range(2, 8); // 2..7 inclusive
+            int dir = UnityEngine.Random.Range(1, 10);      // 1..9 inclusive
+            return new Meta { data = GrassMeta.Encode(potential, dir, false, false) };
         }
 
         private void ToggleFreeze(VoxelEntity entity)
