@@ -1,4 +1,5 @@
 ﻿using System;
+using Dynamics;
 using Titania;
 using Titania.WorldGenUtils;
 using Unity.Burst;
@@ -7,6 +8,7 @@ using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
 using Voxelis;
+using VoxelisX;
 
 namespace Titania
 {
@@ -15,6 +17,13 @@ namespace Titania
         [BurstCompile]
         public struct FillWorldSectorJob : IJob
         {
+            // Platform params
+            const int platformX = 947;
+            const int platformY = 190;
+            const int platformZ = 707;
+            const float platformRadius = 200;
+            const float platformFalloff = 20;
+
             public int3 sectorPos;
             public SectorHandle sector;
 
@@ -58,9 +67,14 @@ namespace Titania
                                           Noise.Simplex2D(wp, 64.0f) * 0.0625f;
                         heightMap /= (1.0f + 0.5f + 0.0625f);
                         heightMap = HMUtils.Steepness(heightMap, 0.5f);
-                        
+
                         float height = 128.0f + heightMap * 110.0f;
-                        
+
+                        // Platform
+                        float platformCoeff = (platformRadius - math.length(wp - new float2(platformX, platformZ)))
+                                                / platformFalloff;
+                        height = math.lerp(height, platformY, math.saturate(platformCoeff));
+ 
                         for (int y = 0; y < Sector.SIZE_IN_BRICKS * Sector.SIZE_IN_BLOCKS; y++)
                         {
                             int wy = y + sectorPos.y * Sector.SECTOR_SIZE_IN_BLOCKS;
@@ -79,11 +93,42 @@ namespace Titania
                             // if (n is > 0 and < 16)
                             if (n > 0)
                             {
-                                sector.SetBlock(x, y, z, IDBlocks.STONE);
+                                sector.SetBlock(x, y, z, Blocks.STONE);
                             }
                             else if (wy < 63)
                             {
-                                sector.SetBlock(x, y, z, IDBlocks.WATER);
+                                sector.SetBlock(x, y, z, Blocks.M_2X);
+                            }
+                            else if (wy < 70 && (height + 1) > wy)
+                            {
+                                float biome = noise.snoise(wp / 512.0f + new float2(-7.365f, 12.398f));
+                                if (biome > 0)
+                                {
+                                    float treeDensity = 0.0625f;
+                                    float distToTree = noise.cellular(wp * treeDensity).x / treeDensity;
+                                    if (distToTree < 0.5f)
+                                    {
+                                        sector.SetBlock(x, y, z, Blocks.PLANT);
+                                        int p_height = wx % 6 + 7;
+                                        int p_genome = wz % 8;
+                                        sector.SetSlot<Meta>((SectorSlotId)SectorSlots.TitaniaSectorSlots.Meta, x, y, z, new Meta
+                                        {
+                                            data = FernMeta.EncodeStemTip(p_height, 0, p_genome)
+                                        });
+                                    }
+                                    // else
+                                    // {
+                                    //     float grassProb = noise.snoise(wp / 4.0f) - math.min(0, distToTree - 4.0f) + noise.snoise(wp);
+                                    //     if(grassProb > 0.5)
+                                    //     {
+                                    //         sector.SetBlock(x, y, z, Blocks.GRASS);
+                                    //         sector.SetSlot<Meta>((SectorSlotId)SectorSlots.TitaniaSectorSlots.Meta, x, y, z, new Meta
+                                    //         {
+                                    //             data = GrassMeta.Encode(3, (wx + wz) % 9 + 1, false, true)
+                                    //         });
+                                    //     }
+                                    // }
+                                }
                             }
                         }
                     }

@@ -67,7 +67,6 @@ namespace Titania
         public static readonly Block ELEC_HEAD = new Block(33208);
         public static readonly Block ELEC_TAIL = new Block(33200);
         public static readonly Block MOTOR = new Block(33193);
-        public static readonly Block JOINT = new Block(33536);
         public static readonly Block M_CORE = new Block(33194);
         public static readonly Block M_2X = new Block(427);
         public static readonly Block M_3X = new Block(428);
@@ -143,7 +142,7 @@ namespace Titania
             "Dirt",
             0x8001,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
+                new Color(0.3f, 0.2f, 0.1f, 1f),
                 new Color(0f, 0f, 0f, 1f),
                 0f,
                 0f,
@@ -231,18 +230,6 @@ namespace Titania
                 new Color(0f, 0f, 0f, 1f),
                 0.9f,
                 1f,
-                1f,
-                0f));
-
-        public static readonly BlockDefinition JOINT = new BlockDefinition(
-            "JOINT",
-            "Joint",
-            0x8300,
-            new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
-                new Color(0f, 0f, 0f, 1f),
-                0f,
-                0f,
                 1f,
                 0f));
 
@@ -905,7 +892,6 @@ namespace Titania
             ELEC_HEAD,
             ELEC_TAIL,
             MOTOR,
-            JOINT,
             M_CORE,
             M_2X,
             M_3X,
@@ -973,7 +959,6 @@ namespace Titania
             { ELEC_HEAD.Id, ELEC_HEAD },
             { ELEC_TAIL.Id, ELEC_TAIL },
             { MOTOR.Id, MOTOR },
-            { JOINT.Id, JOINT },
             { M_CORE.Id, M_CORE },
             { M_2X.Id, M_2X },
             { M_3X.Id, M_3X },

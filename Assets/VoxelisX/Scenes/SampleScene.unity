@@ -1939,6 +1939,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1262035198}
   - component: {fileID: 1262035202}
+  - component: {fileID: 1262035203}
   - component: {fileID: 1262035199}
   - component: {fileID: 1262035196}
   - component: {fileID: 1262035200}
@@ -1957,7 +1958,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1262035195}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
@@ -1985,12 +1986,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1262035195}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  doTick: 1
+  doTick: 0
 --- !u!114 &1262035200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1998,7 +1999,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1262035195}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
@@ -2030,6 +2031,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isProtected: 0
+--- !u!114 &1262035203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262035195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  physicsEnabled: 0
+  _isStatic: 1
 --- !u!1 &1318984025
 GameObject:
   m_ObjectHideFlags: 0
@@ -2199,7 +2214,7 @@ MonoBehaviour:
   freeze: 0
   isFirst: 1
   autoLoadOnStart: 0
-  saveLoadPath: F:/RP_Games/VoxelisX-screenshots/World/voxelisx-world-physics-pressure-test-v4.vxw
+  saveLoadPath: F:/RP_Games/VoxelisX-screenshots/World/voxelisx-world-demo.vxw
 --- !u!114 &1323362756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3234,7 +3249,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2093278292
 Transform:
   m_ObjectHideFlags: 0

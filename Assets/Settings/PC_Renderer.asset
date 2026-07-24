@@ -27,7 +27,7 @@ MonoBehaviour:
   sunDiskRadiusRadians: 0.004363323
   sunFlareRadiusRadians: 0.03490659
   indirectDenoising:
-    mode: 2
+    mode: 0
     separable15Tap:
       radius: 7
       distanceSigma: 18
