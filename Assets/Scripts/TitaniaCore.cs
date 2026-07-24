@@ -33,8 +33,17 @@ namespace Dynamics
                  "then bloom in sheltered air pockets beside such grass. Live-tunable while playing.")]
         [SerializeField, Range(0f, 1f)] private float flowerProbability = 0.1f;
 
+        [Tooltip("Fraction of a Voxel Fern's mature frond voxels that speckle into FLOWER leaflets. " +
+                 "Plant a PLANT block to seed a fern; it grows itself. Live-tunable while playing.")]
+        [SerializeField, Range(0f, 1f)] private float fernLeafletChance = 0.15f;
+
+        [Tooltip("Voxel Fern openness: per-node chance each of the 8 frond directions sheds a frond. " +
+                 "Lower = sparser / feathier / more open; higher = denser / bushier. Live-tunable.")]
+        [SerializeField, Range(0f, 1f)] private float fernFrondDensity = 0.3f;
+
         private WireWorld wireWorld;
         private PlantWorld plantWorld;
+        private FernWorld fernWorld;
 
         void Start()
         {
@@ -48,6 +57,9 @@ namespace Dynamics
 
             plantWorld = new PlantWorld(Blocks.GRASS.id, Blocks.FLOWER.id, flowerProbability);
             world.automataStage.RegisterHook(plantWorld);
+
+            fernWorld = new FernWorld(Blocks.PLANT.id, Blocks.FLOWER.id, fernLeafletChance, fernFrondDensity);
+            world.automataStage.RegisterHook(fernWorld);
         }
 
         // TODO: FIXME: Implement proper input handling and change ticking to FixedUpdate
@@ -64,6 +76,12 @@ namespace Dynamics
             if (plantWorld != null)
             {
                 plantWorld.FlowerProbability = flowerProbability;
+            }
+
+            if (fernWorld != null)
+            {
+                fernWorld.LeafletChance = fernLeafletChance;
+                fernWorld.FrondDensity = fernFrondDensity;
             }
         }
 

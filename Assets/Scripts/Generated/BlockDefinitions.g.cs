@@ -155,11 +155,11 @@ namespace Titania
             "Grass",
             0x8002,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
+                new Color(0.569f, 0.729f, 0.345f, 1f),
                 new Color(0f, 0f, 0f, 1f),
                 0f,
                 0f,
-                1f,
+                1.5f,
                 0f));
 
         public static readonly BlockDefinition PLANT = new BlockDefinition(
@@ -167,7 +167,7 @@ namespace Titania
             "Plant",
             0x8003,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
+                new Color(0.282f, 0.486f, 0.22f, 1f),
                 new Color(0f, 0f, 0f, 1f),
                 0f,
                 0f,
@@ -179,7 +179,7 @@ namespace Titania
             "Flower",
             0x8004,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
+                new Color(0.945f, 0.447f, 0.639f, 1f),
                 new Color(0f, 0f, 0f, 1f),
                 0f,
                 0f,

@@ -128,9 +128,22 @@ namespace DefaultNamespace
 
             int3 placePosition = hit + hitNormal;
             Block block = new Block(handblock);
-            // Grass carries per-voxel CA state; everything else is placed with cleared metadata.
-            // Placing grass (re)seeds a random GrowthPotential/Direction so the Plants CA can grow it.
-            Meta meta = handblock == Blocks.GRASS.id ? RandomGrassMeta() : new Meta { data = 0 };
+            // Grass and PLANT (fern seed) carry per-voxel CA state; everything else is placed cleared.
+            // Placing grass (re)seeds random GrowthPotential/Direction; placing PLANT seeds a fern that
+            // then grows itself. Both are randomised so each placement varies.
+            Meta meta;
+            if (handblock == Blocks.GRASS.id)
+            {
+                meta = RandomGrassMeta();
+            }
+            else if (handblock == Blocks.PLANT.id)
+            {
+                meta = RandomFernSeedMeta();
+            }
+            else
+            {
+                meta = new Meta { data = 0 };
+            }
 
             if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
             {
@@ -172,6 +185,15 @@ namespace DefaultNamespace
             int potential = UnityEngine.Random.Range(2, 8); // 2..7 inclusive
             int dir = UnityEngine.Random.Range(1, 10);      // 1..9 inclusive
             return new Meta { data = GrassMeta.Encode(potential, dir, false, false) };
+        }
+
+        // Fresh fern seed for the FernWorld CA: a stem tip with random height 7..11 and a random 3-bit
+        // genome (seeds the per-node frond subset and length jitter). The fern then grows itself over ticks.
+        private static Meta RandomFernSeedMeta()
+        {
+            int height = UnityEngine.Random.Range(7, 12); // 7..11 inclusive
+            int genome = UnityEngine.Random.Range(0, 8);  // 0..7
+            return new Meta { data = FernMeta.EncodeStemTip(height, 0, genome) };
         }
 
         private void ToggleFreeze(VoxelEntity entity)
