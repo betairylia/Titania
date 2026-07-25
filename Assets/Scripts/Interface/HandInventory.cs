@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using DefaultNamespace;
 using Titania;
 using UnityEngine;
 using Voxelis;
@@ -18,6 +19,31 @@ public class HandInventory : MonoBehaviour
     [SerializeField] private VoxelRayCast rayCaster;
     private int cursorPosition;
 
+    // The interaction tool that raises BlockPicked (MMB pick). Resolved from rayCaster, which the
+    // scene wires to the TitaniaRayCast component that owns handblock. Kept only to unsubscribe.
+    private TitaniaRayCast pickSource;
+
+    private void OnEnable()
+    {
+        // Let the middle-click pick tool drive the cursor: picking a block that exists in the
+        // palette selects it here (which is what actually sets handblock — Navigate re-asserts it
+        // every frame, so the tool writing handblock directly would be clobbered). No match = ignore.
+        pickSource = rayCaster as TitaniaRayCast;
+        if (pickSource != null)
+        {
+            pickSource.BlockPicked += OnBlockPicked;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (pickSource != null)
+        {
+            pickSource.BlockPicked -= OnBlockPicked;
+            pickSource = null;
+        }
+    }
+
     private void Start()
     {
         availableItems.Clear();
@@ -35,6 +61,11 @@ public class HandInventory : MonoBehaviour
         {
             Navigate(0);
         }
+    }
+
+    private void OnBlockPicked(Block block)
+    {
+        TrySelectBlock(block.data);
     }
 
     private void Update()
@@ -61,8 +92,35 @@ public class HandInventory : MonoBehaviour
             return;
         }
 
-        cursorPosition += dx;
-        cursorPosition = ((cursorPosition % availableItems.Count) + availableItems.Count) % availableItems.Count;
+        SetCursor(cursorPosition + dx);
+    }
+
+    // Selects the first palette entry whose block id matches (id only — meta is irrelevant, GetBlock
+    // returns just the block value). Returns false and changes nothing when the block isn't stocked.
+    public bool TrySelectBlock(ushort blockId)
+    {
+        for (int i = 0; i < availableItems.Count; i++)
+        {
+            if (availableItems[i].block.data == blockId)
+            {
+                SetCursor(i);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Single owner of the cursor + handblock: wraps the index, scrolls the view, and pushes the
+    // selected block to the ray caster. Everything that changes the selection routes through here.
+    private void SetCursor(int index)
+    {
+        if (availableItems.Count == 0)
+        {
+            return;
+        }
+
+        cursorPosition = ((index % availableItems.Count) + availableItems.Count) % availableItems.Count;
 
         view.MoveTo(cursorPosition);
         rayCaster.handblock = availableItems[cursorPosition].block.data;

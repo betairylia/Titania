@@ -1,4 +1,5 @@
-﻿using Dynamics;
+﻿using System;
+using Dynamics;
 using Titania;
 using Unity.Mathematics;
 using UnityEngine;
@@ -47,6 +48,12 @@ namespace DefaultNamespace
 
         public VoxelInteractionTool InteractionTool => interactionTool;
         public bool IsDragging => draggedBody != null;
+
+        /// <summary>
+        /// Raised when the BreakPlace pick (middle mouse) reads a voxel. Listeners (e.g. the hand
+        /// inventory) decide what to do with it — the tool itself no longer owns block selection.
+        /// </summary>
+        public event Action<Block> BlockPicked;
 
         private void Start()
         {
@@ -386,7 +393,10 @@ namespace DefaultNamespace
             }
 
             Block block = hitTarget.GetBlock(hit);
-            handblock = block.data;
+            // Announce the pick; the hand inventory (if present) selects the matching palette entry,
+            // which is what sets handblock. Writing handblock here is pointless — the inventory
+            // re-asserts its cursor's block every frame. Unstocked blocks are ignored by design.
+            BlockPicked?.Invoke(block);
             Debug.Log($"Picked block: {block.data} | meta: {hitTarget.GetMeta(hit).data}");
         }
 

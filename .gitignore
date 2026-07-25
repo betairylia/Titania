@@ -82,3 +82,6 @@ mono_crash.*
 
 Assets/_Recovery/
 Assets/_Recovery.*
+
+# In-game .vxw save files (exe-relative saves/ folder, can be large)
+/saves/
