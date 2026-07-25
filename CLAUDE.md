@@ -48,8 +48,9 @@ are about to modify* (game changes → Titania; engine changes → VoxelisX; phy
   propagation, save/load, render layout, contact manifolds). The package is registered as a
   `testable`, so they run in this project's Unity Test Runner (in-editor; ask the user to run them).
 - **In-game**: working scene is `Assets/VoxelisX/Scenes/SampleScene.unity`. Dev console on
-  **backquote (`)**: `/help`, `/save <path>`, `/load <path>`, `/tick freeze|run|status`
-  (relative paths resolve to `persistentDataPath`).
+  **backquote (`)**: `/help`, `/save <path>`, `/load <path>`, `/tick freeze|run|status`,
+  `/gravity on|off|status` (relative save/load paths resolve to a `saves/` folder next to the game:
+  `<exeDir>/saves` in a build, `<projectRoot>/saves` in editor play).
 - Vox model assets: `F:\RP_Games\Titania\Vox\*.vox` (loaded via engine `VoxFileLoader`, Y/Z swapped).
 
 ## Engine Mental Model (VoxelisX)

@@ -39,7 +39,7 @@ MonoBehaviour:
       depthSigma: 1
       relativeDepthSigma: 0.01
       radianceSigma: 4
-  enableTemporalRadiance: 1
+  enableTemporalRadiance: 0
   temporalRadianceCurrentFrameMinWeight: 0.03
   temporalRadianceDepthRejection: 1
   temporalRadianceDepthTolerance: 0.05

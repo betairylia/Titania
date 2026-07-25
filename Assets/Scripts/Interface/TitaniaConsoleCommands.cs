@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using UnityEngine;
 using Voxelis;
+using Voxelis.Simulation;
 
 /// <summary>
 /// Registers the prototype's game-specific console commands with <see cref="DevConsole"/>.
@@ -14,20 +15,32 @@ public static class TitaniaConsoleCommands
     private static void Register()
     {
         DevConsole.RegisterCommand("save", Save,
-            "Save the world to a .vxw file (relative paths go to persistentDataPath).",
+            "Save the world to a .vxw file (relative paths go to the ./saves/ folder next to the game).",
             "/save <path>");
 
         DevConsole.RegisterCommand("load", Load,
-            "Load a world from a .vxw file.",
+            "Load a world from a .vxw file (relative paths resolve against the ./saves/ folder).",
             "/load <path>");
 
         DevConsole.RegisterCommand("tick", Tick,
             "Freeze/run the world sim, or get/set the target TPS (physics stepsize). '/tick freeze' toggles.",
             "/tick freeze|run|status|tps [value]");
+
+        DevConsole.RegisterCommand("gravity", Gravity,
+            "Toggle physics gravity on/off. '/gravity' toggles; off preserves the current vector to restore.",
+            "/gravity on|off|status");
     }
 
     // Resolved lazily at execution time; the world may not exist yet at registration.
     private static VoxelisXWorld World => UnityEngine.Object.FindFirstObjectByType<VoxelisXWorld>();
+
+    // Same lazy-resolve pattern as World; avoids MonoSingleton.instance auto-creating a temp instance.
+    private static VoxelisXPhysicsWorld PhysicsWorld =>
+        UnityEngine.Object.FindFirstObjectByType<VoxelisXPhysicsWorld>();
+
+    // Gravity vector to restore when turning gravity back on. Seeded to Unity's default; updated to
+    // whatever the world was actually using each time gravity is switched off, so custom vectors survive.
+    private static Vector3 savedGravity = new Vector3(0f, -9.81f, 0f);
 
     private static void Save(string[] args)
     {
@@ -118,6 +131,55 @@ public static class TitaniaConsoleCommands
         DevConsole.Print(FormatTickStatus(world));
     }
 
+    private static void Gravity(string[] args)
+    {
+        VoxelisXPhysicsWorld physics = PhysicsWorld;
+        if (physics == null)
+        {
+            DevConsole.PrintError("No VoxelisXPhysicsWorld found in the scene.");
+            return;
+        }
+
+        bool wasOn = physics.gravity != Vector3.zero;
+        string option = args.Length > 0 ? args[0].ToLowerInvariant() : "toggle";
+        switch (option)
+        {
+            case "on":
+            case "enable":
+            case "true":
+                physics.gravity = savedGravity;
+                break;
+            case "off":
+            case "disable":
+            case "false":
+                if (wasOn)
+                {
+                    savedGravity = physics.gravity; // remember it so '/gravity on' restores this exact vector
+                }
+                physics.gravity = Vector3.zero;
+                break;
+            case "toggle":
+                if (wasOn)
+                {
+                    savedGravity = physics.gravity;
+                    physics.gravity = Vector3.zero;
+                }
+                else
+                {
+                    physics.gravity = savedGravity;
+                }
+                break;
+            case "status":
+                break;
+            default:
+                DevConsole.PrintError($"Unknown /gravity option '{option}'. Use: on | off | status.");
+                return;
+        }
+
+        bool nowOn = physics.gravity != Vector3.zero;
+        DevConsole.Print($"Gravity is {(nowOn ? "ON" : "OFF")} (vector = {physics.gravity}).");
+    }
+
     /// <summary>
     /// Handles '/tick tps' (report the configured target TPS) and '/tick tps &lt;value&gt;' (set it).
     /// This is the world's configured target ticks-per-second — it sets the fixed physics stepsize
@@ -177,8 +239,23 @@ public static class TitaniaConsoleCommands
 
         string full = Path.IsPathRooted(raw)
             ? raw
-            : Path.Combine(Application.persistentDataPath, raw);
+            : Path.Combine(SavesRoot(), raw);
 
         return Path.GetFullPath(full);
+    }
+
+    /// <summary>
+    /// Root folder for relative save/load paths: a "saves" directory next to the game.
+    /// <c>Application.dataPath</c> is <c>&lt;exeDir&gt;/&lt;Product&gt;_Data</c> in a built player and
+    /// <c>&lt;projectRoot&gt;/Assets</c> in the editor, so its parent is the executable's folder in a
+    /// build and the project root in the editor — giving <c>&lt;exeDir&gt;/saves</c> when shipped and
+    /// <c>&lt;projectRoot&gt;/saves</c> during editor play. Falls back to persistentDataPath if the
+    /// parent can't be resolved for any reason.
+    /// </summary>
+    private static string SavesRoot()
+    {
+        DirectoryInfo parent = Directory.GetParent(Application.dataPath);
+        string root = parent != null ? parent.FullName : Application.persistentDataPath;
+        return Path.Combine(root, "saves");
     }
 }

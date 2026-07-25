@@ -10,7 +10,8 @@ namespace DefaultNamespace
     public enum VoxelInteractionTool
     {
         BreakPlace,
-        FreezeMove
+        FreezeMove,
+        Spark
     }
 
     public class TitaniaRayCast : VoxelRayCast
@@ -110,6 +111,12 @@ namespace DefaultNamespace
                 return;
             }
 
+            if (interactionTool == VoxelInteractionTool.Spark)
+            {
+                SparkBlock();
+                return;
+            }
+
             hitTarget.SetBlock(hit, Block.Empty);
         }
 
@@ -123,6 +130,12 @@ namespace DefaultNamespace
             if (interactionTool == VoxelInteractionTool.FreezeMove)
             {
                 BeginDrag(hitTarget);
+                return;
+            }
+
+            if (interactionTool == VoxelInteractionTool.Spark)
+            {
+                SparkBlock();
                 return;
             }
 
@@ -375,6 +388,32 @@ namespace DefaultNamespace
             Block block = hitTarget.GetBlock(hit);
             handblock = block.data;
             Debug.Log($"Picked block: {block.data} | meta: {hitTarget.GetMeta(hit).data}");
+        }
+
+        /// <summary>
+        /// Spark tool: energize the targeted conductor by forcing it into the WireWorld "head" state,
+        /// injecting a current the CA then propagates. Only blocks the CA treats as conductors are
+        /// affected — a conducting subtype (conductor/motor) currently in the idle or tail group; the
+        /// same low-byte classification <see cref="WireWorldJob"/> uses. Air, non-wire blocks, inert
+        /// wire subtypes (rootstone/chimes), and cells already in the head state are left untouched.
+        /// The write marks the brick dirty, so the spark is picked up on the next tick like any edit.
+        /// </summary>
+        private void SparkBlock()
+        {
+            ushort id = hitTarget.GetBlock(hit).data;
+
+            if (!WireBits.IsConductingSubtype(WireBits.Subtype(id)))
+            {
+                return; // air, or a non-conducting subtype (inert wire / unrelated block)
+            }
+
+            bool isWire = WireBits.IsIdle(id) || WireBits.IsTail(id) || WireBits.IsHead(id);
+            if (!isWire || WireBits.IsHead(id))
+            {
+                return; // not a wire in a sparkable state, or already a head
+            }
+
+            hitTarget.SetBlock(hit, new Block(WireBits.WithGroup(id, WireBits.HeadGroup)));
         }
     }
 }

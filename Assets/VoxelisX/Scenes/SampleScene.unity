@@ -3249,7 +3249,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2093278292
 Transform:
   m_ObjectHideFlags: 0
@@ -3278,7 +3278,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isProtected: 0
-  numSectors: {x: 16, y: 2, z: 16}
+  numSectors: {x: 4, y: 2, z: 4}
 --- !u!114 &2093278294
 MonoBehaviour:
   m_ObjectHideFlags: 0
