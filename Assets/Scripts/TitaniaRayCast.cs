@@ -168,14 +168,22 @@ namespace DefaultNamespace
             if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
             {
                 VoxelEntity detachedEntity = CreateAlignedDetachedEntity(placePosition);
-                detachedEntity.SetBlock(int3.zero, block);
-                detachedEntity.SetMeta(int3.zero, meta);
+                detachedEntity.SetBlock(DetachedEntityBlockPosition, block);
+                detachedEntity.SetMeta(DetachedEntityBlockPosition, meta);
                 return;
             }
 
             hitTarget.SetBlock(placePosition, block);
             hitTarget.SetMeta(placePosition, meta);
         }
+
+        // Detached single-voxel entities put their voxel at the centre of their first sector rather
+        // than at local (0,0,0). The origin is a sector corner, where the voxel touches the corner of
+        // eight sectors at once; sitting in the middle keeps the whole Moore neighbourhood inside one
+        // allocated sector. The entity transform is offset to compensate, so the voxel still appears
+        // exactly where it was placed.
+        private static readonly int3 DetachedEntityBlockPosition =
+            new int3(Sector.SECTOR_SIZE_IN_BLOCKS / 2);
 
         private VoxelEntity CreateAlignedDetachedEntity(int3 targetBlockPosition)
         {
@@ -187,10 +195,13 @@ namespace DefaultNamespace
             objTransform.SetParent(targetTransform.parent, false);
             objTransform.localRotation = targetTransform.localRotation;
             objTransform.localScale = targetTransform.localScale;
+            // Shift the origin back by the in-entity block position before transforming. Entity scale
+            // is exactly 1 by engine contract, so this lands DetachedEntityBlockPosition in the new
+            // entity's space on targetBlockPosition in the target's space.
             objTransform.position = targetTransform.TransformPoint(new Vector3(
-                targetBlockPosition.x,
-                targetBlockPosition.y,
-                targetBlockPosition.z));
+                targetBlockPosition.x - DetachedEntityBlockPosition.x,
+                targetBlockPosition.y - DetachedEntityBlockPosition.y,
+                targetBlockPosition.z - DetachedEntityBlockPosition.z));
 
             var entity = obj.AddComponent<VoxelEntity>();
             obj.AddComponent<VoxelBody>();
