@@ -32,7 +32,7 @@ MonoBehaviour:
       radius: 7
       distanceSigma: 18
     aTrous:
-      iterations: 3
+      iterations: 2
       useFaceHash: 0
       jitterTaps: 1
       normalPower: 64
