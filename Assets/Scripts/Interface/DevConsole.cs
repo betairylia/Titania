@@ -115,12 +115,13 @@ public sealed class DevConsole : MonoBehaviour
 
     [SerializeField] private KeyCode toggleKey = KeyCode.BackQuote;
     [SerializeField] private int maxLines = 256;
+    [SerializeField] private TMP_FontAsset font;
 
     // Panel geometry (screen pixels, reference resolution 1920x1080).
-    private const float PanelWidth = 720f;
-    private const float PanelHeight = 200f;
+    private const float PanelWidth = 640f;
+    private const float PanelHeight = 160f;
     private const float PanelMargin = 12f;
-    private const int FontSize = 15;
+    private const int FontSize = 12;
 
     // Held ↑/↓ history navigation: fire once, then repeat quickly after a short hold.
     private const float HistoryHoldDelaySeconds = 0.35f;
@@ -658,7 +659,7 @@ public sealed class DevConsole : MonoBehaviour
 
         // The log is a bottom-anchored content block that can be taller than the viewport;
         // it is scrolled by moving it vertically (ApplyScroll) and clipped by the RectMask2D.
-        logText = CreateText("LogText", viewportRect, TextAlignmentOptions.BottomLeft);
+        logText = CreateText("LogText", viewportRect, TextAlignmentOptions.BottomLeft, font);
         logRect = (RectTransform)logText.transform;
         logRect.anchorMin = new Vector2(0f, 0f);
         logRect.anchorMax = new Vector2(1f, 0f);
@@ -667,7 +668,7 @@ public sealed class DevConsole : MonoBehaviour
         logRect.offsetMax = Vector2.zero;
 
         // Input line along the bottom edge.
-        inputText = CreateText("InputLine", panelRect, TextAlignmentOptions.BottomLeft);
+        inputText = CreateText("InputLine", panelRect, TextAlignmentOptions.BottomLeft, font);
         var inputRect = (RectTransform)inputText.transform;
         inputRect.anchorMin = new Vector2(0f, 0f);
         inputRect.anchorMax = new Vector2(1f, 0f);
@@ -676,7 +677,7 @@ public sealed class DevConsole : MonoBehaviour
         inputRect.anchoredPosition = new Vector2(8f, 6f);
     }
 
-    private static TextMeshProUGUI CreateText(string name, RectTransform parent, TextAlignmentOptions align)
+    private static TextMeshProUGUI CreateText(string name, RectTransform parent, TextAlignmentOptions align, TMP_FontAsset font)
     {
         var go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(parent, false);
@@ -684,6 +685,7 @@ public sealed class DevConsole : MonoBehaviour
         var text = go.AddComponent<TextMeshProUGUI>();
         text.fontSize = FontSize;
         text.alignment = align;
+        if (font != null) text.font = font;
         text.color = Color.white;
         text.richText = true;
         text.raycastTarget = false;

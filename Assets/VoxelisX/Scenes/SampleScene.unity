@@ -393,7 +393,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 1000
+  far clip plane: 3000
   field of view: 60.000004
   orthographic: 0
   orthographic size: 5
@@ -812,6 +812,53 @@ MonoBehaviour:
     z: 16
   sectorLoadRadiusInBlocks: 1200
   sectorUnloadRadiusInBlocks: 1600
+--- !u!1 &503242771
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 503242773}
+  - component: {fileID: 503242772}
+  m_Layer: 0
+  m_Name: DevConsole
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &503242772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503242771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 833a8c1cd39c7304f8de64adac0f4082, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DevConsole
+  toggleKey: 96
+  maxLines: 256
+  font: {fileID: 11400000, guid: f28e086d398c0fc4fb9c04dcdfc56900, type: 2}
+--- !u!4 &503242773
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503242771}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &677507416
 GameObject:
   m_ObjectHideFlags: 0
@@ -1708,6 +1755,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VL32FileLoader
   vl32FilePath: F:\RP_Games\VoxelisX-family\VoxelisX\StressTest\san-miguel.2048.vl32
   swapYAndZ: 0
+  loadAsStone: 0
 --- !u!114 &1161193845
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1750,6 +1798,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VL32FileLoader
   vl32FilePath: F:\RP_Games\VoxelisX-family\VoxelisX\StressTest\san-miguel.4096.vl32
   swapYAndZ: 0
+  loadAsStone: 1
 --- !u!1 &1229203751
 GameObject:
   m_ObjectHideFlags: 0
@@ -1944,13 +1993,14 @@ GameObject:
   - component: {fileID: 1262035196}
   - component: {fileID: 1262035200}
   - component: {fileID: 1262035201}
+  - component: {fileID: 1262035204}
   m_Layer: 0
   m_Name: Vox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1262035196
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1999,7 +2049,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1262035195}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
@@ -2045,6 +2095,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
   physicsEnabled: 0
   _isStatic: 1
+--- !u!114 &1262035204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262035195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  voxFilePath: Vox/castle.vox
 --- !u!1 &1318984025
 GameObject:
   m_ObjectHideFlags: 0
@@ -2252,6 +2315,7 @@ MonoBehaviour:
   meshRendererComponent: {fileID: 1323362756}
   showSectorBorders: 0
   showBrickBorders: 0
+  brickBorderSectorRadius: 0
   sectorBorderColor: {r: 0.3830188, g: 0.61723727, b: 1, a: 1}
   brickBorderColor: {r: 0.0016874083, g: 0.2981131, b: 0.0016874083, a: 0.28235295}
   brickBorderColorDirty: {r: 1, g: 0.48113203, b: 0.58140314, a: 1}
@@ -2767,7 +2831,7 @@ MonoBehaviour:
     FieldOfView: 60.000004
     OrthographicSize: 5
     NearClipPlane: 0.3
-    FarClipPlane: 1000
+    FarClipPlane: 3000
     Dutch: 0
     ModeOverride: 0
     PhysicalProperties:
@@ -3278,7 +3342,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isProtected: 0
-  numSectors: {x: 4, y: 2, z: 4}
+  numSectors: {x: 16, y: 2, z: 16}
 --- !u!114 &2093278294
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4454,3 +4518,4 @@ SceneRoots:
   - {fileID: 1417524162}
   - {fileID: 1161193846}
   - {fileID: 5194266677940547125}
+  - {fileID: 503242773}

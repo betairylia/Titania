@@ -17,7 +17,7 @@ MonoBehaviour:
   indirectPipelineShader: {fileID: 4800000, guid: 96cc1c6f5c8a4f8a98fd70a9d7d3ad4e, type: 3}
   indirectATrousShader: {fileID: 4800000, guid: a60ea48abaf34144a879c32616e87010, type: 3}
   postProcessMaterialFlip: {fileID: 2100000, guid: 8840ef036211180419e16f4e18e1b94d, type: 2}
-  maximumAverageFrames: 8
+  maximumAverageFrames: 15
   buildAccelerationStructure: 1
   bounceCountOpaque: 5
   bounceCountTransparent: 1
@@ -44,7 +44,7 @@ MonoBehaviour:
   temporalRadianceDepthRejection: 1
   temporalRadianceDepthTolerance: 0.05
   temporalRadianceRelativeDepthTolerance: 0.02
-  temporalRadianceNormalRejection: 1
+  temporalRadianceNormalRejection: 0
   temporalRadianceNormalThreshold: 0.85
   temporalRadianceBilinearHistory: 1
   debugView: 0
