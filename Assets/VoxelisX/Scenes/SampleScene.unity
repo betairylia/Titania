@@ -2000,7 +2000,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1262035196
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3252,6 +3252,66 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5955910953341609657, guid: d4d504e1d02ca0e4a9bf6dd8ba46b4d6, type: 3}
   m_PrefabInstance: {fileID: 2104210724538530738}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1937355308
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1937355310}
+  - component: {fileID: 1937355309}
+  m_Layer: 0
+  m_Name: HorizonShowcase
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1937355309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1937355308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41b211eb5765e624486f1dad8afef6e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Titania.HorizonShowcaseWorld
+  isProtected: 1
+  sizeInSectors: {x: 16, y: 3, z: 16}
+  seed: 1414091841
+  generateOnStart: 1
+  seaLevel: 96
+  mountainRelief: 132
+  featureScale: 1
+  terrainFill: 0
+  surfaceShellDepth: 40
+  generateOceanAndRiver: 1
+  generateForests: 1
+  generateCrystalCrown: 1
+  generateSkyway: 1
+  initialBrickCapacity: 192
+  jobBatchSize: 1
+  showBenchmarkHud: 1
+--- !u!4 &1937355310
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1937355308}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -96, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1983184928
 GameObject:
   m_ObjectHideFlags: 0
@@ -4505,6 +4565,7 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 1323362752}
   - {fileID: 2123379490}
+  - {fileID: 1937355310}
   - {fileID: 2093278292}
   - {fileID: 418377514}
   - {fileID: 1096133962}

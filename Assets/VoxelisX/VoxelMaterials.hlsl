@@ -4,7 +4,7 @@
 
 #include "Packages/com.voxelis.voxelisx/Runtime/Rendering/Shaders/VoxelisXUtils.hlsl"
 
-#define GET_MATERIAL GetMaterial_Color
+#define GET_MATERIAL GetMaterial
 
 struct VoxelMaterial
 {
