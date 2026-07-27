@@ -59,7 +59,11 @@ namespace Titania
 
         [Tooltip("Strength of the 3D field around the nominal surface. Higher values produce more arches and overhangs.")]
         [Range(0f, 64f)]
-        public float overhangStrength = 28f;
+        public float overhangStrength = 40f;
+
+        [Tooltip("Subtracts sparse 3D Voronoi pockets from the rock field, chipping cliffs into ledges and cavities.")]
+        [Range(0f, 1f)]
+        public float voronoiFractureStrength = 0.72f;
 
         public TerrainFillMode terrainFill = TerrainFillMode.SurfaceShell;
 
@@ -89,6 +93,10 @@ namespace Titania
         [Tooltip("Thickness of the mathematical gyroid isosurface.")]
         [Range(0.06f, 0.42f)]
         public float monumentThickness = 0.19f;
+
+        [Tooltip("Adds fine gyroid octaves, warped silhouette detail, and Voronoi chips to the monument.")]
+        [Range(0f, 2f)]
+        public float monumentFractalDetail = 1.2f;
 
         [Header("Benchmark")]
         [Tooltip("Initial brick capacity for terrain sectors. Sky-only monument sectors reserve much less.")]
@@ -216,7 +224,10 @@ namespace Titania
             float effectiveMonumentRadius = math.min(
                 monumentRadius,
                 math.min(minHorizontalSpan * 0.22f, monumentHeight * 0.56f));
-            float monumentOuterRadius = effectiveMonumentRadius * 1.22f + SectorSize;
+            float monumentOuterRadius =
+                effectiveMonumentRadius *
+                (1.25f + math.clamp(monumentFractalDetail, 0f, 2f) * 0.055f) +
+                SectorSize;
 
             int terrainContentTop = math.min(
                 worldCeiling,
@@ -291,6 +302,7 @@ namespace Titania
                     WorldScale = worldScale,
                     TerrainDetail = terrainDetail,
                     OverhangStrength = overhangStrength,
+                    VoronoiFractureStrength = voronoiFractureStrength,
                     SurfaceShellDepth = surfaceShellDepth,
                     FillToWorldFloor = terrainFill == TerrainFillMode.SolidToWorldFloor ? (byte)1 : (byte)0,
                     GenerateWater = generateWater ? (byte)1 : (byte)0,
@@ -300,6 +312,7 @@ namespace Titania
                     MonumentRadius = effectiveMonumentRadius,
                     MonumentCellScale = monumentCellScale,
                     MonumentThickness = monumentThickness,
+                    MonumentFractalDetail = monumentFractalDetail,
                     EdgeFadeDistance = math.clamp(minHorizontalSpan * 0.105f, 96f, 460f),
 
                     Stone = Blocks.STONE.id,
@@ -487,9 +500,13 @@ namespace Titania
             sizeInSectors = sectors;
             seaLevel = newSeaLevel;
             terrainRelief = newRelief;
+            terrainDetail = 1.3f;
+            overhangStrength = 40f;
+            voronoiFractureStrength = 0.72f;
             surfaceShellDepth = shellDepth;
             monumentRadius = newMonumentRadius;
             monumentHeightFraction = heightFraction;
+            monumentFractalDetail = 1.2f;
             terrainFill = TerrainFillMode.SurfaceShell;
             initialBrickCapacity = 64;
         }
@@ -597,6 +614,7 @@ namespace Titania
             public float WorldScale;
             public float TerrainDetail;
             public float OverhangStrength;
+            public float VoronoiFractureStrength;
             public int SurfaceShellDepth;
             public byte FillToWorldFloor;
             public byte GenerateWater;
@@ -606,6 +624,7 @@ namespace Titania
             public float MonumentRadius;
             public float MonumentCellScale;
             public float MonumentThickness;
+            public float MonumentFractalDetail;
             public float EdgeFadeDistance;
 
             public ushort Stone;
@@ -624,6 +643,12 @@ namespace Titania
                 public float Height;
                 public float Ridge;
                 public float Fine;
+            }
+
+            private struct RockSample
+            {
+                public float Density;
+                public float Geology;
             }
 
             public void Execute(int index)
@@ -741,8 +766,11 @@ namespace Titania
                 TerrainSample terrain,
                 ref long voxelWrites)
             {
-                int densityBandBelow = 28 + (int)math.round(TerrainDetail * 10f);
-                int overhangHeight = 12 + (int)math.ceil(OverhangStrength * 1.35f);
+                int densityBandBelow =
+                    32 +
+                    (int)math.round(TerrainDetail * 12f) +
+                    (int)math.round(VoronoiFractureStrength * 8f);
+                int overhangHeight = 16 + (int)math.ceil(OverhangStrength * 1.55f);
                 int columnBottom = FillToWorldFloor != 0
                     ? WorldMin.y
                     : math.max(WorldMin.y, nominalHeight - SurfaceShellDepth + 1);
@@ -755,6 +783,8 @@ namespace Titania
                 for (int wy = fromY; wy <= toY; wy++)
                 {
                     float density;
+                    RockSample rock = default;
+                    bool sampledDensity = false;
                     if (wy <= nominalHeight - densityBandBelow || TerrainDetail <= 0.001f)
                     {
                         density = nominalHeight - wy + 1f;
@@ -762,8 +792,9 @@ namespace Titania
                     else
                     {
                         float3 position = new float3(worldPosition.x, wy, worldPosition.y);
-                        density = nominalHeight - wy +
-                                  SampleRockDensity(position) * OverhangStrength;
+                        rock = SampleRockDensity(position);
+                        sampledDensity = true;
+                        density = nominalHeight - wy + rock.Density * OverhangStrength;
                     }
 
                     if (density <= 0f)
@@ -771,7 +802,11 @@ namespace Titania
                         continue;
                     }
 
-                    ushort block = ChooseTerrainBlock(wy, density, terrain, worldPosition);
+                    ushort block = ChooseTerrainBlock(
+                        wy,
+                        density,
+                        terrain,
+                        sampledDensity ? rock.Geology : 0f);
                     sector.SetBlock(x, wy - sectorMinY, z, new Block(block));
                     voxelWrites++;
                 }
@@ -781,34 +816,38 @@ namespace Titania
                 int worldY,
                 float density,
                 TerrainSample terrain,
-                float2 worldPosition)
+                float geology)
             {
-                float surfaceThreshold = 2.4f + OverhangStrength * 0.045f;
-                bool exposed = density <= surfaceThreshold;
-                if (exposed && worldY <= SeaLevel + 4)
+                float rockSkinDepth = 7f + OverhangStrength * 0.16f;
+                bool rockSkin = density <= rockSkinDepth;
+                if (rockSkin && worldY <= SeaLevel + 4)
                 {
                     return Sand;
                 }
 
-                if (exposed && worldY >= SeaLevel + TerrainRelief * 0.72f)
+                // Frost is reserved for genuinely high, broad patches instead of a thin
+                // altitude contour. The previous low one-voxel skin produced severe moiré.
+                float frostLine = SeaLevel + TerrainRelief * 1.04f;
+                if (rockSkin && worldY >= frostLine && geology > -0.18f)
                 {
                     return Frost;
                 }
 
-                if (exposed)
+                if (!rockSkin)
                 {
-                    return SurfaceRock;
+                    return Stone;
                 }
 
-                float mineral = Gyroid(
-                    (new float3(worldPosition.x, worldY, worldPosition.y) + SeedOffset) /
-                    math.max(18f, 46f * WorldScale));
-                if (math.abs(mineral) < 0.09f && terrain.Ridge > 0.48f)
+                // Broad coherent patches read as geology. They deliberately do not follow
+                // the density contour, so steep voxel faces do not become alternating bands.
+                if (geology < -0.48f)
                 {
                     return DeepRock;
                 }
 
-                return Stone;
+                return geology > 0.5f && terrain.Ridge < 0.86f
+                    ? SurfaceRock
+                    : Stone;
             }
 
             private TerrainSample SampleTerrain(float2 worldPosition)
@@ -834,10 +873,16 @@ namespace Titania
                 float fineA = noise.snoise(warped / (54f * scale / detail));
                 float fineB = noise.snoise(
                     warped / (23f * scale / detail) + new float2(31.4f, -18.6f));
+                float ridgeMicro = 1f - math.abs(fineB);
+                ridgeMicro = math.pow(math.saturate(ridgeMicro), 3.4f);
+                float micro = noise.snoise(
+                    warped / (11.5f * scale / detail) + new float2(-43.1f, 27.9f));
 
                 float2 cellular = noise.cellular(warped / (96f * scale / detail));
                 float cellEdge = math.saturate(
                     1f - (cellular.y - cellular.x) * 7.5f);
+                float cellPocket = math.saturate((0.43f - cellular.x) * 3.8f);
+                cellPocket *= cellPocket * (3f - 2f * cellPocket);
 
                 float height =
                     SeaLevel + 48f +
@@ -846,7 +891,10 @@ namespace Titania
                     (ridgeFine - 0.32f) * TerrainRelief * 0.24f +
                     fineA * (11f * detail) +
                     fineB * (4.5f * detail) -
-                    cellEdge * (13f * detail);
+                    (ridgeMicro - 0.28f) * (7f * detail) +
+                    micro * (2.2f * detail) -
+                    cellEdge * (10f * detail) -
+                    cellPocket * (7f * detail * VoronoiFractureStrength);
 
                 // Preserve a broad viewing court around the vertical monument while retaining detail.
                 float radialDistance = math.length(worldPosition - WorldCenter);
@@ -873,7 +921,7 @@ namespace Titania
                 };
             }
 
-            private float SampleRockDensity(float3 worldPosition)
+            private RockSample SampleRockDensity(float3 worldPosition)
             {
                 float scale = math.max(0.4f, WorldScale);
                 float detail = math.max(0.12f, TerrainDetail);
@@ -891,8 +939,30 @@ namespace Titania
                 float folded = 1f - math.abs(Gyroid(
                     warped / (19f * scale / math.sqrt(detail))));
                 folded = folded * 2f - 1f;
+                float arch = math.pow(math.saturate(1f - math.abs(coarse)), 3f);
+                arch = arch * 2f - 1f;
 
-                return coarse * 0.56f + fine * 0.27f + folded * 0.17f;
+                // Fast 3D Worley F1 is enough here: only small cell cores subtract density.
+                // The thresholded subtraction creates chipped ledges rather than a uniform
+                // cellular texture, and reuses the same sample for broad material patches.
+                float2 voronoi = noise.cellular2x2x2(
+                    warped / (46f * scale / math.sqrt(detail)) +
+                    new float3(7.1f, -11.3f, 19.7f));
+                float fracture = math.saturate((0.43f - voronoi.x) * 4.2f);
+                fracture *= fracture * (3f - 2f * fracture);
+
+                float density =
+                    coarse * 0.43f +
+                    fine * 0.25f +
+                    folded * 0.14f +
+                    arch * 0.18f -
+                    fracture * (0.36f * VoronoiFractureStrength);
+
+                return new RockSample
+                {
+                    Density = density,
+                    Geology = coarse * 0.82f + fine * 0.18f
+                };
             }
 
             private void WriteMonumentColumn(
@@ -906,7 +976,7 @@ namespace Titania
             {
                 float2 delta = worldPosition - WorldCenter;
                 float radius = math.length(delta);
-                if (radius > MonumentRadius * 1.2f)
+                if (radius > MonumentRadius * 1.36f)
                 {
                     return;
                 }
@@ -916,51 +986,71 @@ namespace Titania
                 int toY = math.min(MonumentTop, sectorMaxY);
                 float angle = math.atan2(delta.y, delta.x);
                 const float tau = math.PI * 2f;
+                float detail = math.max(0f, MonumentFractalDetail);
 
                 for (int wy = fromY; wy <= toY; wy++)
                 {
                     float t = (wy - MonumentBase) / (float)monumentHeight;
+                    float3 baseQ = new float3(
+                        delta.x,
+                        wy - MonumentBase,
+                        delta.y) / MonumentCellScale;
+                    float warp = noise.snoise(
+                        baseQ * 0.19f + SeedOffset * 0.0019f);
                     float taper = math.pow(math.saturate(1f - t), 0.7f);
                     float targetRadius =
                         MonumentRadius * (0.085f + 0.915f * taper) *
-                        (1f + math.sin(t * tau * 3f) * 0.055f);
+                        (1f +
+                         math.sin(t * tau * 3f) * 0.055f +
+                         warp * (0.032f * detail));
                     float bandHalfWidth = math.lerp(
                         MonumentRadius * 0.16f,
                         math.max(7f, MonumentRadius * 0.045f),
-                        t);
+                        t) * (1f + warp * (0.11f * detail));
                     float radialDistance = math.abs(radius - targetRadius);
                     if (radialDistance > bandHalfWidth)
                     {
                         continue;
                     }
 
-                    float3 q = new float3(
-                        delta.x,
-                        wy - MonumentBase,
-                        delta.y) / MonumentCellScale;
-                    float warp = noise.snoise(
-                        q * 0.23f + SeedOffset * 0.0019f);
-                    q += new float3(
+                    float3 q = baseQ + new float3(
                         warp,
                         math.sin(warp * 2.43f),
-                        math.cos(warp * 2.17f)) * 1.35f;
+                        math.cos(warp * 2.17f)) * (1.25f + detail * 0.24f);
 
                     float coarseGyroid = Gyroid(q);
                     float fineGyroid = Gyroid(
                         q * 2.03f + new float3(1.7f, -2.1f, 0.9f));
-                    float field = math.abs(coarseGyroid + fineGyroid * 0.38f);
+                    float microGyroid = Gyroid(
+                        q * 4.07f + new float3(-2.4f, 0.8f, 3.1f));
+                    float field = math.abs(
+                        coarseGyroid +
+                        fineGyroid * 0.36f +
+                        microGyroid * (0.12f * detail));
                     float envelope = 1f - radialDistance / bandHalfWidth;
-                    float threshold = MonumentThickness * (0.76f + envelope * 0.34f);
+                    float threshold =
+                        MonumentThickness *
+                        (0.75f + envelope * 0.36f) *
+                        (1f + warp * 0.1f * detail);
 
-                    // Six twisting ribs and dyadic rings make the porous field read as one monument.
+                    // Subtract sparse Voronoi cores from the sheet for fractured rims and
+                    // windows. The structural ribs remain intact across those voids.
+                    float2 monumentCells = noise.cellular2x2x2(
+                        q * 0.53f + SeedOffset * 0.0041f);
+                    float chip = math.saturate((0.4f - monumentCells.x) * 4.4f);
+                    chip *= chip * (3f - 2f * chip);
+                    float fracturedField =
+                        field + chip * threshold * (1.35f * detail);
+
+                    // Six twisting ribs and sparse Cantor levels make the porous field read
+                    // as one structure without a regular horizontal stripe pattern.
                     float ribArcDistance =
                         math.abs(math.sin(angle * 3f + t * tau * 4.5f)) *
                         math.max(targetRadius, 1f);
                     bool rib = radialDistance <= 1.8f && ribArcDistance <= 2.6f;
-                    float ringDistance = DistanceToNearestInteger(t * 16f) *
-                                         (monumentHeight / 16f);
+                    float ringDistance = DistanceToCantorLevel(t) * monumentHeight;
                     bool ring = ringDistance <= 1.15f && radialDistance <= 1.7f;
-                    bool gyroidSurface = field <= threshold;
+                    bool gyroidSurface = fracturedField <= threshold;
 
                     if (!gyroidSurface && !rib && !ring)
                     {
@@ -970,7 +1060,7 @@ namespace Titania
                     ushort block;
                     bool rareLight =
                         gyroidSurface &&
-                        field <= threshold * 0.13f &&
+                        fracturedField <= threshold * 0.13f &&
                         (((int)math.floor(t * 96f) + (int)math.floor(angle * 7f)) & 15) == 0;
                     if (rareLight)
                     {
@@ -982,7 +1072,7 @@ namespace Titania
                     }
                     else
                     {
-                        block = fineGyroid > 0f ? MonumentLight : MonumentDark;
+                        block = warp > 0.08f ? MonumentLight : MonumentDark;
                     }
 
                     sector.SetBlock(x, wy - sectorMinY, z, new Block(block));
@@ -999,9 +1089,15 @@ namespace Titania
             }
 
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            private static float DistanceToNearestInteger(float value)
+            private static float DistanceToCantorLevel(float value)
             {
-                return math.abs(value - math.round(value));
+                float distance = math.min(
+                    math.abs(value - 1f / 3f),
+                    math.abs(value - 2f / 3f));
+                distance = math.min(distance, math.abs(value - 1f / 9f));
+                distance = math.min(distance, math.abs(value - 2f / 9f));
+                distance = math.min(distance, math.abs(value - 7f / 9f));
+                return math.min(distance, math.abs(value - 8f / 9f));
             }
         }
     }
