@@ -85,3 +85,7 @@ Assets/_Recovery.*
 
 # In-game .vxw save files (exe-relative saves/ folder, can be large)
 /saves/
+
+# Python bytecode from Tools/ scripts
+__pycache__/
+*.py[cod]
