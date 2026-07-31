@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -794,6 +794,10 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
         [Obsolete]
     #endif
         private readonly RTHandle[] cloudsRTHandles = new RTHandle[2]; // avoid GC allocation
+// VOXELISX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
+// no longer have a base method. RecordRenderGraph below already performs the same
+// work, so they are simply compiled out on 6.5+.
+#if !UNITY_6000_5_OR_NEWER
         public override void OnCameraSetup(CommandBuffer cmd, ref RenderingData renderingData)
         {
             RenderTextureDescriptor desc = renderingData.cameraData.cameraTargetDescriptor;
@@ -859,7 +863,12 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
                 ConfigureTarget(cloudsColorHandle, cloudsColorHandle);
             }
         }
+#endif
 
+// VOXELISX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
+// no longer have a base method. RecordRenderGraph below already performs the same
+// work, so they are simply compiled out on 6.5+.
+#if !UNITY_6000_5_OR_NEWER
     #if UNITY_6000_0_OR_NEWER
         [Obsolete]
     #endif
@@ -918,6 +927,7 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
             cmd.Clear();
             CommandBufferPool.Release(cmd);
         }
+#endif
         #endregion
 
     #if UNITY_6000_0_OR_NEWER
@@ -1219,6 +1229,10 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
         }
 
         #region Non Render Graph Pass
+// VOXELISX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
+// no longer have a base method. RecordRenderGraph below already performs the same
+// work, so they are simply compiled out on 6.5+.
+#if !UNITY_6000_5_OR_NEWER
     #if UNITY_6000_0_OR_NEWER
         [Obsolete]
     #endif
@@ -1243,7 +1257,12 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
 
             ConfigureTarget(probeColorHandle, probeColorHandle);
         }
+#endif
 
+// VOXELISX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
+// no longer have a base method. RecordRenderGraph below already performs the same
+// work, so they are simply compiled out on 6.5+.
+#if !UNITY_6000_5_OR_NEWER
     #if UNITY_6000_0_OR_NEWER
         [Obsolete]
     #endif
@@ -1321,6 +1340,7 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
             
             CommandBufferPool.Release(cmd);
         }
+#endif
         #endregion
 
     #if UNITY_6000_0_OR_NEWER
@@ -1529,6 +1549,10 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
             return RenderSettings.sun;
         }
 
+// VOXELISX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
+// no longer have a base method. RecordRenderGraph below already performs the same
+// work, so they are simply compiled out on 6.5+.
+#if !UNITY_6000_5_OR_NEWER
     #if UNITY_6000_0_OR_NEWER
         [Obsolete]
     #endif
@@ -1567,7 +1591,12 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
 
             ConfigureTarget(shadowTextureHandle, shadowTextureHandle);
         }
+#endif
 
+// VOXELISX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
+// no longer have a base method. RecordRenderGraph below already performs the same
+// work, so they are simply compiled out on 6.5+.
+#if !UNITY_6000_5_OR_NEWER
     #if UNITY_6000_0_OR_NEWER
         [Obsolete]
     #endif
@@ -1701,6 +1730,7 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
             cmd.Clear();
             CommandBufferPool.Release(cmd);
         }
+#endif
         #endregion
 
     #if UNITY_6000_0_OR_NEWER
