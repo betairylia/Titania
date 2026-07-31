@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &-8322510222249456412
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -19,7 +19,7 @@ MonoBehaviour:
   postProcessMaterialFlip: {fileID: 2100000, guid: 8840ef036211180419e16f4e18e1b94d, type: 2}
   maximumAverageFrames: 8
   buildAccelerationStructure: 1
-  bounceCountOpaque: 5
+  bounceCountOpaque: 2
   bounceCountTransparent: 2
   samplesPerPixel: 1
   blueNoiseTexture: {fileID: 2800000, guid: deb148f9b4ff32a4483185b8d7ae5984, type: 3}
@@ -27,7 +27,7 @@ MonoBehaviour:
   sunDiskRadiusRadians: 0.004363323
   sunFlareRadiusRadians: 0.03490659
   indirectDenoising:
-    mode: 2
+    mode: 0
     separable15Tap:
       radius: 7
       distanceSigma: 18
@@ -40,7 +40,7 @@ MonoBehaviour:
       relativeDepthSigma: 0.01
       radianceSigma: 4
   resolveDeltaCheckerboard: 1
-  enableTemporalRadiance: 1
+  enableTemporalRadiance: 0
   temporalRadianceCurrentFrameMinWeight: 0.03
   temporalRadianceDepthRejection: 1
   temporalRadianceDepthTolerance: 0.05
@@ -79,7 +79,6 @@ MonoBehaviour:
   - {fileID: 7182994337520864743}
   - {fileID: 7169893456807014353}
   m_RendererFeatureMap: e48c43230c81808c75d7e2e7859e1930e7cd92f74a1faf63d12f617a1c948063
-  m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
@@ -107,9 +106,10 @@ MonoBehaviour:
   m_DepthTextureFormat: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
+  m_TileOnlyMode: 0
 --- !u!114 &3465975686196549493
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -127,7 +127,7 @@ MonoBehaviour:
   m_VolumetricCloudsMaterial: {fileID: 0}
 --- !u!114 &7169893456807014353
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -153,7 +153,7 @@ MonoBehaviour:
     SampleCount: -1
 --- !u!114 &7182994337520864743
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}

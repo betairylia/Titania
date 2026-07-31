@@ -238,10 +238,10 @@ namespace Titania
             "Rootstone",
             0x81AA,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
+                new Color(0.957f, 0.984f, 0.996f, 1f),
                 new Color(0f, 0f, 0f, 1f),
-                0f,
-                0f,
+                0.5f,
+                0.5f,
                 1f,
                 0f));
 
@@ -262,48 +262,48 @@ namespace Titania
             "Trinechime",
             0x01AC,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
+                new Color(0.565f, 0.808f, 0.612f, 1f),
                 new Color(0f, 0f, 0f, 1f),
-                0f,
-                0f,
                 1f,
-                0f));
+                1f,
+                1.5f,
+                0.5f));
 
         public static readonly BlockDefinition M_5X = new BlockDefinition(
             "M_5X",
             "Quintchime",
             0x01AD,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
+                new Color(1f, 0.82f, 0.404f, 1f),
                 new Color(0f, 0f, 0f, 1f),
-                0f,
-                0f,
                 1f,
-                0f));
+                1f,
+                1.5f,
+                0.75f));
 
         public static readonly BlockDefinition M_7X = new BlockDefinition(
             "M_7X",
             "Septchime",
             0x01AE,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
+                new Color(0.945f, 0.357f, 0.333f, 1f),
                 new Color(0f, 0f, 0f, 1f),
-                0f,
-                0f,
                 1f,
-                0f));
+                1f,
+                1.5f,
+                1f));
 
         public static readonly BlockDefinition M_11X = new BlockDefinition(
             "M_11X",
             "Undechime",
             0x01AF,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
+                new Color(0.718f, 0.659f, 0.8f, 1f),
                 new Color(0f, 0f, 0f, 1f),
-                0f,
-                0f,
                 1f,
-                0f));
+                1f,
+                1.5f,
+                1.5f));
 
         public static readonly BlockDefinition PC21 = new BlockDefinition(
             "PC21",
@@ -634,8 +634,8 @@ namespace Titania
             "Mysterious Light",
             0x84A1,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
-                new Color(0f, 0f, 0f, 1f),
+                new Color(0.42f, 0.682f, 0.6f, 1f),
+                new Color(0.42f, 0.682f, 0.6f, 1f),
                 0f,
                 0f,
                 1f,
@@ -646,8 +646,8 @@ namespace Titania
             "Magical Light",
             0x84A2,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
-                new Color(0f, 0f, 0f, 1f),
+                new Color(0.945f, 0.565f, 0.753f, 1f),
+                new Color(0.945f, 0.565f, 0.753f, 1f),
                 0f,
                 0f,
                 1f,
@@ -658,8 +658,8 @@ namespace Titania
             "Snowy Light",
             0x84A3,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
-                new Color(0f, 0f, 0f, 1f),
+                new Color(0.957f, 0.984f, 0.996f, 1f),
+                new Color(0.957f, 0.984f, 0.996f, 1f),
                 0f,
                 0f,
                 1f,
@@ -670,8 +670,8 @@ namespace Titania
             "Foresty Light",
             0x84A4,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
-                new Color(0f, 0f, 0f, 1f),
+                new Color(0.839f, 0.882f, 0.6f, 1f),
+                new Color(0.839f, 0.882f, 0.6f, 1f),
                 0f,
                 0f,
                 1f,
@@ -682,8 +682,8 @@ namespace Titania
             "Royal Light",
             0x84A5,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
-                new Color(0f, 0f, 0f, 1f),
+                new Color(0.984f, 0.82f, 0.459f, 1f),
+                new Color(0.984f, 0.82f, 0.459f, 1f),
                 0f,
                 0f,
                 1f,
@@ -694,8 +694,8 @@ namespace Titania
             "Lava Light",
             0x84A6,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
-                new Color(0f, 0f, 0f, 1f),
+                new Color(0.957f, 0.537f, 0.263f, 1f),
+                new Color(0.957f, 0.537f, 0.263f, 1f),
                 0f,
                 0f,
                 1f,
@@ -706,8 +706,8 @@ namespace Titania
             "Celestial Light",
             0x84A7,
             new BlockAppearance(
-                new Color(0.7f, 0.4f, 0.7f, 1f),
-                new Color(0f, 0f, 0f, 1f),
+                new Color(0.776f, 0.898f, 0.933f, 1f),
+                new Color(0.776f, 0.898f, 0.933f, 1f),
                 0f,
                 0f,
                 1f,
