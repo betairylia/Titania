@@ -44,6 +44,10 @@ are about to modify* (game changes → Titania; engine changes → VoxelisX; phy
   `dotnet build Assembly-CSharp.csproj` (game) · `voxelis.voxelisx.csproj` / `voxelis.Core.csproj`
   (engine) · `voxelis.Unity.Physics.csproj` (physics fork) · `voxelis.voxelisx.tests.csproj` (tests).
   These csprojs are Unity-generated — never edit them.
+- **Block palette PNG** (external colour reference, e.g. MagicaVoxel/Aseprite):
+  `python Tools/generate_block_palette.py [--list]` → `Tools/BlockPalette.png`. One 16 px square per
+  `BlockDefinitions.csv` row that has an albedo (colourless `*_H`/`*_T` rows skipped, duplicate
+  colours kept), packed CSV-order into a near-square grid on black. `--cell/--cols/--bg/--out`.
 - **Tests**: NUnit Editor tests live in `VoxelisX/Tests/Editor` (storage, topology, dirty/alien
   propagation, save/load, render layout, contact manifolds). The package is registered as a
   `testable`, so they run in this project's Unity Test Runner (in-editor; ask the user to run them).
