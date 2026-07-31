@@ -252,10 +252,10 @@ namespace Titania
             new BlockAppearance(
                 new Color(0.5f, 0.6f, 0.9f, 1f),
                 new Color(0f, 0f, 0f, 1f),
-                0.98f,
+                1f,
                 1f,
                 1.5f,
-                1f));
+                0.2f));
 
         public static readonly BlockDefinition M_3X = new BlockDefinition(
             "M_3X",

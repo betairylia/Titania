@@ -256,6 +256,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!1 &222511518
 GameObject:
@@ -393,7 +395,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 3000
+  far clip plane: 6000
   field of view: 60.000004
   orthographic: 0
   orthographic size: 5
@@ -420,8 +422,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 10, z: 0}
+  m_LocalRotation: {x: 0.056311954, y: -0.6815553, z: -0.05274199, w: -0.7276879}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -772,12 +774,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 418377509}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1451126157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &418377515
 MonoBehaviour:
@@ -791,6 +793,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!114 &418377516
 MonoBehaviour:
@@ -1223,6 +1227,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!1 &832575517
 GameObject:
@@ -1360,6 +1366,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!1 &904656432
 GameObject:
@@ -1448,6 +1456,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!1 &912271788
 GameObject:
@@ -1655,6 +1665,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3bbac7d361946edaa4754b3a65205d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
   numSectors:
     x: 8
@@ -1669,12 +1681,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1096133959}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1451126157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1096133963
 MonoBehaviour:
@@ -1748,14 +1760,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1161193841}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c6a6bfa3fd34e77bdb2bb2dc63ff1d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VL32FileLoader
   vl32FilePath: F:\RP_Games\VoxelisX-family\VoxelisX\StressTest\san-miguel.2048.vl32
   swapYAndZ: 0
-  loadAsStone: 0
+  loadAsStone: 1
 --- !u!114 &1161193845
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1768,6 +1780,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!4 &1161193846
 Transform:
@@ -1782,7 +1796,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1451126157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1161193847
 MonoBehaviour:
@@ -1791,12 +1805,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1161193841}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c6a6bfa3fd34e77bdb2bb2dc63ff1d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VL32FileLoader
-  vl32FilePath: F:\RP_Games\VoxelisX-family\VoxelisX\StressTest\san-miguel.4096.vl32
+  vl32FilePath: F:\RP_Games\VoxelisX-family\VoxelisX\StressTest\san-miguel.8192.vl32
   swapYAndZ: 0
   loadAsStone: 1
 --- !u!1 &1229203751
@@ -1860,6 +1874,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!114 &1229203755
 MonoBehaviour:
@@ -2022,12 +2038,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1262035195}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1451126157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1262035199
 MonoBehaviour:
@@ -2080,6 +2096,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!114 &1262035203
 MonoBehaviour:
@@ -2195,6 +2213,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!1 &1323362751
 GameObject:
@@ -2434,6 +2454,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!1 &1413039592
 GameObject:
@@ -2481,6 +2503,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!4 &1413039596
 Transform:
@@ -2601,6 +2625,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!4 &1417524162
 Transform:
@@ -2615,7 +2641,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1451126157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1417524163
 MonoBehaviour:
@@ -2683,6 +2709,45 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   voxFilePath: Vox/vox-models-master/#treehouse/#treehouse.vox
+--- !u!1 &1451126156
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1451126157}
+  m_Layer: 0
+  m_Name: ====Worlds====
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1451126157
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1451126156}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1937355310}
+  - {fileID: 2093278292}
+  - {fileID: 418377514}
+  - {fileID: 1096133962}
+  - {fileID: 1262035198}
+  - {fileID: 1638671887}
+  - {fileID: 1417524162}
+  - {fileID: 1161193846}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1481054655
 GameObject:
   m_ObjectHideFlags: 0
@@ -2770,6 +2835,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!1 &1513280953
 GameObject:
@@ -2797,8 +2864,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1513280953}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 10, z: 0}
+  m_LocalRotation: {x: 0.056311954, y: -0.6815553, z: -0.05274199, w: -0.7276879}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2831,7 +2898,7 @@ MonoBehaviour:
     FieldOfView: 60.000004
     OrthographicSize: 5
     NearClipPlane: 0.3
-    FarClipPlane: 3000
+    FarClipPlane: 6000
     Dutch: 0
     ModeOverride: 0
     PhysicalProperties:
@@ -3017,6 +3084,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!4 &1638671887
 Transform:
@@ -3026,12 +3095,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1638671883}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1451126157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1638671888
 MonoBehaviour:
@@ -3092,6 +3161,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 0
 --- !u!4 &1693632875
 Transform:
@@ -3268,7 +3339,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1937355309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3281,21 +3352,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41b211eb5765e624486f1dad8afef6e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Titania.HorizonShowcaseWorld
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
   isProtected: 1
-  sizeInSectors: {x: 16, y: 3, z: 16}
-  seed: 1414091841
+  sizeInSectors: {x: 32, y: 8, z: 32}
+  seed: 42
   generateOnStart: 1
-  seaLevel: 96
-  mountainRelief: 132
-  featureScale: 1
+  seaLevel: 128
+  terrainRelief: 140
+  worldScale: 1
+  terrainDetail: 1.35
+  overhangStrength: 40
+  voronoiFractureStrength: 0.72
   terrainFill: 0
-  surfaceShellDepth: 40
-  generateOceanAndRiver: 1
-  generateForests: 1
-  generateCrystalCrown: 1
-  generateSkyway: 1
-  initialBrickCapacity: 192
-  jobBatchSize: 1
+  surfaceShellDepth: 64
+  generateWater: 1
+  generateGyroidMonument: 1
+  monumentHeightFraction: 0.86
+  monumentRadius: 420
+  monumentCellScale: 30
+  monumentThickness: 0.25
+  monumentFractalDetail: 1.55
+  initialBrickCapacity: 64
+  jobBatchSize: 4
   showBenchmarkHud: 1
 --- !u!4 &1937355310
 Transform:
@@ -3305,12 +3384,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1937355308}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -96, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -128, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1451126157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1983184928
 GameObject:
@@ -3373,7 +3452,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2093278292
 Transform:
   m_ObjectHideFlags: 0
@@ -3382,12 +3461,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2093278290}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -512, y: -200, z: -512}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1451126157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2093278293
 MonoBehaviour:
@@ -3401,8 +3480,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ca9afce25f0455eb669557ea3fc8b54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isProtected: 0
-  numSectors: {x: 16, y: 2, z: 16}
+  _isStatic: 0
+  _shouldResetMotionVectors: 0
+  isProtected: 1
+  numSectors: {x: 4, y: 2, z: 4}
 --- !u!114 &2093278294
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4565,18 +4646,11 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 1323362752}
   - {fileID: 2123379490}
-  - {fileID: 1937355310}
-  - {fileID: 2093278292}
-  - {fileID: 418377514}
-  - {fileID: 1096133962}
-  - {fileID: 1262035198}
-  - {fileID: 1638671887}
   - {fileID: 1413039596}
   - {fileID: 677507417}
   - {fileID: 780538860}
+  - {fileID: 1451126157}
   - {fileID: 1693632875}
   - {fileID: 1983184929}
-  - {fileID: 1417524162}
-  - {fileID: 1161193846}
   - {fileID: 5194266677940547125}
   - {fileID: 503242773}
