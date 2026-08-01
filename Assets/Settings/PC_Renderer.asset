@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ae13139a64980e43843121a61fad6b5, type: 3}
   m_Name: VoxelisXRendererFeature
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   tracer: {fileID: 4807578003741378534, guid: bff544cbe0384a8409d64cfca7bef279, type: 3}
   indirectPipelineShader: {fileID: 4800000, guid: 96cc1c6f5c8a4f8a98fd70a9d7d3ad4e, type: 3}
   indirectATrousShader: {fileID: 4800000, guid: a60ea48abaf34144a879c32616e87010, type: 3}
@@ -49,6 +49,58 @@ MonoBehaviour:
   temporalRadianceNormalThreshold: 0.85
   temporalRadianceBilinearHistory: 1
   debugView: 0
+--- !u!114 &-3853997632557727706
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8168f21fd9087e34baa03f1bf0e141e7, type: 3}
+  m_Name: VoxelisXBudgetRendererFeature
+  m_EditorClassIdentifier: voxelis.voxelisx::VoxelisXBudgetRendererFeature
+  m_Active: 1
+  tracer: {fileID: 4807578003741378534, guid: 55d674198709c7a42904c5ab6c830c59, type: 3}
+  budgetShadeShader: {fileID: 4800000, guid: 45eadce9c9914824caf5b6ae9b3501d3, type: 3}
+  postProcessMaterialFlip: {fileID: 2100000, guid: 8840ef036211180419e16f4e18e1b94d, type: 2}
+  maximumAverageFrames: 40
+  blueNoiseTexture: {fileID: 2800000, guid: deb148f9b4ff32a4483185b8d7ae5984, type: 3}
+  budgetTrace:
+    buildAccelerationStructure: 1
+    enableDelta: 1
+    transparentSkipLimit: 6
+    deltaSmoothnessThreshold: 0.99
+    enableSunShadow: 1
+    aoSampleCount: 1
+    aoMaxDistance: 40
+    maximumAverageFrames: 40
+  budgetShading:
+    skyIntensity: 2.5
+    skyDiffuseMip: 0
+    skySpecularMaxMip: 0
+    aoStrength: 1
+    aoAffectsSpecular: 1
+  enableSpatialFilter: 1
+  aTrous:
+    iterations: 2
+    useFaceHash: 0
+    jitterTaps: 1
+    normalPower: 64
+    depthSigma: 1
+    relativeDepthSigma: 0.01
+    radianceSigma: 4
+  resolveDeltaCheckerboard: 1
+  enableTemporalAccumulation: 1
+  temporalCurrentFrameMinWeight: 0
+  temporalDepthRejection: 1
+  temporalDepthTolerance: 0.05
+  temporalRelativeDepthTolerance: 0.01
+  temporalNormalRejection: 1
+  temporalNormalThreshold: 0.85
+  temporalBilinearHistory: 1
+  debugView: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75,10 +127,11 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 7200000, guid: b9a23f869c4fd45f19c5ada54dd82176, type: 3}
   m_RendererFeatures:
   - {fileID: -8322510222249456412}
+  - {fileID: -3853997632557727706}
   - {fileID: 3465975686196549493}
   - {fileID: 7182994337520864743}
   - {fileID: 7169893456807014353}
-  m_RendererFeatureMap: e48c43230c81808c75d7e2e7859e1930e7cd92f74a1faf63d12f617a1c948063
+  m_RendererFeatureMap: e48c43230c81808c2640339292d983ca75d7e2e7859e1930e7cd92f74a1faf63d12f617a1c948063
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
