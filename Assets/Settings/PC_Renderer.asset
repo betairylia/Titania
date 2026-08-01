@@ -19,15 +19,15 @@ MonoBehaviour:
   postProcessMaterialFlip: {fileID: 2100000, guid: 8840ef036211180419e16f4e18e1b94d, type: 2}
   maximumAverageFrames: 8
   buildAccelerationStructure: 1
-  bounceCountOpaque: 2
-  bounceCountTransparent: 2
+  bounceCountOpaque: 12
+  bounceCountTransparent: 12
   samplesPerPixel: 1
   blueNoiseTexture: {fileID: 2800000, guid: deb148f9b4ff32a4483185b8d7ae5984, type: 3}
   enableSkySun: 0
   sunDiskRadiusRadians: 0.004363323
   sunFlareRadiusRadians: 0.03490659
   indirectDenoising:
-    mode: 0
+    mode: 2
     separable15Tap:
       radius: 7
       distanceSigma: 18
@@ -40,7 +40,7 @@ MonoBehaviour:
       relativeDepthSigma: 0.01
       radianceSigma: 4
   resolveDeltaCheckerboard: 1
-  enableTemporalRadiance: 0
+  enableTemporalRadiance: 1
   temporalRadianceCurrentFrameMinWeight: 0.03
   temporalRadianceDepthRejection: 1
   temporalRadianceDepthTolerance: 0.05
