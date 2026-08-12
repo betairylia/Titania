@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ae13139a64980e43843121a61fad6b5, type: 3}
   m_Name: VoxelisXRendererFeature
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   tracer: {fileID: 4807578003741378534, guid: bff544cbe0384a8409d64cfca7bef279, type: 3}
   indirectPipelineShader: {fileID: 4800000, guid: 96cc1c6f5c8a4f8a98fd70a9d7d3ad4e, type: 3}
   indirectATrousShader: {fileID: 4800000, guid: a60ea48abaf34144a879c32616e87010, type: 3}

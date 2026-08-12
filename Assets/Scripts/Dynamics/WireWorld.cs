@@ -78,52 +78,6 @@ namespace Dynamics
         public float3 WorldDir; // world-space, un-normalized (Σ motorPos - sourcePos). ~0 if sources cancel.
     }
 
-    /// <summary>
-    /// Legacy placeholder automata extracted from WireWorld.
-    /// Kept for experimentation and regression checks.
-    /// </summary>
-    [BurstCompile]
-    public struct LegacyNeighborhoodSolidCountJob : IJobParallelForDefer
-    {
-        public NativeArray<VoxelisXWorld.BrickInfo> brickInfos;
-
-        public void Execute(int index)
-        {
-            VoxelisXWorld.BrickInfo brickInfo = brickInfos[index];
-            SectorHandle workingSector = brickInfo.Sector;
-
-            SectorNeighborhoodReaderHelper readerHelper =
-                new SectorNeighborhoodReaderHelper(
-                    brickInfo.Sector,
-                    brickInfo.Neighbors
-                );
-
-            for (int x = 0; x < 8; x++)
-            {
-                for (int y = 0; y < 8; y++)
-                {
-                    for (int z = 0; z < 8; z++)
-                    {
-                        int3 blockPos = brickInfo.BrickOrigin + new int3(x, y, z);
-
-                        byte solid = 0;
-                        foreach (var d in NeighborhoodSettings.Directions)
-                        {
-                            solid += (byte)((readerHelper.GetBlock(blockPos + d).id > 0) ? 1 : 0);
-                        }
-
-                        workingSector.SetBlock(
-                            blockPos.x,
-                            blockPos.y,
-                            blockPos.z,
-                            (solid == 4) ? new Block(15, 15, 15, false) : default
-                        );
-                    }
-                }
-            }
-        }
-    }
-
     [BurstCompile]
     public struct WireWorldJob : IJobParallelForDefer
     {
@@ -355,11 +309,12 @@ namespace Dynamics
         private bool HasDynamicBody(Guid128 entityId)
         {
             return world != null
-                && world.bodies != null
-                && world.bodies.TryGetValue(entityId, out VoxelBody body)
-                && body != null
-                && body.enabled
-                && !body.isStatic;
+                   && world.entities.TryGetValue(entityId, out VoxelEntity e)
+                   && !e.IsStatic
+                   && world.bodies != null
+                   && world.bodies.TryGetValue(entityId, out VoxelBody body)
+                   && body != null
+                   && body.enabled;
         }
 
         /// <summary>
