@@ -1688,8 +1688,8 @@ static VoxelMaterial GetMaterial_Color(int ID)
     VoxelMaterial mat;
 
     float3 color = float3(((ID >> 11) & 0x1F) / 31.0, ((ID >> 6) & 0x1F) / 31.0, ((ID >> 1) & 0x1F) / 31.0);
-    mat.albedo = color * (1 - (ID & 0b01));
-    mat.emission = color * (ID & 0b01) * 1.0;
+    mat.albedo = color * (1 - (ID & 0x1));
+    mat.emission = color * (ID & 0x1) * 1.0;
 
     mat.smoothness = 0.0;
     mat.metallic = 0.0;

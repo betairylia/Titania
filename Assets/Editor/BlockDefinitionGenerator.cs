@@ -206,8 +206,8 @@ namespace Titania.Editor
             builder.AppendLine("    VoxelMaterial mat;");
             builder.AppendLine();
             builder.AppendLine("    float3 color = float3(((ID >> 11) & 0x1F) / 31.0, ((ID >> 6) & 0x1F) / 31.0, ((ID >> 1) & 0x1F) / 31.0);");
-            builder.AppendLine("    mat.albedo = color * (1 - (ID & 0b01));");
-            builder.AppendLine("    mat.emission = color * (ID & 0b01) * 1.0;");
+            builder.AppendLine("    mat.albedo = color * (1 - (ID & 0x1));");
+            builder.AppendLine("    mat.emission = color * (ID & 0x1) * 1.0;");
             builder.AppendLine();
             builder.AppendLine("    mat.smoothness = 0.0;");
             builder.AppendLine("    mat.metallic = 0.0;");

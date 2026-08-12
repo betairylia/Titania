@@ -89,3 +89,4 @@ Assets/_Recovery.*
 # Python bytecode from Tools/ scripts
 __pycache__/
 *.py[cod]
+Vox/Titania/

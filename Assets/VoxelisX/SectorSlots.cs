@@ -37,13 +37,13 @@ namespace VoxelisX
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void SetMeta(ref this Sector sector, int x, int y, int z, Meta meta)
         {
-            sector.SetSlot((SectorSlotId)TitaniaSectorSlots.Meta, x, y, z, meta);
+            sector.SetVoxelSlot((SectorSlotId)TitaniaSectorSlots.Meta, x, y, z, meta);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Meta GetMeta(ref this Sector sector, int x, int y, int z)
         {
-            return sector.GetSlot<Meta>((SectorSlotId)TitaniaSectorSlots.Meta, x, y, z);
+            return sector.GetVoxelSlot<Meta>((SectorSlotId)TitaniaSectorSlots.Meta, x, y, z);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]

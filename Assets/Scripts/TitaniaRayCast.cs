@@ -239,7 +239,7 @@ namespace DefaultNamespace
                 EndDrag();
             }
 
-            bool willBeStatic = !body.isStatic;
+            bool willBeStatic = !entity.IsStatic;
             if (!willBeStatic && IsProtectedWorld(entity))
             {
                 Debug.Log("The protected world entity cannot be unfrozen.", entity);
@@ -251,7 +251,7 @@ namespace DefaultNamespace
                 StopBodyMotion(body);
             }
 
-            body.isStatic = willBeStatic;
+            entity.IsStatic = willBeStatic;
             Debug.Log($"{entity.name} is now {(willBeStatic ? "frozen" : "moving")}.", entity);
         }
 
@@ -270,7 +270,7 @@ namespace DefaultNamespace
 
             draggedBody = body;
             draggedEntity = entity;
-            draggedBodyWasStatic = body.isStatic;
+            draggedBodyWasStatic = entity.IsStatic;
 
             Vector3 localFaceCenter = new Vector3(
                 hit.x + 0.5f + hitNormal.x * 0.5f,
@@ -290,7 +290,7 @@ namespace DefaultNamespace
             // for the duration of the grab, then restore its prior state in EndDrag.
             if (draggedBodyWasStatic)
             {
-                body.isStatic = false;
+                entity.IsStatic = false;
             }
 
             ApplyDragForce();
@@ -330,7 +330,7 @@ namespace DefaultNamespace
                 if (draggedBodyWasStatic)
                 {
                     StopBodyMotion(draggedBody);
-                    draggedBody.isStatic = true;
+                    draggedEntity.IsStatic = true;
                 }
             }
 
