@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ae13139a64980e43843121a61fad6b5, type: 3}
   m_Name: VoxelisXRendererFeature
   m_EditorClassIdentifier: 
-  m_Active: 0
+  m_Active: 1
   tracer: {fileID: 4807578003741378534, guid: bff544cbe0384a8409d64cfca7bef279, type: 3}
   indirectPipelineShader: {fileID: 4800000, guid: 96cc1c6f5c8a4f8a98fd70a9d7d3ad4e, type: 3}
   indirectATrousShader: {fileID: 4800000, guid: a60ea48abaf34144a879c32616e87010, type: 3}
   postProcessMaterialFlip: {fileID: 2100000, guid: 8840ef036211180419e16f4e18e1b94d, type: 2}
   maximumAverageFrames: 8
   buildAccelerationStructure: 1
-  bounceCountOpaque: 12
-  bounceCountTransparent: 12
+  bounceCountOpaque: 3
+  bounceCountTransparent: 2
   samplesPerPixel: 1
   blueNoiseTexture: {fileID: 2800000, guid: deb148f9b4ff32a4483185b8d7ae5984, type: 3}
   enableSkySun: 0
@@ -61,7 +61,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8168f21fd9087e34baa03f1bf0e141e7, type: 3}
   m_Name: VoxelisXBudgetRendererFeature
   m_EditorClassIdentifier: voxelis.voxelisx::VoxelisXBudgetRendererFeature
-  m_Active: 1
+  m_Active: 0
   tracer: {fileID: 4807578003741378534, guid: 55d674198709c7a42904c5ab6c830c59, type: 3}
   budgetShadeShader: {fileID: 4800000, guid: 45eadce9c9914824caf5b6ae9b3501d3, type: 3}
   postProcessMaterialFlip: {fileID: 2100000, guid: 8840ef036211180419e16f4e18e1b94d, type: 2}

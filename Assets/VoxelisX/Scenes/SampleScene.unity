@@ -232,6 +232,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &174666789
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -246,6 +247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &174666790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -532,6 +534,134 @@ MonoBehaviour:
   dragSpring: 80
   dragDamping: 18
   maximumDragAcceleration: 250
+--- !u!1 &353108810
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 353108811}
+  - component: {fileID: 353108814}
+  - component: {fileID: 353108813}
+  - component: {fileID: 353108812}
+  m_Layer: 0
+  m_Name: Millwind
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &353108811
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 353108810}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1451126157}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &353108812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 353108810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  voxFilePath: Vox/Titania/Windmill-house.vox
+  LoadAsStone: 0
+  blockConversionPalette:
+  - voxPaletteId: 9
+    voxColor:
+      serializedVersion: 2
+      rgba: 4282664004
+    targetBlockId: 32768
+  - voxPaletteId: 10
+    voxColor:
+      serializedVersion: 2
+      rgba: 4287927444
+    targetBlockId: 33194
+  - voxPaletteId: 11
+    voxColor:
+      serializedVersion: 2
+      rgba: 4290230199
+    targetBlockId: 33194
+  - voxPaletteId: 12
+    voxColor:
+      serializedVersion: 2
+      rgba: 4284240455
+    targetBlockId: 33793
+  - voxPaletteId: 13
+    voxColor:
+      serializedVersion: 2
+      rgba: 4284382103
+    targetBlockId: 33811
+  - voxPaletteId: 14
+    voxColor:
+      serializedVersion: 2
+      rgba: 4285370285
+    targetBlockId: 33809
+  - voxPaletteId: 15
+    voxColor:
+      serializedVersion: 2
+      rgba: 4282601316
+    targetBlockId: 32769
+  - voxPaletteId: 16
+    voxColor:
+      serializedVersion: 2
+      rgba: 4283654007
+    targetBlockId: 32769
+  - voxPaletteId: 17
+    voxColor:
+      serializedVersion: 2
+      rgba: 4282874966
+    targetBlockId: 32771
+  - voxPaletteId: 18
+    voxColor:
+      serializedVersion: 2
+      rgba: 4292102584
+    targetBlockId: 32772
+--- !u!114 &353108813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 353108810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  physicsEnabled: 0
+  _accuratePhysics: 1
+--- !u!114 &353108814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 353108810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isStatic: 1
+  _shouldResetMotionVectors: 0
+  isProtected: 0
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -561,7 +691,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 3
+  m_Intensity: 5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -865,6 +995,134 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &640496239
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 640496240}
+  - component: {fileID: 640496243}
+  - component: {fileID: 640496242}
+  - component: {fileID: 640496241}
+  m_Layer: 0
+  m_Name: MillwindBlades
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &640496240
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640496239}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1451126157}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &640496241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640496239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  voxFilePath: Vox/Titania/Windmill-blade.vox
+  LoadAsStone: 0
+  blockConversionPalette:
+  - voxPaletteId: 9
+    voxColor:
+      serializedVersion: 2
+      rgba: 4282664004
+    targetBlockId: 32768
+  - voxPaletteId: 10
+    voxColor:
+      serializedVersion: 2
+      rgba: 4287927444
+    targetBlockId: 33194
+  - voxPaletteId: 11
+    voxColor:
+      serializedVersion: 2
+      rgba: 4290230199
+    targetBlockId: 33194
+  - voxPaletteId: 12
+    voxColor:
+      serializedVersion: 2
+      rgba: 4284240455
+    targetBlockId: 33793
+  - voxPaletteId: 13
+    voxColor:
+      serializedVersion: 2
+      rgba: 4284382103
+    targetBlockId: 33811
+  - voxPaletteId: 14
+    voxColor:
+      serializedVersion: 2
+      rgba: 4285370285
+    targetBlockId: 33809
+  - voxPaletteId: 15
+    voxColor:
+      serializedVersion: 2
+      rgba: 4282601316
+    targetBlockId: 32769
+  - voxPaletteId: 16
+    voxColor:
+      serializedVersion: 2
+      rgba: 4283654007
+    targetBlockId: 32769
+  - voxPaletteId: 17
+    voxColor:
+      serializedVersion: 2
+      rgba: 4282874966
+    targetBlockId: 32771
+  - voxPaletteId: 18
+    voxColor:
+      serializedVersion: 2
+      rgba: 4292102584
+    targetBlockId: 32772
+--- !u!114 &640496242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640496239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  physicsEnabled: 0
+  _accuratePhysics: 1
+--- !u!114 &640496243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640496239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isStatic: 1
+  _shouldResetMotionVectors: 0
+  isProtected: 0
 --- !u!1 &677507416
 GameObject:
   m_ObjectHideFlags: 0
@@ -1206,6 +1464,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &796669357
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1220,6 +1479,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &796669358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1347,6 +1607,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &855064309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1361,6 +1622,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &855064310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1439,6 +1701,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &904656436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1453,6 +1716,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &904656437
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1939,6 +2203,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   voxFilePath: Vox/vox-models-master/#treehouse/#treehouse.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!4 &1262035198
 Transform:
   m_ObjectHideFlags: 0
@@ -1981,6 +2246,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   voxFilePath: Vox/monu9.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1262035201
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1995,6 +2261,57 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   voxFilePath: Vox/Titania/windmill.vox
   LoadAsStone: 0
+  blockConversionPalette:
+  - voxPaletteId: 9
+    voxColor:
+      serializedVersion: 2
+      rgba: 4282664004
+    targetBlockId: 32768
+  - voxPaletteId: 10
+    voxColor:
+      serializedVersion: 2
+      rgba: 4287927444
+    targetBlockId: 33194
+  - voxPaletteId: 11
+    voxColor:
+      serializedVersion: 2
+      rgba: 4290230199
+    targetBlockId: 33194
+  - voxPaletteId: 12
+    voxColor:
+      serializedVersion: 2
+      rgba: 4284240455
+    targetBlockId: 33793
+  - voxPaletteId: 13
+    voxColor:
+      serializedVersion: 2
+      rgba: 4284382103
+    targetBlockId: 33811
+  - voxPaletteId: 14
+    voxColor:
+      serializedVersion: 2
+      rgba: 4285370285
+    targetBlockId: 33809
+  - voxPaletteId: 15
+    voxColor:
+      serializedVersion: 2
+      rgba: 4282601316
+    targetBlockId: 32769
+  - voxPaletteId: 16
+    voxColor:
+      serializedVersion: 2
+      rgba: 4283654007
+    targetBlockId: 32769
+  - voxPaletteId: 17
+    voxColor:
+      serializedVersion: 2
+      rgba: 4282874966
+    targetBlockId: 32771
+  - voxPaletteId: 18
+    voxColor:
+      serializedVersion: 2
+      rgba: 4292102584
+    targetBlockId: 32772
 --- !u!114 &1262035202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2038,6 +2355,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   voxFilePath: Vox/castle.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!1 &1318984025
 GameObject:
   m_ObjectHideFlags: 0
@@ -2101,6 +2419,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1318984029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2115,6 +2434,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1318984030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2173,7 +2493,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1323362751}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 21d979c72cc16984587e02446140a1e7, type: 3}
   m_Name: 
@@ -2210,7 +2530,7 @@ MonoBehaviour:
   freeze: 0
   isFirst: 1
   autoLoadOnStart: 0
-  saveLoadPath: F:/RP_Games/VoxelisX-screenshots/World/voxelisx-world-demo.vxw
+  saveLoadPath: 
 --- !u!114 &1323362756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2218,7 +2538,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1323362751}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e2399a0de5d4d45149496e2083b3f181, type: 3}
   m_Name: 
@@ -2354,6 +2674,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1335252745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2368,6 +2689,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1335252746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2418,6 +2740,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   voxFilePath: Vox/player.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1413039595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2526,7 +2849,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1417524160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2541,6 +2864,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/ground.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1417524161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2599,6 +2923,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/monu9.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1417524165
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2626,6 +2951,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   voxFilePath: Vox/#haunted_house.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1417524167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2640,6 +2966,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   voxFilePath: Vox/vox-models-master/#treehouse/#treehouse.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!1 &1451126156
 GameObject:
   m_ObjectHideFlags: 0
@@ -2674,9 +3001,12 @@ Transform:
   - {fileID: 418377514}
   - {fileID: 1096133962}
   - {fileID: 1262035198}
+  - {fileID: 353108811}
+  - {fileID: 640496240}
   - {fileID: 1638671887}
   - {fileID: 1417524162}
   - {fileID: 1161193846}
+  - {fileID: 1664823312}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1481054655
@@ -2742,6 +3072,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1481054659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2756,6 +3087,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1481054660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2864,7 +3196,7 @@ MonoBehaviour:
   freeLookSensitivity: 3
   zoomSensitivity: 10
   fastZoomSensitivity: 50
-  instantiatingPrefab: {fileID: 3934288809445845007, guid: d4d504e1d02ca0e4a9bf6dd8ba46b4d6, type: 3}
+  instantiatingPrefab: {fileID: 3392710201789554965, guid: 9bc2ba5a6b1fb48eeb2dca58c03fe8c1, type: 3}
 --- !u!1 &1612431408
 GameObject:
   m_ObjectHideFlags: 0
@@ -2993,6 +3325,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   voxFilePath: Vox/monu9.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1638671885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3049,6 +3382,104 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lifeMax: 1
+--- !u!1 &1664823311
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1664823312}
+  - component: {fileID: 1664823315}
+  - component: {fileID: 1664823314}
+  - component: {fileID: 1664823316}
+  m_Layer: 0
+  m_Name: WireWorldComputer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1664823312
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664823311}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1451126157}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1664823314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664823311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  physicsEnabled: 0
+  _accuratePhysics: 1
+--- !u!114 &1664823315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664823311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isStatic: 1
+  _shouldResetMotionVectors: 0
+  isProtected: 0
+--- !u!114 &1664823316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664823311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4421f99772f444c4b8c6b01ad29656cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.BmpFileLoader
+  bmpFilePath: Vox/bmp/ww800x600.bmp
+  loadAsStone: 0
+  blockConversionPalette:
+  - bmpPaletteIndex: 0
+    bmpColor:
+      serializedVersion: 2
+      rgba: 4278190080
+    targetBlockId: 0
+  - bmpPaletteIndex: 1
+    bmpColor:
+      serializedVersion: 2
+      rgba: 4294967295
+    targetBlockId: 33208
+  - bmpPaletteIndex: 2
+    bmpColor:
+      serializedVersion: 2
+      rgba: 4278223103
+    targetBlockId: 33192
+  - bmpPaletteIndex: 3
+    bmpColor:
+      serializedVersion: 2
+      rgba: 4294934528
+    targetBlockId: 33200
 --- !u!1 &1693632872
 GameObject:
   m_ObjectHideFlags: 0
@@ -3083,6 +3514,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/3x3x3.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1693632874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3141,6 +3573,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!1 &1740090249
 GameObject:
   m_ObjectHideFlags: 0
@@ -3417,7 +3850,7 @@ MonoBehaviour:
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 1
-  numSectors: {x: 8, y: 2, z: 8}
+  numSectors: {x: 16, y: 2, z: 16}
 --- !u!114 &2093278294
 MonoBehaviour:
   m_ObjectHideFlags: 0

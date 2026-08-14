@@ -3,8 +3,8 @@
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Unity.Numerics.Linear.Sparse.csproj" />
   <Project Path="voxelis.voxelisx.csproj" />
-  <Project Path="Unity.Numerics.Linear.Dense.csproj" />
   <Project Path="voxelis.voxelisx.tests.csproj" />
+  <Project Path="Unity.Numerics.Linear.Dense.csproj" />
   <Project Path="voxelis.Core.csproj" />
   <Project Path="Unity.Numerics.Linear.csproj" />
   <Project Path="voxelis.Unity.Physics.DebugDisplay.csproj" />
