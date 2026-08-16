@@ -3196,7 +3196,7 @@ MonoBehaviour:
   freeLookSensitivity: 3
   zoomSensitivity: 10
   fastZoomSensitivity: 50
-  instantiatingPrefab: {fileID: 3392710201789554965, guid: 9bc2ba5a6b1fb48eeb2dca58c03fe8c1, type: 3}
+  instantiatingPrefab: {fileID: 3934288809445845007, guid: 3908bc87a80705044a3ac001791ba442, type: 3}
 --- !u!1 &1612431408
 GameObject:
   m_ObjectHideFlags: 0
@@ -3400,7 +3400,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1664823312
 Transform:
   m_ObjectHideFlags: 0
@@ -3701,6 +3701,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1937355310}
   - component: {fileID: 1937355309}
+  - component: {fileID: 1937355311}
   m_Layer: 0
   m_Name: HorizonShowcase
   m_TagString: Untagged
@@ -3759,6 +3760,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1451126157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1937355311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1937355308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  physicsEnabled: 0
+  _accuratePhysics: 1
 --- !u!1 &1983184928
 GameObject:
   m_ObjectHideFlags: 0

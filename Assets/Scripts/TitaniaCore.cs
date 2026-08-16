@@ -55,11 +55,11 @@ namespace Dynamics
             wireWorld = new WireWorld(world, motorImpulse);
             world.automataStage.RegisterHook(wireWorld);
 
-            plantWorld = new PlantWorld(Blocks.GRASS.id, Blocks.FLOWER.id, flowerProbability);
-            world.automataStage.RegisterHook(plantWorld);
+            // plantWorld = new PlantWorld(Blocks.GRASS.id, Blocks.FLOWER.id, flowerProbability);
+            // world.automataStage.RegisterHook(plantWorld);
 
-            fernWorld = new FernWorld(Blocks.PLANT.id, Blocks.FLOWER.id, fernLeafletChance, fernFrondDensity);
-            world.automataStage.RegisterHook(fernWorld);
+            // fernWorld = new FernWorld(Blocks.PLANT.id, Blocks.FLOWER.id, fernLeafletChance, fernFrondDensity);
+            // world.automataStage.RegisterHook(fernWorld);
         }
 
         // TODO: FIXME: Implement proper input handling and change ticking to FixedUpdate

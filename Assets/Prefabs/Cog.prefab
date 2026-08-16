@@ -18,7 +18,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5955910953341609657
 Transform:
   m_ObjectHideFlags: 0
@@ -63,6 +63,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
+  blockConversionPalette: []
 --- !u!114 &1223793288224462849
 MonoBehaviour:
   m_ObjectHideFlags: 0

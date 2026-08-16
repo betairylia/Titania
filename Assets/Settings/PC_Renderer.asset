@@ -19,7 +19,7 @@ MonoBehaviour:
   postProcessMaterialFlip: {fileID: 2100000, guid: 8840ef036211180419e16f4e18e1b94d, type: 2}
   maximumAverageFrames: 8
   buildAccelerationStructure: 1
-  bounceCountOpaque: 3
+  bounceCountOpaque: 5
   bounceCountTransparent: 2
   samplesPerPixel: 1
   blueNoiseTexture: {fileID: 2800000, guid: deb148f9b4ff32a4483185b8d7ae5984, type: 3}
@@ -33,7 +33,7 @@ MonoBehaviour:
       distanceSigma: 18
     aTrous:
       iterations: 3
-      useFaceHash: 0
+      useFaceHash: 1
       jitterTaps: 1
       normalPower: 64
       depthSigma: 1
