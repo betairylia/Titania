@@ -49,6 +49,19 @@ MonoBehaviour:
   temporalRadianceNormalThreshold: 0.85
   temporalRadianceBilinearHistory: 1
   debugView: 0
+--- !u!114 &-7542050606747651208
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe1cbb464ba93d74a8ac9d6b14e17ae7, type: 3}
+  m_Name: Tool Scene Color
+  m_EditorClassIdentifier: Assembly-CSharp::Titania.Rendering.ToolSceneColorRendererFeature
+  m_Active: 1
 --- !u!114 &-3853997632557727706
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -131,7 +144,8 @@ MonoBehaviour:
   - {fileID: 3465975686196549493}
   - {fileID: 7182994337520864743}
   - {fileID: 7169893456807014353}
-  m_RendererFeatureMap: e48c43230c81808c2640339292d983ca75d7e2e7859e1930e7cd92f74a1faf63d12f617a1c948063
+  - {fileID: -7542050606747651208}
+  m_RendererFeatureMap: e48c43230c81808c2640339292d983ca75d7e2e7859e1930e7cd92f74a1faf63d12f617a1c9480637873c9c2ee405597
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3

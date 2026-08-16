@@ -356,7 +356,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4900460524629683985
 RectTransform:
   m_ObjectHideFlags: 0
@@ -518,6 +518,7 @@ GameObject:
   - component: {fileID: 4541896622773926585}
   - component: {fileID: 6212043264976545718}
   - component: {fileID: 3875592995790406393}
+  - component: {fileID: 8198407587405772486}
   m_Layer: 5
   m_Name: Canvas-HUD
   m_TagString: Untagged
@@ -565,6 +566,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 1
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -610,6 +612,26 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &8198407587405772486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6885565609965870732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9f4324a82e5c3418d001be0d229223, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VoxelToolHud
+  font: {fileID: 11400000, guid: 5c6fbb56d55c5b5439483b35846c858d, type: 2}
+  invertIconMaterial: {fileID: 2100000, guid: a30ea2e1480a6dd4eb6f03322f990ad0, type: 2}
+  breakPlaceIcon: {fileID: 21300000, guid: e536bbb807c42e248801a472dfd4fba5, type: 3}
+  freezeMoveIcon: {fileID: 21300000, guid: 989c323e67734e7489529aac22b1f792, type: 3}
+  sparkIcon: {fileID: 21300000, guid: 2d16758cefbff9c4995242597e05f192, type: 3}
+  messageHoldSeconds: 0.5
+  messageFadeSeconds: 0.3
+  rayCaster: {fileID: 0}
 --- !u!1 &7354766226832812780
 GameObject:
   m_ObjectHideFlags: 0
@@ -893,9 +915,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoxelInteractionToolInventory
   view: {fileID: 0}
   rayCaster: {fileID: 0}
+  hud: {fileID: 0}
   initialTool: 0
   toggleKey: 9
   breakPlaceKey: 49
   freezeMoveKey: 50
+  sparkKey: 51
   breakPlaceColor: {r: 0.25, g: 0.72, b: 0.82, a: 1}
   freezeMoveColor: {r: 0.55, g: 0.45, b: 0.85, a: 1}
+  sparkColor: {r: 1, g: 0.82, b: 0.25, a: 1}

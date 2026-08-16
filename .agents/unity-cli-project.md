@@ -84,6 +84,16 @@ unity.exe test . --mode EditMode --output Temp/test-results/editmode.xml
 
 Do not launch an isolated run against the same project while the Editor is using it unless the CLI explicitly supports that workflow; prefer the connected-Editor commands in that case.
 
+### Gameplay play-test state
+
+- `SampleScene` intentionally starts with no enabled `VoxelEntity` objects. An empty startup state is not a valid physics or interaction test state.
+- Before a play-tester reports a physics or tool interaction as untestable, it must try to prepare a valid test state.
+- First, verify whether the `phys-debug` save is available. If it is available, use the developer console command `/load phys-debug` as the preferred candidate setup. This CLI workflow is not yet verified, so report any automation gap accurately.
+- If no suitable save is available, use a dedicated `codex-playtest` save or scene when one exists. Do not create or persist this fixture as part of a read-only play-test.
+- A runtime-only setup through `unity.exe command eval` is acceptable when it does not save project changes. It must place the camera and entities deliberately.
+- For a Freeze/Move drag test, the center camera ray must hit an unprotected `VoxelEntity` with an enabled `VoxelBody` inside the ray-cast distance. Verify the placement with a Game View capture or a ray query before testing input.
+- Stop Play Mode and remove all temporary runtime captures after the test.
+
 ### Project Auditor
 
 ```bash

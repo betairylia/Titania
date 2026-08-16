@@ -13,6 +13,7 @@ public sealed class VoxelInteractionToolInventory : MonoBehaviour
 
     [SerializeField] private VoxelInteractionToolInventoryView view;
     [SerializeField] private TitaniaRayCast rayCaster;
+    [SerializeField] private VoxelToolHud hud;
     [SerializeField] private VoxelInteractionTool initialTool = VoxelInteractionTool.BreakPlace;
 
     [Header("Selection Input")]
@@ -27,6 +28,7 @@ public sealed class VoxelInteractionToolInventory : MonoBehaviour
     [SerializeField] private Color sparkColor = new(1.0f, 0.82f, 0.25f, 1.0f);
 
     private int cursorPosition;
+    private bool selectionInitialized;
 
     public VoxelInteractionTool SelectedTool => (VoxelInteractionTool)cursorPosition;
 
@@ -41,12 +43,18 @@ public sealed class VoxelInteractionToolInventory : MonoBehaviour
         {
             rayCaster = FindFirstObjectByType<TitaniaRayCast>();
         }
+
+        if (hud == null)
+        {
+            hud = GetComponentInParent<VoxelToolHud>();
+        }
     }
 
     private void Start()
     {
         view.Populate(Labels, new[] { breakPlaceColor, freezeMoveColor, sparkColor });
-        Select(initialTool);
+        ApplySelection(initialTool, false);
+        selectionInitialized = true;
     }
 
     private void Update()
@@ -101,8 +109,24 @@ public sealed class VoxelInteractionToolInventory : MonoBehaviour
 
     public void Select(VoxelInteractionTool tool)
     {
+        if (selectionInitialized && cursorPosition == (int)tool)
+        {
+            return;
+        }
+
+        ApplySelection(tool, selectionInitialized);
+        selectionInitialized = true;
+    }
+
+    private void ApplySelection(VoxelInteractionTool tool, bool announce)
+    {
         cursorPosition = (int)tool;
         view.MoveTo(cursorPosition);
+
+        if (hud != null)
+        {
+            hud.SetTool(tool, announce);
+        }
 
         if (rayCaster == null)
         {
