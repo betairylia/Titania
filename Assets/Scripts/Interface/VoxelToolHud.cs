@@ -1,4 +1,4 @@
-using DefaultNamespace;
+using Titania.Interaction;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +11,7 @@ public sealed class VoxelToolHud : MonoBehaviour
     [SerializeField] private Sprite breakPlaceIcon;
     [SerializeField] private Sprite freezeMoveIcon;
     [SerializeField] private Sprite sparkIcon;
+    [SerializeField] private Sprite entityCopyIcon;
 
     [Header("UI References")]
     [SerializeField] private Image toolIcon;
@@ -176,9 +177,13 @@ public sealed class VoxelToolHud : MonoBehaviour
                 controlInputText.text = "TAB\nLMB\nRMB\nMMB";
                 controlActionText.text = "NEXT TOOL\nSPARK\nSPARK\nPICK";
                 break;
+            case VoxelInteractionTool.EntityCopy:
+                controlInputText.text = "TAB\nMMB\nRMB\nSHIFT + RMB\nU / I";
+                controlActionText.text = "NEXT TOOL\nCOPY ENTITY\nPASTE\nPASTE (DETACHED)\nDROP / SHOOT";
+                break;
             default:
-                controlInputText.text = "TAB\nLMB\nRMB\nSHIFT + RMB\nMMB";
-                controlActionText.text = "NEXT TOOL\nBREAK\nPLACE\nPLACE (DETACHED)\nPICK";
+                controlInputText.text = "TAB\nLMB\nRMB\nSHIFT + RMB\nMMB\nALT / CTRL + WHEEL";
+                controlActionText.text = "NEXT TOOL\nBREAK\nPLACE\nPLACE (DETACHED)\nPICK\nSIZE / SHAPE";
                 break;
         }
     }
@@ -189,6 +194,7 @@ public sealed class VoxelToolHud : MonoBehaviour
         {
             VoxelInteractionTool.FreezeMove => freezeMoveIcon,
             VoxelInteractionTool.Spark => sparkIcon,
+            VoxelInteractionTool.EntityCopy => entityCopyIcon,
             _ => breakPlaceIcon,
         };
     }
@@ -199,6 +205,7 @@ public sealed class VoxelToolHud : MonoBehaviour
         {
             VoxelInteractionTool.FreezeMove => "Freeze / Move",
             VoxelInteractionTool.Spark => "Spark",
+            VoxelInteractionTool.EntityCopy => "Entity Copy",
             _ => "Break / Place",
         };
     }

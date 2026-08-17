@@ -117,11 +117,8 @@ public class FreeCam : MonoBehaviour
             transform.position = transform.position + (-Vector3.up * movementSpeed * Time.deltaTime);
         }
 
-        if (Input.GetKeyDown(KeyCode.U))
-        {
-            var go = GameObject.Instantiate(instantiatingPrefab, transform.position, transform.rotation, null);
-            go.SetActive(true);
-        }
+        // U (drop) and I (shoot) now spawn the entity copy buffer instead of this test prefab.
+        // See TitaniaRayCast.SpawnCopyFromCamera.
 
         if (looking)
         {

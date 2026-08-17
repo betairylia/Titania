@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Dynamics;
 using Titania;
 using Unity.Mathematics;
@@ -6,13 +7,14 @@ using UnityEngine;
 using Voxelis;
 using VoxelisX;
 
-namespace DefaultNamespace
+namespace Titania.Interaction
 {
     public enum VoxelInteractionTool
     {
         BreakPlace,
         FreezeMove,
-        Spark
+        Spark,
+        EntityCopy
     }
 
     public class TitaniaRayCast : VoxelRayCast
@@ -40,14 +42,61 @@ namespace DefaultNamespace
         [Tooltip("Caps drag acceleration to keep the physics solver stable.")]
         [SerializeField, Min(0.0f)] private float maximumDragAcceleration = 250.0f;
 
+        [Header("Entity Copy Tool")]
+        [Tooltip("Drops the copied entity in front of the camera. Works with any tool selected.")]
+        [SerializeField] private KeyCode dropCopyKey = KeyCode.U;
+
+        [Tooltip("Launches the copied entity away from the camera. Works with any tool selected.")]
+        [SerializeField] private KeyCode shootCopyKey = KeyCode.I;
+
+        [Tooltip("How far in front of the camera a dropped or shot copy appears.")]
+        [SerializeField, Min(0.5f)] private float copySpawnDistance = 4.0f;
+
+        [Tooltip("Launch speed given to a copy shot with the shoot key.")]
+        [SerializeField, Min(0.0f)] private float copyShootSpeed = 22.0f;
+
+        [Tooltip("Radius in voxels around the paste anchor that the paste preview draws. Larger " +
+                 "copies are clipped to this and faded out at the edge so the view stays readable.")]
+        [SerializeField, Min(1.0f)] private float pastePreviewRadius = 14.0f;
+
         private VoxelBody draggedBody;
         private VoxelEntity draggedEntity;
         private bool draggedBodyWasStatic;
         private Vector3 dragAnchorLocal;
         private float dragDistance;
 
+        // Cursor preview state. The shape stamp and the paste preview share one mesh renderer;
+        // which of them fills it is decided per frame by the selected tool.
+        private VoxelCursorPreview cursorPreview;
+        private readonly List<int3> shapeCells = new();
+        private readonly EntityClipboard clipboard = new();
+        private List<VoxelEntity> entityCache;
+
+        // Rotated payload offsets that survive the preview clip, cached so a large copy is swept
+        // only when the copy or the face orientation changes — not on every cursor step.
+        private readonly List<int3> pasteVisibleOffsets = new();
+        private bool[] pasteVisibleBlocked = Array.Empty<bool>();
+        private int pasteCacheVersion = -1;
+        private int3x3 pasteCacheRotation;
+        private bool pasteCacheValid;
+        private float pasteVisibleRadius = 1.0f;
+
+        // Upper bound on preview voxels. A copy denser than this inside the clip radius has its
+        // preview pulled in to the nearest cells; the placement itself is never truncated.
+        private const int MaxPastePreviewCells = 2000;
+
+        private static readonly Color BreakColor = new(1.0f, 0.40f, 0.26f, 0.85f);
+        private static readonly Color PlaceColor = new(0.40f, 0.95f, 0.62f, 0.75f);
+        private static readonly Color PasteColor = new(0.48f, 0.82f, 1.0f, 0.75f);
+        private static readonly Color PasteRejectedColor = new(1.0f, 0.30f, 0.28f, 0.95f);
+        private static readonly Color PasteDimmedColor = new(1.0f, 0.55f, 0.45f, 0.35f);
+        private static readonly Color TargetColor = new(1.0f, 1.0f, 1.0f, 0.70f);
+
         public VoxelInteractionTool InteractionTool => interactionTool;
         public bool IsDragging => draggedBody != null;
+
+        /// <summary>The single-slot entity copy buffer shared by the paste tool and the drop/shoot keys.</summary>
+        public EntityClipboard Clipboard => clipboard;
 
         /// <summary>
         /// Raised when the BreakPlace pick (middle mouse) reads a voxel. Listeners (e.g. the hand
@@ -72,6 +121,16 @@ namespace DefaultNamespace
             {
                 protectedWorldEntity.IsProtected = true;
             }
+
+            // The engine's single-cube marker cannot describe a shaped stamp or a pasted entity,
+            // so the mesh preview below replaces it outright.
+            if (pointed != null)
+            {
+                pointed.gameObject.SetActive(false);
+                pointed = null;
+            }
+
+            CursorShape.Changed += OnCursorShapeChanged;
         }
 
         private void Update()
@@ -81,6 +140,9 @@ namespace DefaultNamespace
                 EndDrag(); // don't keep dragging while the console has focus
                 return;
             }
+
+            HandleCursorShapeInput();
+            HandleCopySpawnInput();
 
             if (draggedBody == null)
             {
@@ -96,14 +158,68 @@ namespace DefaultNamespace
             ApplyDragForce();
         }
 
+        // The base class raycasts in LateUpdate; the preview must be rebuilt from that same frame's
+        // hit, so it hooks in right after. The base call is explicit because this method hides it.
+        public new void LateUpdate()
+        {
+            base.LateUpdate();
+            UpdateCursorPreview();
+        }
+
         private void OnDisable()
         {
             EndDrag();
+            cursorPreview?.Hide();
         }
 
         private void OnDestroy()
         {
+            CursorShape.Changed -= OnCursorShapeChanged;
             dragSpringVisual?.Dispose();
+            cursorPreview?.Dispose();
+        }
+
+        private void OnCursorShapeChanged()
+        {
+            cursorPreview?.Invalidate();
+            Announce(CursorShape.Describe());
+        }
+
+        /// <summary>
+        /// Alt + wheel resizes the cursor, Ctrl + wheel cycles the shape. Both modifiers suppress
+        /// the hand palette's own wheel handling, so one notch never does two things at once.
+        /// </summary>
+        private void HandleCursorShapeInput()
+        {
+            float scroll = Input.mouseScrollDelta.y;
+            if (Mathf.Abs(scroll) < 0.01f)
+            {
+                return;
+            }
+
+            int steps = scroll > 0.0f ? 1 : -1;
+
+            if (Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt))
+            {
+                CursorShape.Resize(steps);
+            }
+            else if (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl))
+            {
+                CursorShape.CycleKind(steps);
+            }
+        }
+
+        private void HandleCopySpawnInput()
+        {
+            if (dropCopyKey != KeyCode.None && Input.GetKeyDown(dropCopyKey))
+            {
+                SpawnCopyFromCamera(0.0f);
+            }
+
+            if (shootCopyKey != KeyCode.None && Input.GetKeyDown(shootCopyKey))
+            {
+                SpawnCopyFromCamera(copyShootSpeed);
+            }
         }
 
         public void SelectInteractionTool(VoxelInteractionTool tool)
@@ -136,9 +252,30 @@ namespace DefaultNamespace
                 return;
             }
 
+            if (interactionTool == VoxelInteractionTool.EntityCopy)
+            {
+                Announce(clipboard.HasContent ? $"Holding {clipboard.SourceName}" : "MMB to copy");
+                return;
+            }
+
             Block removedBlock = hitTarget.GetBlock(hit);
-            hitTarget.SetBlock(hit, Block.Empty);
-            Announce($"Broke {FormatBlock(removedBlock.data)}");
+            GenerateStamp(placing: false);
+
+            int removed = 0;
+            foreach (int3 cell in shapeCells)
+            {
+                if (hitTarget.GetBlock(cell).isEmpty)
+                {
+                    continue; // nothing there — skip so the count reports real work
+                }
+
+                hitTarget.SetBlock(cell, Block.Empty);
+                removed++;
+            }
+
+            Announce(removed == 1
+                ? $"Broke {FormatBlock(removedBlock.data)}"
+                : $"Broke {removed} voxels");
         }
 
         protected override void HandleRightClick()
@@ -160,37 +297,95 @@ namespace DefaultNamespace
                 return;
             }
 
-            int3 placePosition = hit + hitNormal;
-            Block block = new Block(handblock);
-            // Grass and PLANT (fern seed) carry per-voxel CA state; everything else is placed cleared.
-            // Placing grass (re)seeds random GrowthPotential/Direction; placing PLANT seeds a fern that
-            // then grows itself. Both are randomised so each placement varies.
-            Meta meta;
-            if (handblock == Blocks.GRASS.id)
-            {
-                meta = RandomGrassMeta();
-            }
-            else if (handblock == Blocks.PLANT.id)
-            {
-                meta = RandomFernSeedMeta();
-            }
-            else
-            {
-                meta = new Meta { data = 0 };
-            }
+            bool detached = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
 
-            if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+            if (interactionTool == VoxelInteractionTool.EntityCopy)
             {
-                VoxelEntity detachedEntity = CreateAlignedDetachedEntity(placePosition);
-                detachedEntity.SetBlock(DetachedEntityBlockPosition, block);
-                detachedEntity.SetMeta(DetachedEntityBlockPosition, meta);
-                Announce($"Placed {FormatBlock(block.data)} (detached)");
+                PasteClipboard(detached);
                 return;
             }
 
-            hitTarget.SetBlock(placePosition, block);
-            hitTarget.SetMeta(placePosition, meta);
-            Announce($"Placed {FormatBlock(block.data)}");
+            Block block = new Block(handblock);
+            GenerateStamp(placing: true);
+
+            if (detached)
+            {
+                // Built from the free cells only, exactly like an attached place. A detached body
+                // spawned overlapping solid voxels would be shoved out by the solver on the next tick.
+                int3 anchor = hit + hitNormal;
+                VoxelEntity detachedEntity = null;
+                int detachedCount = 0;
+
+                foreach (int3 cell in shapeCells)
+                {
+                    if (!hitTarget.GetBlock(cell).isEmpty)
+                    {
+                        continue;
+                    }
+
+                    detachedEntity ??= CreateAlignedDetachedEntity(anchor);
+                    int3 local = DetachedEntityBlockPosition + (cell - anchor);
+                    detachedEntity.SetBlock(local, block);
+                    detachedEntity.SetMeta(local, NewBlockMeta());
+                    detachedCount++;
+                }
+
+                Announce(detachedCount switch
+                {
+                    0 => "No free space",
+                    1 => $"Placed {FormatBlock(block.data)} (detached)",
+                    _ => $"Placed {detachedCount} voxels (detached)"
+                });
+                return;
+            }
+
+            int placed = 0;
+            foreach (int3 cell in shapeCells)
+            {
+                if (!hitTarget.GetBlock(cell).isEmpty)
+                {
+                    continue; // never overwrite existing voxels — the preview shows the same rule
+                }
+
+                hitTarget.SetBlock(cell, block);
+                hitTarget.SetMeta(cell, NewBlockMeta());
+                placed++;
+            }
+
+            Announce(placed == 1
+                ? $"Placed {FormatBlock(block.data)}"
+                : $"Placed {placed} voxels");
+        }
+
+        /// <summary>
+        /// Fills <see cref="shapeCells"/> with the voxels the stamp covers. A break stamp is
+        /// anchored on the pointed voxel and runs into the surface; a place stamp is anchored on the
+        /// face in front of it and runs out of it. At size 1 this is the classic single-block cursor.
+        /// </summary>
+        private void GenerateStamp(bool placing)
+        {
+            int3 origin = placing ? hit + hitNormal : hit;
+            CursorShape.Generate(shapeCells, origin, hitNormal, intoSurface: !placing);
+        }
+
+        /// <summary>
+        /// Fresh per-voxel metadata for the block currently in hand. Grass and PLANT (fern seed)
+        /// carry per-voxel CA state; everything else is placed cleared. Both randomised seeds are
+        /// drawn per voxel, so a shaped stamp of grass varies across its own footprint.
+        /// </summary>
+        private Meta NewBlockMeta()
+        {
+            if (handblock == Blocks.GRASS.id)
+            {
+                return RandomGrassMeta();
+            }
+
+            if (handblock == Blocks.PLANT.id)
+            {
+                return RandomFernSeedMeta();
+            }
+
+            return new Meta { data = 0 };
         }
 
         // Detached single-voxel entities put their voxel at the centre of their first sector rather
@@ -201,10 +396,13 @@ namespace DefaultNamespace
         private static readonly int3 DetachedEntityBlockPosition =
             new int3(Sector.SECTOR_SIZE_IN_BLOCKS / 2);
 
-        private VoxelEntity CreateAlignedDetachedEntity(int3 targetBlockPosition)
+        private VoxelEntity CreateAlignedDetachedEntity(
+            int3 targetBlockPosition,
+            string name = "Detached Voxel Block",
+            bool? isStatic = null)
         {
             Transform targetTransform = hitTarget.transform;
-            GameObject obj = new GameObject("Detached Voxel Block");
+            GameObject obj = new GameObject(name);
             obj.SetActive(false);
             Transform objTransform = obj.transform;
 
@@ -220,6 +418,12 @@ namespace DefaultNamespace
                 targetBlockPosition.z - DetachedEntityBlockPosition.z));
 
             var entity = obj.AddComponent<VoxelEntity>();
+            if (isStatic.HasValue)
+            {
+                // Awake consumes the serialized flag, so it has to be set while still inactive.
+                entity.IsStatic = isStatic.Value;
+            }
+
             obj.AddComponent<VoxelBody>();
             obj.SetActive(true);
             return entity;
@@ -440,6 +644,17 @@ namespace DefaultNamespace
                 return;
             }
 
+            if (interactionTool == VoxelInteractionTool.EntityCopy)
+            {
+                if (clipboard.TryCapture(hitTarget, hit, hitNormal, out string result))
+                {
+                    cursorPreview?.Invalidate();
+                }
+
+                Announce(result);
+                return;
+            }
+
             Block block = hitTarget.GetBlock(hit);
             // Announce the pick; the hand inventory (if present) selects the matching palette entry,
             // which is what sets handblock. Writing handblock here is pointless — the inventory
@@ -478,6 +693,346 @@ namespace DefaultNamespace
             hitTarget.SetBlock(hit, new Block(sparkedId));
             Announce($"Sparked {FormatBlock(sparkedId)}");
         }
+
+        #region Entity copy / paste
+
+        /// <summary>
+        /// Writes the copy buffer into the world at the cursor.
+        ///
+        /// The picked voxel lands in front of the face being pointed at, and the payload is turned so
+        /// the picked face ends up pressed against that surface — its normal maps onto the *opposite*
+        /// of the target normal, because the face you picked by is the face the copy stands on. Pick
+        /// the bottom of a pole lying on the ground, point at the ground, and the pole stands upright.
+        /// Placement is refused outright if any payload voxel would land in occupied space.
+        /// </summary>
+        private void PasteClipboard(bool detached)
+        {
+            if (!clipboard.HasContent)
+            {
+                Announce("Nothing copied");
+                return;
+            }
+
+            int3 basePosition = hit + hitNormal;
+            int3x3 rotation = VoxelPlacement.RotationBetween(clipboard.PickNormal, -hitNormal);
+            EntityClipboard.Voxel[] voxels = clipboard.Voxels;
+            RefreshEntityCache();
+
+            for (int i = 0; i < voxels.Length; i++)
+            {
+                int3 position = basePosition + VoxelPlacement.Rotate(rotation, voxels[i].Offset);
+                if (VoxelPlacement.IsOccupied(entityCache, hitTarget, position))
+                {
+                    Announce("Blocked");
+                    return;
+                }
+            }
+
+            if (detached)
+            {
+                // Frozen on arrival, as a free-floating copy that immediately falls apart against
+                // whatever it was aligned to is almost never what the placement was aiming for.
+                VoxelEntity pasted = CreateAlignedDetachedEntity(
+                    basePosition,
+                    $"{clipboard.SourceName} (Copy)",
+                    true);
+
+                WriteClipboardInto(pasted, DetachedEntityBlockPosition, rotation);
+                Announce($"Pasted {clipboard.SourceName} (detached)");
+                return;
+            }
+
+            WriteClipboardInto(hitTarget, basePosition, rotation);
+            Announce($"Pasted {clipboard.SourceName}");
+        }
+
+        /// <summary>
+        /// Spawns the copy buffer as a free dynamic entity in front of the camera, world-axis
+        /// aligned, with the picked voxel sitting on the camera ray. A non-zero
+        /// <paramref name="launchSpeed"/> throws it along that ray instead of dropping it.
+        /// </summary>
+        private void SpawnCopyFromCamera(float launchSpeed)
+        {
+            if (!clipboard.HasContent)
+            {
+                Announce("Nothing copied");
+                return;
+            }
+
+            Ray cameraRay = CenterCameraRay();
+            Vector3 spawnPoint = cameraRay.origin + cameraRay.direction * copySpawnDistance;
+
+            GameObject obj = new GameObject($"{clipboard.SourceName} (Copy)");
+            obj.SetActive(false);
+            Transform objTransform = obj.transform;
+            objTransform.SetPositionAndRotation(
+                spawnPoint - new Vector3(
+                    DetachedEntityBlockPosition.x + 0.5f,
+                    DetachedEntityBlockPosition.y + 0.5f,
+                    DetachedEntityBlockPosition.z + 0.5f),
+                Quaternion.identity);
+
+            var entity = obj.AddComponent<VoxelEntity>();
+            entity.IsStatic = false; // Awake consumes this, so it must be set while inactive
+            var body = obj.AddComponent<VoxelBody>();
+            obj.SetActive(true);
+
+            WriteClipboardInto(entity, DetachedEntityBlockPosition, VoxelPlacement.Identity);
+
+            if (launchSpeed > 0.0f)
+            {
+                body.AddForce(cameraRay.direction * launchSpeed, VoxelBodyForceMode.VelocityChange);
+                Announce($"Shot {clipboard.SourceName}");
+                return;
+            }
+
+            Announce($"Dropped {clipboard.SourceName}");
+        }
+
+        private void WriteClipboardInto(VoxelEntity entity, int3 origin, int3x3 rotation)
+        {
+            EntityClipboard.Voxel[] voxels = clipboard.Voxels;
+            for (int i = 0; i < voxels.Length; i++)
+            {
+                int3 position = origin + VoxelPlacement.Rotate(rotation, voxels[i].Offset);
+                entity.SetBlock(position, new Block(voxels[i].BlockId));
+                entity.SetMeta(position, new Meta { data = voxels[i].MetaData });
+            }
+        }
+
+        // AllEntities builds a fresh list on every read, so it is pulled once per preview rebuild
+        // or per placement rather than per voxel.
+        private void RefreshEntityCache()
+        {
+            entityCache = targetWorld != null ? targetWorld.AllEntities : null;
+        }
+
+        #endregion
+
+        #region Cursor preview
+
+        /// <summary>
+        /// Rebuilds the voxel cursor for the current tool. All three previews share one mesh; the
+        /// preview itself skips the rebuild when nothing that shapes it has changed.
+        /// </summary>
+        private void UpdateCursorPreview()
+        {
+            cursorPreview ??= new VoxelCursorPreview(transform);
+
+            if (DevConsole.IsOpen || !hitted || hitTarget == null)
+            {
+                cursorPreview.Hide();
+                return;
+            }
+
+            bool visible = interactionTool switch
+            {
+                VoxelInteractionTool.BreakPlace => BuildStampPreview(),
+                VoxelInteractionTool.EntityCopy => BuildPastePreview(),
+                _ => BuildTargetPreview()
+            };
+
+            if (visible)
+            {
+                cursorPreview.Show(hitTarget.transform);
+            }
+            else
+            {
+                cursorPreview.Hide();
+            }
+        }
+
+        /// <summary>
+        /// Break cells (warm) and place cells (green) at once. They can never overlap: a break cell
+        /// must hold a block and a place cell must be empty, so the two sets are disjoint and the
+        /// shapes stay readable — a Line drills one way and builds the other.
+        ///
+        /// At size 1 the two would be a red cube stuck to a green cube on every surface, which is
+        /// noise rather than information. That case collapses to one neutral marker on the pointed
+        /// voxel; left breaks it, right places on the face you can already see.
+        /// </summary>
+        private bool BuildStampPreview()
+        {
+            var key = new CursorPreviewKey(
+                hitTarget.GetEntityId(), hit, hitNormal, 0, CursorShape.Kind, CursorShape.Size, 0);
+
+            if (!cursorPreview.BeginIfChanged(key))
+            {
+                return true;
+            }
+
+            if (CursorShape.IsSingleVoxel)
+            {
+                cursorPreview.Add(hit, TargetColor);
+                cursorPreview.Build();
+                return true;
+            }
+
+            GenerateStamp(placing: false);
+            foreach (int3 cell in shapeCells)
+            {
+                if (!hitTarget.GetBlock(cell).isEmpty)
+                {
+                    cursorPreview.Add(cell, BreakColor);
+                }
+            }
+
+            GenerateStamp(placing: true);
+            foreach (int3 cell in shapeCells)
+            {
+                if (hitTarget.GetBlock(cell).isEmpty)
+                {
+                    cursorPreview.Add(cell, PlaceColor);
+                }
+            }
+
+            cursorPreview.Build();
+            return true;
+        }
+
+        // Plain single-voxel highlight for the tools that act on one voxel or on a whole body.
+        private bool BuildTargetPreview()
+        {
+            var key = new CursorPreviewKey(
+                hitTarget.GetEntityId(), hit, hitNormal, 2, CursorShape.Kind, 1, 0);
+
+            if (!cursorPreview.BeginIfChanged(key))
+            {
+                return true;
+            }
+
+            cursorPreview.Add(hit, TargetColor);
+            cursorPreview.Build();
+            return true;
+        }
+
+        /// <summary>
+        /// Draws where the copy buffer would land.
+        ///
+        /// Only voxels near the anchor are drawn and collision-tested, fading out at the clip edge.
+        /// A big copy would otherwise cost a full-payload sweep on every cursor step, which is the
+        /// one thing here that scales with entity size. Blocking voxels inside the clip turn bright
+        /// red and dim the rest; a collision beyond the clip is caught by the click itself, which
+        /// always tests the whole payload before writing anything.
+        /// </summary>
+        private bool BuildPastePreview()
+        {
+            if (!clipboard.HasContent)
+            {
+                return false;
+            }
+
+            var key = new CursorPreviewKey(
+                hitTarget.GetEntityId(), hit, hitNormal, 1, CursorShape.Kind, 1, clipboard.Version);
+
+            if (!cursorPreview.BeginIfChanged(key))
+            {
+                return true;
+            }
+
+            int3 basePosition = hit + hitNormal;
+            int3x3 rotation = VoxelPlacement.RotationBetween(clipboard.PickNormal, -hitNormal);
+            RefreshEntityCache();
+            EnsurePasteVisibleOffsets(rotation);
+
+            float fadeStart = pasteVisibleRadius * 0.65f;
+            float fadeSpan = Mathf.Max(0.001f, pasteVisibleRadius - fadeStart);
+
+            // One occupancy pass, kept in a reusable buffer: the draw below needs both the per-cell
+            // verdict and whether anything at all collided.
+            if (pasteVisibleBlocked.Length < pasteVisibleOffsets.Count)
+            {
+                pasteVisibleBlocked = new bool[pasteVisibleOffsets.Count];
+            }
+
+            bool anyBlocked = false;
+            for (int i = 0; i < pasteVisibleOffsets.Count; i++)
+            {
+                bool cellBlocked = VoxelPlacement.IsOccupied(
+                    entityCache, hitTarget, basePosition + pasteVisibleOffsets[i]);
+                pasteVisibleBlocked[i] = cellBlocked;
+                anyBlocked |= cellBlocked;
+            }
+
+            for (int i = 0; i < pasteVisibleOffsets.Count; i++)
+            {
+                int3 offset = pasteVisibleOffsets[i];
+                int3 position = basePosition + offset;
+                bool blocked = pasteVisibleBlocked[i];
+
+                float distance = math.length((float3)offset);
+                float fade = distance <= fadeStart
+                    ? 1.0f
+                    : 1.0f - math.saturate((distance - fadeStart) / fadeSpan);
+
+                Color color = blocked
+                    ? PasteRejectedColor
+                    : anyBlocked ? PasteDimmedColor : PasteColor;
+
+                color.a *= fade;
+                cursorPreview.Add(position, color);
+            }
+
+            cursorPreview.Build();
+            return true;
+        }
+
+        /// <summary>
+        /// Rebuilds the clipped set of rotated payload offsets, but only when the copy or the face
+        /// orientation actually changed. Moving the cursor across a flat wall keeps the same
+        /// rotation, so the expensive sweep of a large payload happens once, not once per voxel.
+        /// </summary>
+        private void EnsurePasteVisibleOffsets(int3x3 rotation)
+        {
+            if (pasteCacheValid &&
+                pasteCacheVersion == clipboard.Version &&
+                math.all(pasteCacheRotation.c0 == rotation.c0) &&
+                math.all(pasteCacheRotation.c1 == rotation.c1) &&
+                math.all(pasteCacheRotation.c2 == rotation.c2))
+            {
+                return;
+            }
+
+            pasteCacheValid = true;
+            pasteCacheVersion = clipboard.Version;
+            pasteCacheRotation = rotation;
+            pasteVisibleOffsets.Clear();
+
+            float radius = Mathf.Max(1.0f, pastePreviewRadius);
+            int radiusSquared = Mathf.CeilToInt(radius * radius);
+            EntityClipboard.Voxel[] voxels = clipboard.Voxels;
+
+            for (int i = 0; i < voxels.Length; i++)
+            {
+                int3 offset = VoxelPlacement.Rotate(rotation, voxels[i].Offset);
+                if (LengthSquared(offset) <= radiusSquared)
+                {
+                    pasteVisibleOffsets.Add(offset);
+                }
+            }
+
+            pasteVisibleRadius = radius;
+
+            if (pasteVisibleOffsets.Count <= MaxPastePreviewCells)
+            {
+                return;
+            }
+
+            // Denser than the budget allows: keep the cells nearest the anchor and pull the fade in
+            // to where they stop, so the preview still ends in a fade instead of a hard cut.
+            pasteVisibleOffsets.Sort(static (a, b) => LengthSquared(a).CompareTo(LengthSquared(b)));
+            pasteVisibleOffsets.RemoveRange(
+                MaxPastePreviewCells,
+                pasteVisibleOffsets.Count - MaxPastePreviewCells);
+            pasteVisibleRadius = Mathf.Max(1.0f, Mathf.Sqrt(LengthSquared(pasteVisibleOffsets[^1])));
+        }
+
+        private static int LengthSquared(int3 v)
+        {
+            return v.x * v.x + v.y * v.y + v.z * v.z;
+        }
+
+        #endregion
 
         private void Announce(string message)
         {

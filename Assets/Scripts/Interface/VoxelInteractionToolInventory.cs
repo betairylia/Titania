@@ -1,4 +1,4 @@
-using DefaultNamespace;
+using Titania.Interaction;
 using UnityEngine;
 
 [RequireComponent(typeof(VoxelInteractionToolInventoryView))]
@@ -8,7 +8,8 @@ public sealed class VoxelInteractionToolInventory : MonoBehaviour
     {
         "Break-Place",
         "Freeze-Move",
-        "Spark"
+        "Spark",
+        "Entity-Copy"
     };
 
     [SerializeField] private VoxelInteractionToolInventoryView view;
@@ -21,11 +22,13 @@ public sealed class VoxelInteractionToolInventory : MonoBehaviour
     [SerializeField] private KeyCode breakPlaceKey = KeyCode.Alpha1;
     [SerializeField] private KeyCode freezeMoveKey = KeyCode.Alpha2;
     [SerializeField] private KeyCode sparkKey = KeyCode.Alpha3;
+    [SerializeField] private KeyCode entityCopyKey = KeyCode.Alpha4;
 
     [Header("Entry Colors")]
     [SerializeField] private Color breakPlaceColor = new(0.25f, 0.72f, 0.82f, 1.0f);
     [SerializeField] private Color freezeMoveColor = new(0.55f, 0.45f, 0.85f, 1.0f);
     [SerializeField] private Color sparkColor = new(1.0f, 0.82f, 0.25f, 1.0f);
+    [SerializeField] private Color entityCopyColor = new(0.35f, 0.85f, 0.60f, 1.0f);
 
     private int cursorPosition;
     private bool selectionInitialized;
@@ -52,7 +55,7 @@ public sealed class VoxelInteractionToolInventory : MonoBehaviour
 
     private void Start()
     {
-        view.Populate(Labels, new[] { breakPlaceColor, freezeMoveColor, sparkColor });
+        view.Populate(Labels, new[] { breakPlaceColor, freezeMoveColor, sparkColor, entityCopyColor });
         ApplySelection(initialTool, false);
         selectionInitialized = true;
     }
@@ -83,6 +86,11 @@ public sealed class VoxelInteractionToolInventory : MonoBehaviour
         {
             Select(VoxelInteractionTool.Spark);
         }
+
+        if (entityCopyKey != KeyCode.None && Input.GetKeyDown(entityCopyKey))
+        {
+            Select(VoxelInteractionTool.EntityCopy);
+        }
     }
 
     public void Navigate(int offset)
@@ -105,6 +113,11 @@ public sealed class VoxelInteractionToolInventory : MonoBehaviour
     public void SelectSpark()
     {
         Select(VoxelInteractionTool.Spark);
+    }
+
+    public void SelectEntityCopy()
+    {
+        Select(VoxelInteractionTool.EntityCopy);
     }
 
     public void Select(VoxelInteractionTool tool)

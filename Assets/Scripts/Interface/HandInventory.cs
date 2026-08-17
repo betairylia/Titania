@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using DefaultNamespace;
+using Titania.Interaction;
 using Titania;
 using UnityEngine;
 using Voxelis;
@@ -73,6 +73,14 @@ public class HandInventory : MonoBehaviour
         if (DevConsole.IsOpen)
         {
             return; // console is capturing input
+        }
+
+        // Alt + wheel and Ctrl + wheel belong to the cursor shape (see CursorShape); one notch must
+        // never both resize the stamp and change the held block.
+        if (Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt) ||
+            Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl))
+        {
+            return;
         }
 
         // Debug.Log(Input.mouseScrollDelta);

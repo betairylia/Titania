@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using Titania.Interaction;
 using UnityEngine;
 using Voxelis;
 using Voxelis.Simulation;
@@ -29,6 +30,65 @@ public static class TitaniaConsoleCommands
         DevConsole.RegisterCommand("gravity", Gravity,
             "Toggle physics gravity on/off. '/gravity' toggles; off preserves the current vector to restore.",
             "/gravity on|off|status");
+
+        // Same handler under both names: the console has no alias table, and '/cs' is short enough
+        // to type mid-build, which is the whole point of the command.
+        const string cursorShapeHelp =
+            "Set the break/place cursor shape and size (size is the full width, 1-20). " +
+            "Also on Alt + wheel (size) and Ctrl + wheel (shape).";
+        const string cursorShapeUsage = "/cursor-shape [line|circle|quad|box|sphere] [size]";
+
+        DevConsole.RegisterCommand("cursor-shape", CursorShapeCommand, cursorShapeHelp, cursorShapeUsage);
+        DevConsole.RegisterCommand("cs", CursorShapeCommand, cursorShapeHelp, cursorShapeUsage);
+    }
+
+    // Accepts any mix of a shape name and a size, in any order: '/cs circle 5', '/cs 5',
+    // '/cs sphere'. With no arguments it just reports the current cursor.
+    private static void CursorShapeCommand(string[] args)
+    {
+        if (args.Length == 0)
+        {
+            DevConsole.Print($"Cursor shape: {CursorShape.Describe()}");
+            return;
+        }
+
+        bool changed = false;
+
+        foreach (string argument in args)
+        {
+            if (string.Equals(argument, "list", StringComparison.OrdinalIgnoreCase))
+            {
+                DevConsole.Print($"Shapes: {string.Join(", ", CursorShape.AllKinds)}");
+                return;
+            }
+
+            if (CursorShape.TryParseKind(argument, out CursorShapeKind kind))
+            {
+                CursorShape.Kind = kind;
+                changed = true;
+                continue;
+            }
+
+            if (int.TryParse(argument, out int size))
+            {
+                if (size < CursorShape.MinSize || size > CursorShape.MaxSize)
+                {
+                    DevConsole.PrintWarning(
+                        $"Size clamped to {CursorShape.MinSize}-{CursorShape.MaxSize}.");
+                }
+
+                CursorShape.Size = size;
+                changed = true;
+                continue;
+            }
+
+            DevConsole.PrintError($"Unknown cursor argument: {argument}");
+            return;
+        }
+
+        DevConsole.Print(changed
+            ? $"Cursor shape: {CursorShape.Describe()}"
+            : $"Cursor shape unchanged: {CursorShape.Describe()}");
     }
 
     // Resolved lazily at execution time; the world may not exist yet at registration.
