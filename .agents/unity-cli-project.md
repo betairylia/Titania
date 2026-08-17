@@ -22,7 +22,7 @@ This file contains Titania-specific Unity CLI knowledge. For the complete CLI co
 | Pipeline package | `com.unity.pipeline` `0.5.0-exp.1` |
 | Test Framework | `com.unity.test-framework` `1.7.0` |
 | Connected-editor tools | 142 tools from `unity.exe list` |
-| Tests | 204 EditMode; 0 PlayMode |
+| Tests | 213 EditMode; 0 PlayMode |
 | Active build target | `StandaloneWindows64` |
 | Installed build targets | `StandaloneWindows`, `StandaloneWindows64` |
 | Enabled build scene | `Assets/VoxelisX/Scenes/SampleScene.unity` |

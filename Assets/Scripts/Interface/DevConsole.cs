@@ -18,8 +18,8 @@ using Voxelis;
 /// - Commands are registered through <see cref="RegisterCommand"/>, so extending the
 ///   command set is a one-liner from any script (see TitaniaConsoleCommands).
 ///
-/// The whole UI is built in code and the console auto-installs itself at play start
-/// (<see cref="Bootstrap"/>), so no scene or prefab editing is required.
+/// The UI hierarchy is authored in the DevConsole prefab. This component only controls
+/// the serialized UI references at runtime.
 /// </summary>
 public sealed class DevConsole : MonoBehaviour
 {
@@ -113,22 +113,25 @@ public sealed class DevConsole : MonoBehaviour
 
     // ---------------------------------------------------------------- Configuration
 
+    [Header("Input")]
     [SerializeField] private KeyCode toggleKey = KeyCode.BackQuote;
-    [SerializeField] private int maxLines = 256;
-    [SerializeField] private TMP_FontAsset font;
 
-    // Panel geometry (screen pixels, reference resolution 1920x1080).
-    private const float PanelWidth = 640f;
-    private const float PanelHeight = 160f;
-    private const float PanelMargin = 12f;
-    private const int FontSize = 12;
+    [Header("Log")]
+    [SerializeField] private int maxLines = 256;
+
+    [Header("UI References")]
+    [SerializeField] private Image background;
+    [SerializeField] private RectTransform viewportRect;
+    [SerializeField] private TextMeshProUGUI logText;
+    [SerializeField] private TextMeshProUGUI inputText;
 
     // Held ↑/↓ history navigation: fire once, then repeat quickly after a short hold.
     private const float HistoryHoldDelaySeconds = 0.35f;
     private const float HistoryRepeatIntervalSeconds = 0.05f;
 
     // Pixels scrolled per mouse-wheel notch.
-    private const float ScrollWheelStep = FontSize * 2.5f;
+    private const float ScrollWheelStep = 30f;
+    private const float DefaultLogWidth = 624f;
 
     // ---------------------------------------------------------------- Runtime state
 
@@ -154,28 +157,10 @@ public sealed class DevConsole : MonoBehaviour
     private float upNextRepeat;      // next allowed ↑ history step (unscaled time)
     private float downNextRepeat;    // next allowed ↓ history step (unscaled time)
 
-    private Image background;
-    private RectTransform viewportRect;
     private RectTransform logRect;
-    private TextMeshProUGUI logText;
-    private TextMeshProUGUI inputText;
 
     private CursorLockMode savedCursorLock;
     private bool savedCursorVisible;
-
-    // ---------------------------------------------------------------- Bootstrap
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void Bootstrap()
-    {
-        if (Instance != null || FindFirstObjectByType<DevConsole>() != null)
-        {
-            return;
-        }
-
-        var go = new GameObject("DevConsole");
-        go.AddComponent<DevConsole>();
-    }
 
     // ---------------------------------------------------------------- Lifecycle
 
@@ -190,12 +175,33 @@ public sealed class DevConsole : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        BuildUi();
+        if (!BindUi())
+        {
+            Instance = null;
+            enabled = false;
+            return;
+        }
+
         RegisterBuiltInCommands();
         historyIndex = history.Count;
 
         AddLine("Dev console ready. Type /help for commands. Press ` to open/close.", LineKind.Echo);
         RefreshInputLine();
+    }
+
+    private bool BindUi()
+    {
+        if (background == null || viewportRect == null || logText == null || inputText == null)
+        {
+            Debug.LogError(
+                "DevConsole is missing authored UI references. Use the DevConsole prefab.",
+                this);
+            return false;
+        }
+
+        logRect = logText.rectTransform;
+        background.color = ClosedBackgroundColor;
+        return true;
     }
 
     private void OnEnable()
@@ -559,7 +565,12 @@ public sealed class DevConsole : MonoBehaviour
         float width = viewportRect.rect.width;
         if (width < 1f)
         {
-            width = PanelWidth; // first frame, before layout resolves
+            width = logText.rectTransform.rect.width;
+        }
+
+        if (width < 1f)
+        {
+            width = DefaultLogWidth; // first frame, before layout resolves
         }
 
         float newHeight = logText.GetPreferredValues(logText.text, width, 0f).y;
@@ -615,82 +626,6 @@ public sealed class DevConsole : MonoBehaviour
         _ => "C8C8C8",
     };
 
-    // ---------------------------------------------------------------- UI construction
-
     private static readonly Color ClosedBackgroundColor = new(0f, 0f, 0f, 0.35f);
     private static readonly Color OpenBackgroundColor = new(0f, 0f, 0f, 0.62f);
-
-    private void BuildUi()
-    {
-        var canvas = gameObject.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 5000; // draw above gameplay HUD
-
-        var scaler = gameObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 0.5f;
-
-        // The console is keyboard-driven; a GraphicRaycaster/EventSystem is intentionally omitted
-        // so it never steals pointer events from the game.
-
-        // Panel, pinned to the bottom-left corner.
-        var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image));
-        panel.transform.SetParent(transform, false);
-        var panelRect = (RectTransform)panel.transform;
-        panelRect.anchorMin = Vector2.zero;
-        panelRect.anchorMax = Vector2.zero;
-        panelRect.pivot = Vector2.zero;
-        panelRect.sizeDelta = new Vector2(PanelWidth, PanelHeight);
-        panelRect.anchoredPosition = new Vector2(PanelMargin, PanelMargin);
-        background = panel.GetComponent<Image>();
-        background.color = ClosedBackgroundColor;
-        background.raycastTarget = false;
-
-        // Masked viewport that clips the scrolling log to the panel.
-        var viewport = new GameObject("LogViewport", typeof(RectTransform), typeof(RectMask2D));
-        viewport.transform.SetParent(panel.transform, false);
-        viewportRect = (RectTransform)viewport.transform;
-        viewportRect.anchorMin = Vector2.zero;
-        viewportRect.anchorMax = Vector2.one;
-        viewportRect.offsetMin = new Vector2(8f, 30f);  // leave room for the input line
-        viewportRect.offsetMax = new Vector2(-8f, -6f);
-
-        // The log is a bottom-anchored content block that can be taller than the viewport;
-        // it is scrolled by moving it vertically (ApplyScroll) and clipped by the RectMask2D.
-        logText = CreateText("LogText", viewportRect, TextAlignmentOptions.BottomLeft, font);
-        logRect = (RectTransform)logText.transform;
-        logRect.anchorMin = new Vector2(0f, 0f);
-        logRect.anchorMax = new Vector2(1f, 0f);
-        logRect.pivot = new Vector2(0f, 0f);
-        logRect.offsetMin = Vector2.zero;
-        logRect.offsetMax = Vector2.zero;
-
-        // Input line along the bottom edge.
-        inputText = CreateText("InputLine", panelRect, TextAlignmentOptions.BottomLeft, font);
-        var inputRect = (RectTransform)inputText.transform;
-        inputRect.anchorMin = new Vector2(0f, 0f);
-        inputRect.anchorMax = new Vector2(1f, 0f);
-        inputRect.pivot = new Vector2(0f, 0f);
-        inputRect.sizeDelta = new Vector2(-16f, 24f);
-        inputRect.anchoredPosition = new Vector2(8f, 6f);
-    }
-
-    private static TextMeshProUGUI CreateText(string name, RectTransform parent, TextAlignmentOptions align, TMP_FontAsset font)
-    {
-        var go = new GameObject(name, typeof(RectTransform));
-        go.transform.SetParent(parent, false);
-
-        var text = go.AddComponent<TextMeshProUGUI>();
-        text.fontSize = FontSize;
-        text.alignment = align;
-        if (font != null) text.font = font;
-        text.color = Color.white;
-        text.richText = true;
-        text.raycastTarget = false;
-        text.enableWordWrapping = true;
-        text.overflowMode = TextOverflowModes.Overflow; // clipped by the RectMask2D viewport
-        return text;
-    }
 }
