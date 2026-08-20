@@ -646,7 +646,7 @@ namespace Titania.Interaction
 
             if (interactionTool == VoxelInteractionTool.EntityCopy)
             {
-                if (clipboard.TryCapture(hitTarget, hit, hitNormal, out string result))
+                if (clipboard.TryCapture(hitTarget, hit, hitNormal, CurrentViewAxis(), out string result))
                 {
                     cursorPreview?.Invalidate();
                 }
@@ -714,7 +714,7 @@ namespace Titania.Interaction
             }
 
             int3 basePosition = hit + hitNormal;
-            int3x3 rotation = VoxelPlacement.RotationBetween(clipboard.PickNormal, -hitNormal);
+            int3x3 rotation = CurrentPasteRotation();
             EntityClipboard.Voxel[] voxels = clipboard.Voxels;
             RefreshEntityCache();
 
@@ -798,6 +798,34 @@ namespace Titania.Interaction
                 entity.SetBlock(position, new Block(voxels[i].BlockId));
                 entity.SetMeta(position, new Meta { data = voxels[i].MetaData });
             }
+        }
+
+        /// <summary>
+        /// The grid axis of the pointed face that currently reads as up on screen. Both the copy and
+        /// the paste read it, so a copy can be re-aimed at the camera the way it looked when taken.
+        /// </summary>
+        private int3 CurrentViewAxis()
+        {
+            Transform cameraTransform = mainCamera.transform;
+            return VoxelPlacement.ViewAxisInLocalSpace(
+                hitTarget.transform,
+                cameraTransform.up,
+                cameraTransform.forward,
+                hitNormal);
+        }
+
+        /// <summary>
+        /// The turn a paste would use right now: the picked face is seated against the pointed
+        /// surface, and of the four turns left about that surface the one that keeps the copy facing
+        /// the camera the way it did when it was picked.
+        /// </summary>
+        private int3x3 CurrentPasteRotation()
+        {
+            return VoxelPlacement.AlignedRotation(
+                clipboard.PickNormal,
+                clipboard.PickViewAxis,
+                -hitNormal,
+                CurrentViewAxis());
         }
 
         // AllEntities builds a fresh list on every read, so it is pulled once per preview rebuild
@@ -922,8 +950,11 @@ namespace Titania.Interaction
                 return false;
             }
 
+            // The turn follows the camera, so it belongs in the key: without it the preview would
+            // keep a stale mesh when you walk round the target and the copy re-aims.
+            int3 viewAxis = CurrentViewAxis();
             var key = new CursorPreviewKey(
-                hitTarget.GetEntityId(), hit, hitNormal, 1, CursorShape.Kind, 1, clipboard.Version);
+                hitTarget.GetEntityId(), hit, hitNormal, 1, CursorShape.Kind, 1, clipboard.Version, viewAxis);
 
             if (!cursorPreview.BeginIfChanged(key))
             {
@@ -931,7 +962,8 @@ namespace Titania.Interaction
             }
 
             int3 basePosition = hit + hitNormal;
-            int3x3 rotation = VoxelPlacement.RotationBetween(clipboard.PickNormal, -hitNormal);
+            int3x3 rotation = VoxelPlacement.AlignedRotation(
+                clipboard.PickNormal, clipboard.PickViewAxis, -hitNormal, viewAxis);
             RefreshEntityCache();
             EnsurePasteVisibleOffsets(rotation);
 

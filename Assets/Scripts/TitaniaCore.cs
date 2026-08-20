@@ -52,6 +52,8 @@ namespace Dynamics
             // meshingRenderer = FindFirstObjectByType<VoxelMeshRendererComponent>();
             // rayCaster = FindFirstObjectByType<VoxelRayCast>();
 
+            Application.targetFrameRate = 60;
+
             wireWorld = new WireWorld(world, motorImpulse);
             world.automataStage.RegisterHook(wireWorld);
 

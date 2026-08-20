@@ -1166,6 +1166,7 @@ MonoBehaviour:
   breakPlaceIcon: {fileID: 21300000, guid: e536bbb807c42e248801a472dfd4fba5, type: 3}
   freezeMoveIcon: {fileID: 21300000, guid: 989c323e67734e7489529aac22b1f792, type: 3}
   sparkIcon: {fileID: 21300000, guid: 2d16758cefbff9c4995242597e05f192, type: 3}
+  entityCopyIcon: {fileID: 21300000, guid: 845f8c69c95dddc4591c5d00eb1bde92, type: 3}
   toolIcon: {fileID: 5079950290510025445}
   messagePanel: {fileID: 8176541152392983851}
   messageText: {fileID: 1400658606071964014}
@@ -1609,6 +1610,8 @@ MonoBehaviour:
   breakPlaceKey: 49
   freezeMoveKey: 50
   sparkKey: 51
+  entityCopyKey: 52
   breakPlaceColor: {r: 0.25, g: 0.72, b: 0.82, a: 1}
   freezeMoveColor: {r: 0.55, g: 0.45, b: 0.85, a: 1}
   sparkColor: {r: 1, g: 0.82, b: 0.25, a: 1}
+  entityCopyColor: {r: 0.35, g: 0.85, b: 0.6, a: 1}

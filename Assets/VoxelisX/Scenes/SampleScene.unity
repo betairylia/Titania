@@ -169,6 +169,100 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &119567561
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 119567562}
+  - component: {fileID: 119567565}
+  - component: {fileID: 119567564}
+  - component: {fileID: 119567563}
+  m_Layer: 0
+  m_Name: CaelixLogo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &119567562
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 119567561}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1451126157}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &119567563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 119567561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4421f99772f444c4b8c6b01ad29656cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.BmpFileLoader
+  bmpFilePath: Vox/bmp/caelix_1.bmp
+  loadAsStone: 0
+  blockConversionPalette:
+  - bmpPaletteIndex: -1
+    bmpColor:
+      serializedVersion: 2
+      rgba: 4278190080
+    targetBlockId: 0
+  - bmpPaletteIndex: -1
+    bmpColor:
+      serializedVersion: 2
+      rgba: 4294761419
+    targetBlockId: 33192
+  - bmpPaletteIndex: -1
+    bmpColor:
+      serializedVersion: 2
+      rgba: 4280709599
+    targetBlockId: 33192
+--- !u!114 &119567564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 119567561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  physicsEnabled: 0
+  _accuratePhysics: 1
+--- !u!114 &119567565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 119567561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isStatic: 1
+  _shouldResetMotionVectors: 0
+  isProtected: 0
+  excludeFromWorldSave: 0
 --- !u!1 &174666785
 GameObject:
   m_ObjectHideFlags: 0
@@ -535,6 +629,11 @@ MonoBehaviour:
   dragSpring: 80
   dragDamping: 18
   maximumDragAcceleration: 250
+  dropCopyKey: 117
+  shootCopyKey: 105
+  copySpawnDistance: 4
+  copyShootSpeed: 22
+  pastePreviewRadius: 14
 --- !u!1 &353108810
 GameObject:
   m_ObjectHideFlags: 0
@@ -1221,6 +1320,72 @@ Transform:
   - {fileID: 1740090253}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &681851931
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 681851932}
+  - component: {fileID: 681851934}
+  - component: {fileID: 681851933}
+  m_Layer: 0
+  m_Name: SuperFlat
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &681851932
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681851931}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -512, y: -200, z: -512}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1451126157}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &681851933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681851931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  physicsEnabled: 0
+  _accuratePhysics: 1
+--- !u!114 &681851934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681851931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cd8681f0a1d9c842848700132017215, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Titania.SuperflatWorld
+  isStatic: 1
+  _shouldResetMotionVectors: 0
+  isProtected: 0
+  excludeFromWorldSave: 0
+  numSectors: {x: 6, y: 1, z: 6}
+  height: 1
+  blockId: 32768
 --- !u!1 &780538854
 GameObject:
   m_ObjectHideFlags: 0
@@ -1963,6 +2128,90 @@ ConfigurableJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
+--- !u!1 &1017118446
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1017118447}
+  - component: {fileID: 1017118450}
+  - component: {fileID: 1017118449}
+  - component: {fileID: 1017118448}
+  m_Layer: 0
+  m_Name: Billboard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1017118447
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017118446}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1451126157}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1017118448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017118446}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  voxFilePath: Vox/Titania/240-100-billboard.vox
+  LoadAsStone: 0
+  blockConversionPalette:
+  - voxPaletteId: 79
+    voxColor:
+      serializedVersion: 2
+      rgba: 4294954137
+    targetBlockId: 40574
+--- !u!114 &1017118449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017118446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  physicsEnabled: 0
+  _accuratePhysics: 1
+--- !u!114 &1017118450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017118446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isStatic: 1
+  _shouldResetMotionVectors: 0
+  isProtected: 0
+  excludeFromWorldSave: 0
 --- !u!1 &1096133959
 GameObject:
   m_ObjectHideFlags: 0
@@ -2428,6 +2677,234 @@ MonoBehaviour:
   voxFilePath: Vox/castle.vox
   LoadAsStone: 0
   blockConversionPalette: []
+--- !u!1 &1317126676
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1317126677}
+  - component: {fileID: 1317126681}
+  - component: {fileID: 1317126680}
+  - component: {fileID: 1317126679}
+  - component: {fileID: 1317126678}
+  m_Layer: 0
+  m_Name: Rail
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1317126677
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317126676}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -410.4, y: -16.8, z: 1212}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1451126157}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1317126678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317126676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3937b583f98342647b856fa2d049dd64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.Authoring.VoxelSplineAuthoring
+  bakeTarget: {fileID: 0}
+  generatedVoxelCount: 370
+  mode: 1
+  radius: 0.5
+  pixelPerfect: 1
+  parallelSeparation: 6
+  snapRailsToGrid: 1
+  cornerMiterLimit: 4
+  sampleSpacing: 0.25
+  blockId: 33192
+  autoRebuild: 1
+--- !u!114 &1317126679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317126676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  physicsEnabled: 0
+  _accuratePhysics: 1
+--- !u!114 &1317126680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317126676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: voxelis.Core::Voxelis.VoxelEntity
+  isStatic: 1
+  _shouldResetMotionVectors: 0
+  isProtected: 0
+  excludeFromWorldSave: 1
+--- !u!114 &1317126681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317126676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
+  m_Spline:
+    m_EditModeType: 1
+    m_Knots: []
+    m_MetaData: []
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Splines:
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: 18.630005
+        y: 39.5
+        z: -45.880005
+      TangentIn:
+        x: 0
+        y: 0
+        z: -4.981452
+      TangentOut:
+        x: 0
+        y: 0
+        z: 4.981452
+      Rotation:
+        value:
+          x: 0.14147781
+          y: 0.73197705
+          z: -0.23738939
+          w: 0.62276787
+    - Position:
+        x: 60.700012
+        y: 13.41
+        z: -51.43994
+      TangentIn:
+        x: 0
+        y: 0
+        z: -16.822968
+      TangentOut:
+        x: 0
+        y: 0
+        z: 18.442505
+      Rotation:
+        value:
+          x: -0.016262716
+          y: 0.8600309
+          z: -0.3350238
+          w: 0.38450164
+    - Position:
+        x: 88.110016
+        y: -20.62
+        z: -100.40991
+      TangentIn:
+        x: 0
+        y: 0
+        z: -19.981382
+      TangentOut:
+        x: 0
+        y: 0
+        z: 18.230495
+      Rotation:
+        value:
+          x: 0.18285486
+          y: 0.8726093
+          z: -0.18015142
+          w: 0.41552684
+    - Position:
+        x: 134.25
+        y: -41.07
+        z: -121.329956
+      TangentIn:
+        x: 0
+        y: 0
+        z: -18.402958
+      TangentOut:
+        x: 0
+        y: 0
+        z: 19.93144
+      Rotation:
+        value:
+          x: -0.029854406
+          y: 0.8886738
+          z: -0.23209564
+          w: 0.39433384
+    - Position:
+        x: 169.15
+        y: -65.53
+        z: -169.18994
+      TangentIn:
+        x: 0
+        y: 0
+        z: -6.296972
+      TangentOut:
+        x: 0
+        y: 0
+        z: 6.296972
+      Rotation:
+        value:
+          x: 0.027747402
+          y: 0.96871495
+          z: -0.12722811
+          w: 0.2112686
+    m_MetaData:
+    - Mode: 0
+      Tension: 0.33333334
+    - Mode: 0
+      Tension: 0.33333334
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Knots:
+    m_KnotsLink: []
 --- !u!1 &1318984025
 GameObject:
   m_ObjectHideFlags: 0
@@ -2665,8 +3142,8 @@ MonoBehaviour:
   gravity: {x: 0, y: -9.81, z: 0}
   linearAirFriction: 0.05
   angularAirFriction: 0.05
-  substepCount: 1
-  solverIterationCount: 4
+  substepCount: 2
+  solverIterationCount: 5
   maxDynamicDepenetrationVelocity: 10
   maxStaticDepenetrationVelocity: 10
   synchronizeCollisionWorld: 1
@@ -3053,7 +3530,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1451126157}
   m_Layer: 0
-  m_Name: ====Worlds====
+  m_Name: ====Worlds/Objects====
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3074,15 +3551,19 @@ Transform:
   m_Children:
   - {fileID: 1937355310}
   - {fileID: 2093278292}
+  - {fileID: 681851932}
   - {fileID: 418377514}
   - {fileID: 1096133962}
   - {fileID: 1262035198}
+  - {fileID: 1017118447}
   - {fileID: 353108811}
   - {fileID: 640496240}
   - {fileID: 1638671887}
   - {fileID: 1417524162}
   - {fileID: 1161193846}
   - {fileID: 1664823312}
+  - {fileID: 119567562}
+  - {fileID: 1317126677}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1481054655
@@ -4743,6 +5224,14 @@ PrefabInstance:
     - target: {fileID: 6669460136516631611, guid: c2bc19146367c68468c23b4ddd334085, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6691592195303175355, guid: c2bc19146367c68468c23b4ddd334085, type: 3}
+      propertyPath: messageFadeSeconds
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6691592195303175355, guid: c2bc19146367c68468c23b4ddd334085, type: 3}
+      propertyPath: messageHoldSeconds
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 6807674334721222458, guid: c2bc19146367c68468c23b4ddd334085, type: 3}
       propertyPath: m_AnchorMax.y

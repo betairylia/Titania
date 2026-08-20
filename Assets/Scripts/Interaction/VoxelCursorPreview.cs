@@ -20,7 +20,12 @@ namespace Titania.Interaction
         private readonly int shape;
         private readonly int size;
         private readonly int payloadVersion;
+        private readonly int3 orientation;
 
+        /// <param name="orientation">
+        /// Anything else that changes the drawn shape but is not implied by the fields above — the
+        /// paste preview passes the view-aligned turn here, since that follows the camera.
+        /// </param>
         public CursorPreviewKey(
             EntityId spaceId,
             int3 anchor,
@@ -28,8 +33,10 @@ namespace Titania.Interaction
             int mode,
             CursorShapeKind shape,
             int size,
-            int payloadVersion)
+            int payloadVersion,
+            int3 orientation = default)
         {
+            this.orientation = orientation;
             this.spaceId = spaceId;
             this.anchor = anchor;
             this.normal = normal;
@@ -47,7 +54,8 @@ namespace Titania.Interaction
                 && mode == other.mode
                 && shape == other.shape
                 && size == other.size
-                && payloadVersion == other.payloadVersion;
+                && payloadVersion == other.payloadVersion
+                && math.all(orientation == other.orientation);
         }
 
         public override bool Equals(object obj) => obj is CursorPreviewKey other && Equals(other);
@@ -63,6 +71,7 @@ namespace Titania.Interaction
                 hash = hash * 397 ^ shape;
                 hash = hash * 397 ^ size;
                 hash = hash * 397 ^ payloadVersion;
+                hash = hash * 397 ^ orientation.GetHashCode();
                 return hash;
             }
         }

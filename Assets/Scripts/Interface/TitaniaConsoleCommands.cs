@@ -24,8 +24,8 @@ public static class TitaniaConsoleCommands
             "/load <path>");
 
         DevConsole.RegisterCommand("tick", Tick,
-            "Freeze/run the world sim, or get/set the target TPS (physics stepsize). '/tick freeze' toggles.",
-            "/tick freeze|run|status|tps [value]");
+            "Freeze/run or step the world sim, or get/set the target TPS (physics stepsize). '/tick freeze' toggles.",
+            "/tick freeze|run|step [count]|status|tps [value]");
 
         DevConsole.RegisterCommand("gravity", Gravity,
             "Toggle physics gravity on/off. '/gravity' toggles; off preserves the current vector to restore.",
@@ -183,8 +183,14 @@ public static class TitaniaConsoleCommands
                     return;
                 }
                 break;
+            case "step":
+                if (!StepWorld(world, args))
+                {
+                    return;
+                }
+                break;
             default:
-                DevConsole.PrintError($"Unknown /tick option '{option}'. Use: freeze | run | status | tps [value].");
+                DevConsole.PrintError($"Unknown /tick option '{option}'. Use: freeze | run | step [count] | status | tps [value].");
                 return;
         }
 
@@ -262,6 +268,51 @@ public static class TitaniaConsoleCommands
         }
 
         world.targetTPS = tps;
+        return true;
+    }
+
+    /// <summary>
+    /// Runs a precise number of simulation ticks immediately. The world's normal update loop skips
+    /// frozen worlds, so each manual call temporarily opens that gate and then restores the prior
+    /// run state. This makes <c>/tick step</c> useful both while frozen and while the simulation runs.
+    /// </summary>
+    private static bool StepWorld(VoxelisXWorld world, string[] args)
+    {
+        const int defaultStepCount = 1;
+        const int maximumStepCount = 1000;
+
+        int stepCount = defaultStepCount;
+        if (args.Length > 1 &&
+            (!int.TryParse(args[1], out stepCount) || stepCount < 1 || stepCount > maximumStepCount))
+        {
+            DevConsole.PrintError(
+                $"Invalid step count '{args[1]}'. Provide a whole number from 1 to {maximumStepCount}.");
+            return false;
+        }
+
+        if (args.Length > 2)
+        {
+            DevConsole.PrintError("Usage: /tick step [count]");
+            return false;
+        }
+
+        bool wasFrozen = world.freeze;
+        try
+        {
+            // VoxelisXWorld.Tick exits early for a frozen world after its first tick.
+            // Set this false only for the direct calls below, then restore it in finally.
+            world.freeze = false;
+            for (int i = 0; i < stepCount; i++)
+            {
+                world.Tick();
+            }
+        }
+        finally
+        {
+            world.freeze = wasFrozen;
+        }
+
+        DevConsole.Print($"Stepped simulation by {stepCount} tick{(stepCount == 1 ? string.Empty : "s")}.");
         return true;
     }
 
