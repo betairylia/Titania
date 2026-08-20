@@ -63,6 +63,11 @@ namespace Titania
         public static readonly Block GRASS = new Block(32770);
         public static readonly Block PLANT = new Block(32771);
         public static readonly Block FLOWER = new Block(32772);
+        public static readonly Block WOOD = new Block(32773);
+        public static readonly Block DARK_WOOD = new Block(32774);
+        public static readonly Block CHALK = new Block(32775);
+        public static readonly Block CLAY = new Block(32776);
+        public static readonly Block BLUE_BRICK = new Block(32777);
         public static readonly Block CONDUCTOR = new Block(33192);
         public static readonly Block ELEC_HEAD = new Block(33208);
         public static readonly Block ELEC_TAIL = new Block(33200);
@@ -179,6 +184,66 @@ namespace Titania
             0x8004,
             new BlockAppearance(
                 new Color(0.945f, 0.447f, 0.639f, 1f),
+                new Color(0f, 0f, 0f, 1f),
+                0f,
+                0f,
+                1f,
+                0f));
+
+        public static readonly BlockDefinition WOOD = new BlockDefinition(
+            "WOOD",
+            "Log",
+            0x8005,
+            new BlockAppearance(
+                new Color(0.467f, 0.373f, 0.325f, 1f),
+                new Color(0f, 0f, 0f, 1f),
+                0f,
+                0f,
+                1f,
+                0f));
+
+        public static readonly BlockDefinition DARK_WOOD = new BlockDefinition(
+            "DARK_WOOD",
+            "Dark Log",
+            0x8006,
+            new BlockAppearance(
+                new Color(0.392f, 0.31f, 0.263f, 1f),
+                new Color(0f, 0f, 0f, 1f),
+                0f,
+                0f,
+                1f,
+                0f));
+
+        public static readonly BlockDefinition CHALK = new BlockDefinition(
+            "CHALK",
+            "Chalk",
+            0x8007,
+            new BlockAppearance(
+                new Color(0.718f, 0.718f, 0.718f, 1f),
+                new Color(0f, 0f, 0f, 1f),
+                0f,
+                0f,
+                1f,
+                0f));
+
+        public static readonly BlockDefinition CLAY = new BlockDefinition(
+            "CLAY",
+            "Clay",
+            0x8008,
+            new BlockAppearance(
+                new Color(0.58f, 0.58f, 0.58f, 1f),
+                new Color(0f, 0f, 0f, 1f),
+                0f,
+                0f,
+                1f,
+                0f));
+
+        public static readonly BlockDefinition BLUE_BRICK = new BlockDefinition(
+            "BLUE_BRICK",
+            "Blue Brick",
+            0x8009,
+            new BlockAppearance(
+                new Color(0.278f, 0.322f, 0.361f, 1f),
                 new Color(0f, 0f, 0f, 1f),
                 0f,
                 0f,
@@ -888,6 +953,11 @@ namespace Titania
             GRASS,
             PLANT,
             FLOWER,
+            WOOD,
+            DARK_WOOD,
+            CHALK,
+            CLAY,
+            BLUE_BRICK,
             CONDUCTOR,
             ELEC_HEAD,
             ELEC_TAIL,
@@ -955,6 +1025,11 @@ namespace Titania
             { GRASS.Id, GRASS },
             { PLANT.Id, PLANT },
             { FLOWER.Id, FLOWER },
+            { WOOD.Id, WOOD },
+            { DARK_WOOD.Id, DARK_WOOD },
+            { CHALK.Id, CHALK },
+            { CLAY.Id, CLAY },
+            { BLUE_BRICK.Id, BLUE_BRICK },
             { CONDUCTOR.Id, CONDUCTOR },
             { ELEC_HEAD.Id, ELEC_HEAD },
             { ELEC_TAIL.Id, ELEC_TAIL },
