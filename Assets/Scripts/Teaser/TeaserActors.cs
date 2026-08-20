@@ -123,7 +123,9 @@ namespace Titania.Teaser
                          FindObjectsInactive.Include,
                          FindObjectsSortMode.None))
             {
-                if (!string.Equals(candidate.name, reference, StringComparison.Ordinal))
+                // Case-insensitive, matching how entities resolve. GameObject.Find above already
+                // covered the exact match, so this only ever widens the net.
+                if (!string.Equals(candidate.name, reference, StringComparison.OrdinalIgnoreCase))
                 {
                     continue;
                 }
