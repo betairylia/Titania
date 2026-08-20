@@ -65,6 +65,15 @@ namespace Titania.Interaction
         private Vector3 dragAnchorLocal;
         private float dragDistance;
 
+        // Scripted (cutscene) control. A scripted drag holds the same spring as a player drag, but
+        // reads its target point from the scene instead of from the camera ray, which is what lets
+        // the camera look away — or fly off — while the grab keeps holding.
+        private bool playerInputEnabled = true;
+        private bool scriptedDrag;
+        private Transform scriptedDragTarget;
+        private Vector3 scriptedDragTargetOffset;
+        private Vector3 scriptedDragFallbackTarget;
+
         // Cursor preview state. The shape stamp and the paste preview share one mesh renderer;
         // which of them fills it is decided per frame by the selected tool.
         private VoxelCursorPreview cursorPreview;
@@ -94,6 +103,43 @@ namespace Titania.Interaction
 
         public VoxelInteractionTool InteractionTool => interactionTool;
         public bool IsDragging => draggedBody != null;
+
+        /// <summary>The entity currently held by either a player drag or a scripted drag.</summary>
+        public VoxelEntity DraggedEntity => draggedEntity;
+
+        /// <summary>True while a drag is being driven by a script rather than by the mouse.</summary>
+        public bool IsScriptedDragging => scriptedDrag && draggedBody != null;
+
+        /// <summary>
+        /// Whether the player may drive this tool. Turning it off is how a cutscene takes the tools
+        /// away without disabling the component — a scripted drag must keep running, and the
+        /// component's own OnDisable would drop it.
+        /// </summary>
+        public bool PlayerInputEnabled
+        {
+            get => playerInputEnabled;
+            set
+            {
+                if (playerInputEnabled == value)
+                {
+                    return;
+                }
+
+                playerInputEnabled = value;
+
+                if (!value && !scriptedDrag)
+                {
+                    EndDrag(); // a hand-held body must not stay held once control is taken away
+                }
+            }
+        }
+
+        /// <summary>
+        /// Hides the voxel cursor preview without changing the selected tool. A cutscene turns this
+        /// on so the 3D cursor does not sit in the middle of a shot; the drag spring is a separate
+        /// visual and stays visible.
+        /// </summary>
+        public bool CursorPreviewSuppressed { get; set; }
 
         /// <summary>The single-slot entity copy buffer shared by the paste tool and the drop/shoot keys.</summary>
         public EntityClipboard Clipboard => clipboard;
@@ -135,21 +181,29 @@ namespace Titania.Interaction
 
         private void Update()
         {
-            if (DevConsole.IsOpen)
-            {
-                EndDrag(); // don't keep dragging while the console has focus
-                return;
-            }
+            // A scripted drag survives both of these: the console stealing focus, and the cutscene
+            // having taken the tools away from the player in the first place.
+            bool inputBlocked = DevConsole.IsOpen || !playerInputEnabled;
 
-            HandleCursorShapeInput();
-            HandleCopySpawnInput();
+            if (inputBlocked)
+            {
+                if (!scriptedDrag)
+                {
+                    EndDrag(); // don't keep dragging while the console has focus
+                }
+            }
+            else
+            {
+                HandleCursorShapeInput();
+                HandleCopySpawnInput();
+            }
 
             if (draggedBody == null)
             {
                 return;
             }
 
-            if (!Input.GetMouseButton(1))
+            if (!scriptedDrag && !Input.GetMouseButton(1))
             {
                 EndDrag(true);
                 return;
@@ -229,13 +283,17 @@ namespace Titania.Interaction
                 return;
             }
 
-            EndDrag();
+            if (!scriptedDrag)
+            {
+                EndDrag();
+            }
+
             interactionTool = tool;
         }
 
         protected override void HandleLeftClick()
         {
-            if (DevConsole.IsOpen)
+            if (!AcceptsPlayerInput)
             {
                 return;
             }
@@ -280,7 +338,7 @@ namespace Titania.Interaction
 
         protected override void HandleRightClick()
         {
-            if (DevConsole.IsOpen)
+            if (!AcceptsPlayerInput)
             {
                 return;
             }
@@ -449,10 +507,33 @@ namespace Titania.Interaction
 
         private void ToggleFreeze(VoxelEntity entity)
         {
+            if (!SetFrozen(entity, entity != null && !entity.IsStatic, out string message))
+            {
+                Debug.Log(message, entity);
+            }
+
+            Announce(message);
+        }
+
+        /// <summary>
+        /// Freezes or unfreezes an entity, exactly as the FreezeMove tool's left click does.
+        /// Public so scripted playback (Timeline, console) can open a shot by releasing a body.
+        /// </summary>
+        /// <param name="frozen">True to make the entity static, false to let it move.</param>
+        /// <param name="message">Short human-readable result, suitable for the HUD.</param>
+        /// <returns>False when the entity has no usable body, or is the protected world.</returns>
+        public bool SetFrozen(VoxelEntity entity, bool frozen, out string message)
+        {
             if (!TryGetInteractiveBody(entity, out VoxelBody body))
             {
-                Announce("No movable body");
-                return;
+                message = "No movable body";
+                return false;
+            }
+
+            if (!frozen && IsProtectedWorld(entity))
+            {
+                message = "Protected";
+                return false;
             }
 
             if (body == draggedBody)
@@ -460,22 +541,100 @@ namespace Titania.Interaction
                 EndDrag();
             }
 
-            bool willBeStatic = !entity.IsStatic;
-            if (!willBeStatic && IsProtectedWorld(entity))
-            {
-                Debug.Log("The protected world entity cannot be unfrozen.", entity);
-                Announce("Protected");
-                return;
-            }
-
-            if (willBeStatic)
+            if (frozen)
             {
                 StopBodyMotion(body);
             }
 
-            entity.IsStatic = willBeStatic;
-            Debug.Log($"{entity.name} is now {(willBeStatic ? "frozen" : "moving")}.", entity);
-            Announce(willBeStatic ? "Frozen" : "Unfrozen");
+            entity.IsStatic = frozen;
+            Debug.Log($"{entity.name} is now {(frozen ? "frozen" : "moving")}.", entity);
+            message = frozen ? "Frozen" : "Unfrozen";
+            return true;
+        }
+
+        /// <summary>
+        /// Starts a drag that a script steers, not the mouse.
+        ///
+        /// The spring, the anchor and the force are the player's; only the target point differs. A
+        /// player drag holds the body at a fixed distance along the camera's centre ray, so the held
+        /// part is pinned to the middle of the screen. Here the target is a scene Transform (or a
+        /// fixed world point), so the camera is free to look elsewhere, cut away, or fly out of the
+        /// room while the grab keeps holding - which is what keeps a held-open door open.
+        /// </summary>
+        /// <param name="entity">The entity to grab.</param>
+        /// <param name="anchorWorld">
+        /// The world point on the body to hold by. Pass null to hold it by its centre of mass, which
+        /// is the stable choice for a scripted shot: it neither spins the body nor depends on which
+        /// face a camera happens to see.
+        /// </param>
+        /// <param name="target">The Transform to pull the anchor toward. Null holds it in place.</param>
+        /// <param name="targetOffset">
+        /// Offset from <paramref name="target"/>, in that Transform's local space. With a null
+        /// target it is a world offset from the anchor's start point, which is how you script a
+        /// straight pull without animating anything.
+        /// </param>
+        public bool BeginScriptedDrag(
+            VoxelEntity entity,
+            Vector3? anchorWorld,
+            Transform target,
+            Vector3 targetOffset,
+            out string message)
+        {
+            EndDrag(); // a scripted grab always wins over whatever was held
+
+            if (!TryGetInteractiveBody(entity, out VoxelBody body))
+            {
+                message = "No movable body";
+                return false;
+            }
+
+            if (IsProtectedWorld(entity))
+            {
+                message = "Protected";
+                return false;
+            }
+
+            Vector3 anchor = anchorWorld ?? CenterOfMassWorld(body, entity);
+
+            draggedBody = body;
+            draggedEntity = entity;
+            draggedBodyWasStatic = entity.IsStatic;
+            dragAnchorLocal = entity.transform.InverseTransformPoint(anchor);
+
+            // Kept current even though a scripted drag does not read it, so that handing the grab
+            // back to the player mid-shot does not snap the body toward the camera.
+            dragDistance = Mathf.Clamp(
+                Vector3.Dot(anchor - transform.position, transform.forward),
+                minimumDragDistance,
+                Mathf.Max(minimumDragDistance, maximumDragDistance));
+
+            scriptedDrag = true;
+            scriptedDragTarget = target;
+            scriptedDragTargetOffset = targetOffset;
+            scriptedDragFallbackTarget = anchor + targetOffset;
+
+            // Static bodies do not consume force commands. Same deal as the player drag: go dynamic
+            // for the length of the grab, and restore the prior state in EndDrag.
+            if (draggedBodyWasStatic)
+            {
+                entity.IsStatic = false;
+            }
+
+            dragSpringVisual ??= new DragSpringVisual(transform);
+            dragSpringVisual.Show();
+            ApplyDragForce();
+
+            message = $"Dragging {entity.name}";
+            return true;
+        }
+
+        /// <summary>Ends a scripted drag. Leaves a drag the player is holding alone.</summary>
+        public void EndScriptedDrag()
+        {
+            if (scriptedDrag)
+            {
+                EndDrag();
+            }
         }
 
         private void BeginDrag(VoxelEntity entity)
@@ -536,8 +695,7 @@ namespace Titania.Interaction
                 return;
             }
 
-            Ray cameraRay = CenterCameraRay();
-            Vector3 targetAnchorWorld = cameraRay.GetPoint(dragDistance);
+            Vector3 targetAnchorWorld = CurrentDragTargetWorld();
             Vector3 currentAnchorWorld = draggedEntity.transform.TransformPoint(dragAnchorLocal);
             dragSpringVisual?.Update(currentAnchorWorld, targetAnchorWorld, mainCamera);
             Vector3 anchorVelocity = GetPointVelocity(draggedBody, draggedEntity, currentAnchorWorld);
@@ -571,6 +729,8 @@ namespace Titania.Interaction
 
             draggedBody = null;
             draggedEntity = null;
+            scriptedDrag = false;
+            scriptedDragTarget = null;
             dragSpringVisual?.Hide();
 
             if (announce && wasDragging)
@@ -600,6 +760,35 @@ namespace Titania.Interaction
         private Ray CenterCameraRay()
         {
             return mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0.0f));
+        }
+
+        /// <summary>Player input is live only when nothing else has taken the controls.</summary>
+        private bool AcceptsPlayerInput => playerInputEnabled && !DevConsole.IsOpen;
+
+        /// <summary>
+        /// Where the drag spring is pulling. The camera ray for a player drag; a scene point for a
+        /// scripted one. A scripted target destroyed mid-shot falls back to the point captured at
+        /// the start, so the grab holds instead of snapping to the world origin.
+        /// </summary>
+        private Vector3 CurrentDragTargetWorld()
+        {
+            if (!scriptedDrag)
+            {
+                return CenterCameraRay().GetPoint(dragDistance);
+            }
+
+            return scriptedDragTarget != null
+                ? scriptedDragTarget.TransformPoint(scriptedDragTargetOffset)
+                : scriptedDragFallbackTarget;
+        }
+
+        private static Vector3 CenterOfMassWorld(VoxelBody body, VoxelEntity entity)
+        {
+            VoxelBodyData data = body.GetDataCopy();
+            return entity.transform.TransformPoint(new Vector3(
+                data.massProperties.centerOfMass.x,
+                data.massProperties.centerOfMass.y,
+                data.massProperties.centerOfMass.z));
         }
 
         private static Vector3 GetPointVelocity(
@@ -639,7 +828,7 @@ namespace Titania.Interaction
 
         protected override void HandleMiddleClick()
         {
-            if (DevConsole.IsOpen)
+            if (!AcceptsPlayerInput)
             {
                 return;
             }
@@ -847,7 +1036,7 @@ namespace Titania.Interaction
         {
             cursorPreview ??= new VoxelCursorPreview(transform);
 
-            if (DevConsole.IsOpen || !hitted || hitTarget == null)
+            if (!AcceptsPlayerInput || CursorPreviewSuppressed || !hitted || hitTarget == null)
             {
                 cursorPreview.Hide();
                 return;

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using TMPro;
@@ -89,6 +89,26 @@ public sealed class DevConsole : MonoBehaviour
     /// <summary>True while the input line is focused. Gameplay scripts should skip their
     /// own input handling when this is true so typing does not leak into the game.</summary>
     public static bool IsOpen => Instance != null && Instance.isOpen;
+
+    /// <summary>
+    /// Runs a command line without the console being open, or even present.
+    /// </summary>
+    /// <remarks>
+    /// The command table is static and the print helpers tolerate a missing instance, so nothing
+    /// here needs the UI. This is the entry point for scripted playback (Timeline clips, cutscene
+    /// hooks): the command runs exactly as if it had been typed, and any output still lands in the
+    /// log for later inspection, but no console is shown and no keyboard focus is taken.
+    /// </remarks>
+    public static void Run(string commandLine)
+    {
+        if (string.IsNullOrWhiteSpace(commandLine))
+        {
+            return;
+        }
+
+        Instance?.AddLine("> " + commandLine, LineKind.Input);
+        Execute(commandLine);
+    }
 
     /// <summary>Writes a plain white line to the console (does not go to the Unity log).</summary>
     public static void Print(string message) => Instance?.AddLine(message, LineKind.Echo);
@@ -409,7 +429,7 @@ public sealed class DevConsole : MonoBehaviour
 
     // ---------------------------------------------------------------- Execution
 
-    private void Execute(string commandLine)
+    private static void Execute(string commandLine)
     {
         List<string> tokens = Tokenize(commandLine.StartsWith("/")
             ? commandLine.Substring(1)
