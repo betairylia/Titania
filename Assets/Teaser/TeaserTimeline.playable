@@ -411,7 +411,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Titania.Teaser.TeaserCameraTargetClip
   cameraName: TeaserCam
   follow: 
+  useFollowVoxel: 0
+  followVoxel: {x: 0, y: 0, z: 0}
   lookAt: 91f52e41b343ffdb416b24a79b30f472
+  useLookAtVoxel: 1
+  lookAtVoxel: {x: 65, y: 65, z: 69}
   resolveEveryFrame: 0
 --- !u!114 &-3728066806031509648
 MonoBehaviour:

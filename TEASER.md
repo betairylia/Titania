@@ -63,6 +63,7 @@ Add them to a **Playable Track** (right-click the track → the clip names appea
    (`Cam_Rail`, `Cam_Cave`, …). Drive them from a **Cinemachine Track**, not an Animation Track on
    the camera transform: handing the camera back to the player is then a blend, not two scripts
    fighting over one Transform.
+   - Using a spline dolly? Add `CinemachineSplineLiveEdit` to that camera. See below.
 6. **Markers.** Add empty GameObjects for drag targets and aim points (`DragTarget_Door`,
    `Anchor_Lever`). Clips find them by name, so they never need binding.
 
@@ -88,6 +89,21 @@ Add them to a **Playable Track** (right-click the track → the clip names appea
 | Scripted drag on the contraption | `TeaserScriptedDragClip`, entity `<guid>`, target `DragTarget_Door` |
 | Camera fakes the drag, then leaves | `TeaserCameraTargetClip` with LookAt `DragTarget_Door`, then blend away. The drag clip keeps running, so the door stays open. |
 | Clean shots | `TeaserUiVisibilityClip` with empty groups. The drag spring is a world-space line renderer, not HUD, so it stays visible. |
+
+## Spline dollies in Play Mode
+
+Cinemachine caches a scaled copy of the spline. The check that catches a **moved knot** is guarded
+by `!Application.isPlaying` — comparing every control point each frame is too expensive to do
+always. So dragging a knot updates the path in Edit Mode and does nothing in Play Mode: the camera
+keeps flying the old route.
+
+`CinemachineSplineLiveEdit` calls Cinemachine's own remedy, `InvalidateCache()`, each frame. Add it
+to the camera while blocking out a shot. Its body is compiled out of a build, so it costs nothing
+there.
+
+The knots are still scene state, so Play Mode edits are discarded when you stop. Before leaving
+Play Mode: right-click the `SplineContainer` header → **Copy Component**, leave Play Mode, then
+**Paste Component Values**.
 
 ## Recording
 
