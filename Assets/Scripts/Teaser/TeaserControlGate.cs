@@ -34,9 +34,17 @@ namespace Titania.Teaser
         [Tooltip("The free camera. Disabled while the sequence drives the camera.")]
         [SerializeField] private FreeCam freeCam;
 
-        [Tooltip("Other player-driven scripts to disable while the sequence has control, " +
-                 "e.g. the hand palette and the tool switcher.")]
-        [SerializeField] private MonoBehaviour[] playerScripts = Array.Empty<MonoBehaviour>();
+        [Tooltip("The scroll-wheel block palette. Found automatically if left empty.")]
+        [SerializeField] private HandInventory handInventory;
+
+        [Tooltip("The tool switcher. Found automatically if left empty.")]
+        [SerializeField] private VoxelInteractionToolInventory toolInventory;
+
+        [Tooltip("Any other player-driven scripts to disable while the sequence has control.\n\n" +
+                 "Dropping a GameObject here picks whichever MonoBehaviour on it comes first, which " +
+                 "is rarely the one you meant. Drag the component itself instead: grab its header " +
+                 "in the Inspector and drop that on the slot.")]
+        [SerializeField] private MonoBehaviour[] extraPlayerScripts = Array.Empty<MonoBehaviour>();
 
         [Header("UI")]
         [Tooltip("Every HUD object the sequence can show or hide, grouped by name. Anything not in " +
@@ -73,6 +81,16 @@ namespace Titania.Teaser
             if (freeCam == null)
             {
                 freeCam = FindFirstObjectByType<FreeCam>();
+            }
+
+            if (handInventory == null)
+            {
+                handInventory = FindFirstObjectByType<HandInventory>();
+            }
+
+            if (toolInventory == null)
+            {
+                toolInventory = FindFirstObjectByType<VoxelInteractionToolInventory>();
             }
         }
 
@@ -196,7 +214,17 @@ namespace Titania.Teaser
                 freeCam.enabled = toPlayer;
             }
 
-            foreach (MonoBehaviour script in playerScripts)
+            if (handInventory != null)
+            {
+                handInventory.enabled = toPlayer;
+            }
+
+            if (toolInventory != null)
+            {
+                toolInventory.enabled = toPlayer;
+            }
+
+            foreach (MonoBehaviour script in extraPlayerScripts)
             {
                 if (script != null)
                 {

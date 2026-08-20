@@ -49,8 +49,11 @@ Add them to a **Playable Track** (right-click the track → the clip names appea
 3. **Control gate.** Add `TeaserControlGate` to any GameObject. Fill in:
    - `Ray Cast` → the camera's `TitaniaRayCast`.
    - `Free Cam` → the camera's `FreeCam`.
-   - `Player Scripts` → `HandInventory`, `VoxelInteractionToolInventory`, and anything else the
-     player drives.
+   - `Hand Inventory` and `Tool Inventory` → found automatically; leave them empty unless the
+     scene has more than one.
+   - `Extra Player Scripts` → anything else the player drives. A GameObject dropped on a
+     `MonoBehaviour` slot picks whichever component comes first, so drag the **component header**
+     from the Inspector instead.
    - `Ui Groups` → one entry per group, e.g. `hud` (the HUD canvas), `crosshair`, `palette`.
      A clip asks for groups by these names.
    - `Player Ui Groups` → what the player sees when they have control. Empty means everything.

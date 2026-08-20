@@ -2406,6 +2406,17 @@ MonoBehaviour:
   vl32FilePath: F:\RP_Games\VoxelisX-family\VoxelisX\StressTest\san-miguel.8192.vl32
   swapYAndZ: 0
   loadAsStone: 1
+--- !u!114 &1208517649 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7886749428379578298, guid: c2bc19146367c68468c23b4ddd334085, type: 3}
+  m_PrefabInstance: {fileID: 5194266677940547125}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
 --- !u!4 &1229203752 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8392470550985381740, guid: 9bc2ba5a6b1fb48eeb2dca58c03fe8c1, type: 3}
@@ -2696,7 +2707,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1317126677
 Transform:
   m_ObjectHideFlags: 0
@@ -3661,6 +3672,98 @@ MonoBehaviour:
   _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+--- !u!1 &1512760757
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1512760761}
+  - component: {fileID: 1512760760}
+  - component: {fileID: 1512760759}
+  - component: {fileID: 1512760758}
+  m_Layer: 0
+  m_Name: Teaser
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1512760758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1512760757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aba6a1fbbce726a4fa3071e16a9f7081, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Titania.Teaser.TeaserControlGate
+  rayCast: {fileID: 330585551}
+  freeCam: {fileID: 1513280956}
+  playerScripts:
+  - {fileID: 1208517649}
+  uiGroups: []
+  playerUiGroups: []
+  lockCursorOnPlayerControl: 1
+--- !u!114 &1512760759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1512760757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e944585559e69024e9ca5ae6948b5520, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Titania.Teaser.TeaserDirector
+  controlGate: {fileID: 0}
+  capture: {fileID: 0}
+  resumeKey: 32
+  pauseCaptureDuringPlayerControl: 1
+  shots: []
+  restartKey: 286
+  previousShotKey: 287
+  nextShotKey: 288
+  toggleCaptureKey: 290
+  playOnStart: 0
+--- !u!320 &1512760760
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1512760757}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: 7ee596bba5842854199652c4c7cfe467, type: 2}
+  m_InitialState: 1
+  m_WrapMode: 2
+  m_DirectorUpdateMode: 1
+  m_InitialTime: 0
+  m_SceneBindings: []
+  m_ExposedReferences:
+    m_References: []
+--- !u!4 &1512760761
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1512760757}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1513280953
 GameObject:
   m_ObjectHideFlags: 0
@@ -5656,6 +5759,7 @@ SceneRoots:
   - {fileID: 1413039596}
   - {fileID: 677507417}
   - {fileID: 780538860}
+  - {fileID: 1512760761}
   - {fileID: 1451126157}
   - {fileID: 1693632875}
   - {fileID: 1983184929}
