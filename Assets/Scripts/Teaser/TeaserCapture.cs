@@ -298,8 +298,12 @@ namespace Titania.Teaser
             script.AppendLine("rem Encodes the captured frames next to this script.");
             script.AppendLine("rem Needs ffmpeg on PATH.");
             script.AppendLine("cd /d \"%~dp0\"");
+
+            // The percent must be doubled: a batch file expands %0 to its own path, which turns
+            // frame_%06d.png into a filename containing the script itself. And frames are numbered
+            // from zero, while the image2 demuxer cannot be relied on to start there.
             script.AppendLine(
-                $"ffmpeg -y -framerate {captureFrameRate} -i frame_%06d.png " +
+                $"ffmpeg -y -framerate {captureFrameRate} -start_number 0 -i frame_%%06d.png " +
                 "-c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p teaser.mp4");
             script.AppendLine("pause");
 
