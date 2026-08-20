@@ -76,6 +76,11 @@ namespace Titania.Teaser
         private readonly Dictionary<string, VoxelEntity> activeDrags =
             new(StringComparer.OrdinalIgnoreCase);
 
+        // Aim proxies, keyed by entity GUID and role. Reused rather than recreated, so re-entering a
+        // shot does not litter the hierarchy. They are children of their entity, so a /load that
+        // replaces the entity takes its proxies with it.
+        private readonly Dictionary<string, Transform> voxelProxies = new();
+
         /// <summary>The teaser director in the scene, for the Timeline clips to find.</summary>
         public static TeaserDirector Instance { get; private set; }
 
@@ -371,6 +376,13 @@ namespace Titania.Teaser
         /// Points a Cinemachine camera at a runtime entity. The camera is found by GameObject name,
         /// the targets by GUID or name - so this survives a Play Mode edit, unlike a track binding.
         /// </summary>
+        /// <param name="followVoxel">
+        /// Optional voxel of the follow target to aim at, in that entity's local coordinates.
+        /// Cinemachine needs a Transform, so a proxy is parented to the entity at that voxel; it
+        /// then inherits the body's motion and rotation, which is what keeps a camera locked to one
+        /// spot on a rolling ball rather than to the body's origin.
+        /// </param>
+        /// <param name="lookAtVoxel">The same, for the look-at target.</param>
         /// <param name="logFailures">
         /// False while a clip is retrying. The target may simply not have streamed in yet, and a
         /// warning per frame would bury the log in the one case where nothing is actually wrong.
@@ -379,6 +391,8 @@ namespace Titania.Teaser
             string cameraName,
             string followReference,
             string lookAtReference,
+            Vector3Int? followVoxel = null,
+            Vector3Int? lookAtVoxel = null,
             bool logFailures = true)
         {
             if (!TeaserActors.TryResolveTransform(cameraName, out Transform cameraTransform) ||
@@ -396,7 +410,7 @@ namespace Titania.Teaser
 
             if (!string.IsNullOrWhiteSpace(followReference))
             {
-                if (TryResolveTargetTransform(followReference, out Transform follow))
+                if (TryResolveAimTarget(followReference, followVoxel, "follow", out Transform follow))
                 {
                     cinemachineCamera.Follow = follow;
                 }
@@ -412,7 +426,7 @@ namespace Titania.Teaser
 
             if (!string.IsNullOrWhiteSpace(lookAtReference))
             {
-                if (TryResolveTargetTransform(lookAtReference, out Transform lookAt))
+                if (TryResolveAimTarget(lookAtReference, lookAtVoxel, "lookAt", out Transform lookAt))
                 {
                     cinemachineCamera.LookAt = lookAt;
                 }
@@ -489,6 +503,62 @@ namespace Titania.Teaser
         }
 
         // ------------------------------------------------------------------ Internals
+
+        /// <summary>
+        /// Resolves a camera target, optionally pinned to one voxel of an entity.
+        /// </summary>
+        private bool TryResolveAimTarget(
+            string reference,
+            Vector3Int? voxel,
+            string role,
+            out Transform result)
+        {
+            if (!voxel.HasValue)
+            {
+                return TryResolveTargetTransform(reference, out result);
+            }
+
+            result = null;
+
+            // A voxel coordinate only means anything inside an entity, so a scene-object name is a
+            // mistake here rather than something to fall back on.
+            if (!TeaserActors.TryResolveEntity(reference, out VoxelEntity entity))
+            {
+                return false;
+            }
+
+            result = GetOrCreateVoxelProxy(entity, voxel.Value, role);
+            return true;
+        }
+
+        /// <summary>
+        /// A child Transform of the entity, sitting at the centre of one voxel.
+        ///
+        /// Parenting is the whole point: the proxy then moves and turns with the body for free, with
+        /// no per-frame work and no chance of lagging a frame behind the physics step.
+        /// </summary>
+        private Transform GetOrCreateVoxelProxy(VoxelEntity entity, Vector3Int voxel, string role)
+        {
+            string key = $"{entity.PersistentGuid}:{role}";
+
+            if (!voxelProxies.TryGetValue(key, out Transform proxy) || proxy == null)
+            {
+                var proxyObject = new GameObject($"Teaser Aim ({entity.name}:{role})")
+                {
+                    hideFlags = HideFlags.DontSave
+                };
+
+                proxy = proxyObject.transform;
+                proxy.SetParent(entity.transform, false);
+                voxelProxies[key] = proxy;
+            }
+
+            // Voxel centres sit at integer + 0.5 in entity-local space. Entity scale is always 1, so
+            // the local offset needs no correction.
+            proxy.localPosition = new Vector3(voxel.x + 0.5f, voxel.y + 0.5f, voxel.z + 0.5f);
+            proxy.localRotation = Quaternion.identity;
+            return proxy;
+        }
 
         private static bool TryResolveTargetTransform(string reference, out Transform result)
         {

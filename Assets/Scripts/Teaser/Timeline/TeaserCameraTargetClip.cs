@@ -25,8 +25,21 @@ namespace Titania.Teaser
                  "Empty leaves Follow alone.")]
         [SerializeField] private string follow = string.Empty;
 
+        [Tooltip("Follow one voxel of that entity instead of its origin.")]
+        [SerializeField] private bool useFollowVoxel;
+
+        [Tooltip("The voxel to follow, in the entity's local coordinates. A proxy is parented there, " +
+                 "so it moves and turns with the body.")]
+        [SerializeField] private Vector3Int followVoxel;
+
         [Tooltip("What the camera looks at. Empty leaves LookAt alone.")]
         [SerializeField] private string lookAt = string.Empty;
+
+        [Tooltip("Look at one voxel of that entity instead of its origin.")]
+        [SerializeField] private bool useLookAtVoxel;
+
+        [Tooltip("The voxel to look at, in the entity's local coordinates.")]
+        [SerializeField] private Vector3Int lookAtVoxel;
 
         [Tooltip("Re-resolve every frame. Needed only if the target is replaced mid-shot, e.g. by " +
                  "a /load. Costs an entity lookup per frame.")]
@@ -38,7 +51,9 @@ namespace Titania.Teaser
             {
                 cameraName = cameraName,
                 follow = follow,
+                followVoxel = useFollowVoxel ? followVoxel : null,
                 lookAt = lookAt,
+                lookAtVoxel = useLookAtVoxel ? lookAtVoxel : null,
                 resolveEveryFrame = resolveEveryFrame
             };
 
@@ -49,7 +64,9 @@ namespace Titania.Teaser
         {
             public string cameraName;
             public string follow;
+            public Vector3Int? followVoxel;
             public string lookAt;
+            public Vector3Int? lookAtVoxel;
             public bool resolveEveryFrame;
 
             private bool resolved;
@@ -57,7 +74,8 @@ namespace Titania.Teaser
             protected override void OnEnterClip()
             {
                 resolved = Director != null &&
-                           Director.SetCameraTargets(cameraName, follow, lookAt);
+                           Director.SetCameraTargets(
+                               cameraName, follow, lookAt, followVoxel, lookAtVoxel);
             }
 
             protected override void OnUpdateClip(Playable playable, FrameData info)
@@ -67,7 +85,9 @@ namespace Titania.Teaser
                 if (resolveEveryFrame || !resolved)
                 {
                     resolved = Director != null &&
-                               Director.SetCameraTargets(cameraName, follow, lookAt, logFailures: false);
+                               Director.SetCameraTargets(
+                                   cameraName, follow, lookAt, followVoxel, lookAtVoxel,
+                                   logFailures: false);
                 }
             }
         }

@@ -37,7 +37,7 @@ Add them to a **Playable Track** (right-click the track → the clip names appea
 | `TeaserUiVisibilityClip` | Shows the named HUD groups, hides the rest; toggles the 3D voxel cursor. |
 | `TeaserScriptedDragClip` | Holds a body with the physics wand for the clip's length, aimed at a scene Transform instead of the camera. Grab point: a voxel coordinate, a scene marker, or the centre of mass. |
 | `TeaserPlayerControlClip` | Hands control to the player. `WaitForKey` pauses the sequence; `ClipDuration` does not. |
-| `TeaserCameraTargetClip` | Points a Cinemachine camera's Follow / LookAt at a runtime entity. |
+| `TeaserCameraTargetClip` | Points a Cinemachine camera's Follow / LookAt at a runtime entity, optionally at one voxel of it. |
 
 ## Scene setup (do this in Unity — it cannot be scripted from outside)
 
@@ -159,3 +159,18 @@ the take ends. Record that part as a separate real-time take and cut the two tog
 A drag anchor written as `x,y,z` is read as a voxel in the entity's local space; anything else is
 taken as the name of a scene Transform. Middle-click a voxel with the BreakPlace tool to read its
 coordinate out of the Unity log.
+
+## Aiming at a voxel
+
+Both the drag clip and the camera clip can name one voxel of an entity instead of the whole body,
+in that entity's own local coordinates.
+
+Local coordinates are the point. A world-space marker names the right part of a body only while the
+body is still in the pose it was in when you placed the marker; a voxel coordinate keeps naming the
+same physical voxel however the body later moves or turns.
+
+- `TeaserScriptedDragClip` → `Use Anchor Voxel` + `Anchor Voxel`. Grabs that voxel instead of the
+  centre of mass.
+- `TeaserCameraTargetClip` → `Use Follow Voxel` / `Use Look At Voxel` + the coordinate. Cinemachine
+  needs a Transform, so a proxy object is parented to the entity at that voxel and inherits its
+  motion. Proxies are reused, and die with their entity on a `/load`.
