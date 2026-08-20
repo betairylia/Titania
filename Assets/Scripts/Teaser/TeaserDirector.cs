@@ -238,12 +238,23 @@ namespace Titania.Teaser
         /// Optional scene Transform marking the point on the body to grab. Empty grabs the centre of
         /// mass, which is the stable choice: it pulls without spinning the body.
         /// </param>
+        /// <param name="anchorVoxel">
+        /// Optional voxel to grab, in the entity's own local voxel coordinates - the numbers the
+        /// engine uses, and the ones a <c>/entity</c> pick reports. Takes priority over
+        /// <paramref name="anchorReference"/>.
+        ///
+        /// This is the precise option, and it is precise in the way that matters: it is expressed in
+        /// the body's frame, so it keeps naming the same physical voxel however the body has since
+        /// moved or turned. A world-space marker only names the right spot while the body is still
+        /// in the pose it was in when you placed the marker.
+        /// </param>
         public bool BeginDrag(
             string dragKey,
             string entityReference,
             string targetReference,
             Vector3 targetOffset,
-            string anchorReference)
+            string anchorReference,
+            Vector3Int? anchorVoxel = null)
         {
             TitaniaRayCast rayCast = controlGate != null ? controlGate.RayCast : null;
             if (rayCast == null)
@@ -266,7 +277,16 @@ namespace Titania.Teaser
             }
 
             Vector3? anchorWorld = null;
-            if (!string.IsNullOrWhiteSpace(anchorReference))
+            if (anchorVoxel.HasValue)
+            {
+                // Voxel centres sit at integer + 0.5 in entity-local space, which is the convention
+                // the interaction tools already use when they turn a hit into a grab point.
+                anchorWorld = entity.transform.TransformPoint(new Vector3(
+                    anchorVoxel.Value.x + 0.5f,
+                    anchorVoxel.Value.y + 0.5f,
+                    anchorVoxel.Value.z + 0.5f));
+            }
+            else if (!string.IsNullOrWhiteSpace(anchorReference))
             {
                 if (TeaserActors.TryResolveTransform(anchorReference, out Transform anchor))
                 {

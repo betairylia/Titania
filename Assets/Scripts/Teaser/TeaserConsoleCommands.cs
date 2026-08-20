@@ -188,19 +188,30 @@ namespace Titania.Teaser
                     return;
 
                 case "drag":
+                {
                     if (args.Length < 3)
                     {
-                        DevConsole.PrintError("Usage: /teaser drag <key> <entity> [target] [anchor]");
+                        DevConsole.PrintError(
+                            "Usage: /teaser drag <key> <entity> [target] [anchor|x,y,z]");
                         return;
                     }
+
+                    // An anchor written as three numbers is a voxel in the entity's local space;
+                    // anything else is the name of a scene Transform.
+                    string anchor = args.Length > 4 ? args[4] : null;
+                    Vector3Int? anchorVoxel = TryParseVoxel(anchor, out Vector3Int voxel)
+                        ? voxel
+                        : (Vector3Int?)null;
 
                     director.BeginDrag(
                         args[1],
                         args[2],
                         args.Length > 3 ? args[3] : null,
                         Vector3.zero,
-                        args.Length > 4 ? args[4] : null);
+                        anchorVoxel.HasValue ? null : anchor,
+                        anchorVoxel);
                     return;
+                }
 
                 case "release":
                     if (args.Length < 2)
@@ -275,6 +286,35 @@ namespace Titania.Teaser
 
         // Resolved at execution time, not registration: the world may not exist yet.
         private static VoxelisXWorld World => UnityEngine.Object.FindFirstObjectByType<VoxelisXWorld>();
+
+        /// <summary>Parses "x,y,z" (commas or spaces) as a local voxel coordinate.</summary>
+        private static bool TryParseVoxel(string text, out Vector3Int voxel)
+        {
+            voxel = Vector3Int.zero;
+
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                return false;
+            }
+
+            string[] parts = text.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length != 3)
+            {
+                return false;
+            }
+
+            var values = new int[3];
+            for (int i = 0; i < 3; i++)
+            {
+                if (!int.TryParse(parts[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out values[i]))
+                {
+                    return false;
+                }
+            }
+
+            voxel = new Vector3Int(values[0], values[1], values[2]);
+            return true;
+        }
 
         private static bool RequireEntity(string[] args, int index, out VoxelEntity entity)
         {

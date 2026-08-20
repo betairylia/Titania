@@ -850,7 +850,12 @@ namespace Titania.Interaction
             // re-asserts its cursor's block every frame. Unstocked blocks are ignored by design.
             BlockPicked?.Invoke(block);
             Announce($"Pick {FormatBlock(block.data)}");
-            Debug.Log($"Picked block: {block.data} | meta: {hitTarget.GetMeta(hit).data}");
+            // The local coordinate is logged because it is the one number a scripted drag needs and
+            // cannot get any other way: it names a voxel in the body's own frame, which stays true
+            // however the body later moves.
+            Debug.Log(
+                $"Picked block: {block.data} | meta: {hitTarget.GetMeta(hit).data} | " +
+                $"voxel {hit.x},{hit.y},{hit.z} of {hitTarget.name}");
         }
 
         /// <summary>

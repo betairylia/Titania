@@ -28,8 +28,16 @@ namespace Titania.Teaser
                  "world offset from the grab point - the simple way to script a straight pull.")]
         [SerializeField] private Vector3 targetOffset = Vector3.zero;
 
-        [Tooltip("Scene Transform marking the point on the body to grab. Empty grabs the centre of " +
-                 "mass, which pulls without spinning the body.")]
+        [Tooltip("Grab one specific voxel instead of the centre of mass. Overrides Anchor Transform.")]
+        [SerializeField] private bool useAnchorVoxel;
+
+        [Tooltip("The voxel to grab, in the entity's own local voxel coordinates.\n\n" +
+                 "These are the body's own numbers, so they keep naming the same physical voxel " +
+                 "however the body has moved or turned since. A world-space marker cannot do that.")]
+        [SerializeField] private Vector3Int anchorVoxel;
+
+        [Tooltip("Scene Transform marking the point on the body to grab. Ignored when Use Anchor " +
+                 "Voxel is on. Empty grabs the centre of mass, which pulls without spinning the body.")]
         [SerializeField] private string anchorTransform = string.Empty;
 
         [Tooltip("Names this grab, so overlapping clips release the right one. One per contraption.")]
@@ -43,6 +51,7 @@ namespace Titania.Teaser
                 targetTransform = targetTransform,
                 targetOffset = targetOffset,
                 anchorTransform = anchorTransform,
+                anchorVoxel = useAnchorVoxel ? anchorVoxel : null,
                 dragKey = dragKey
             };
 
@@ -55,11 +64,13 @@ namespace Titania.Teaser
             public string targetTransform;
             public Vector3 targetOffset;
             public string anchorTransform;
+            public Vector3Int? anchorVoxel;
             public string dragKey;
 
             protected override void OnEnterClip()
             {
-                Director?.BeginDrag(dragKey, entity, targetTransform, targetOffset, anchorTransform);
+                Director?.BeginDrag(
+                    dragKey, entity, targetTransform, targetOffset, anchorTransform, anchorVoxel);
             }
 
             protected override void OnExitClip()

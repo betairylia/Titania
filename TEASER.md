@@ -35,7 +35,7 @@ Add them to a **Playable Track** (right-click the track → the clip names appea
 |---|---|
 | `TeaserConsoleCommandClip` | Runs console command lines on clip start and on clip end. The general-purpose lever. |
 | `TeaserUiVisibilityClip` | Shows the named HUD groups, hides the rest; toggles the 3D voxel cursor. |
-| `TeaserScriptedDragClip` | Holds a body with the physics wand for the clip's length, aimed at a scene Transform instead of the camera. |
+| `TeaserScriptedDragClip` | Holds a body with the physics wand for the clip's length, aimed at a scene Transform instead of the camera. Grab point: a voxel coordinate, a scene marker, or the centre of mass. |
 | `TeaserPlayerControlClip` | Hands control to the player. `WaitForKey` pauses the sequence; `ClipDuration` does not. |
 | `TeaserCameraTargetClip` | Points a Cinemachine camera's Follow / LookAt at a runtime entity. |
 
@@ -155,3 +155,7 @@ the take ends. Record that part as a separate real-time take and cut the two tog
 ```
 
 `<ref>` is a 32-hex-digit GUID or a GameObject name. Prefer the GUID: names are not unique.
+
+A drag anchor written as `x,y,z` is read as a voxel in the entity's local space; anything else is
+taken as the name of a scene Transform. Middle-click a voxel with the BreakPlace tool to read its
+coordinate out of the Unity log.
