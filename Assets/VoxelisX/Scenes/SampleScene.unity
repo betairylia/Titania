@@ -169,60 +169,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &103367403
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 103367404}
-  - component: {fileID: 103367405}
-  m_Layer: 0
-  m_Name: DragTarget_Lever
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &103367404
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103367403}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &103367405
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103367403}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &119567561
 GameObject:
   m_ObjectHideFlags: 0
@@ -575,8 +521,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -150.76, y: -85.91, z: 1029.78}
+  m_LocalRotation: {x: 0.01806384, y: -0.6422764, z: -0.015144, w: -0.76611054}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -673,14 +619,14 @@ MonoBehaviour:
   pointed: {fileID: 677507417}
   targetWorld: {fileID: 1323362755}
   handblock: 0
-  maxDistance: 0.1
+  maxDistance: 25
   placeContinuously: 0
   autoTick: 0
   interactionTool: 0
   protectedWorldEntity: {fileID: 1417524161}
   minimumDragDistance: 1
   maximumDragDistance: 40
-  dragSpring: 30
+  dragSpring: 80
   dragDamping: 18
   maximumDragAcceleration: 250
   dropCopyKey: 117
@@ -830,20 +776,20 @@ PrefabInstance:
       value: DevConsole
       objectReference: {fileID: 0}
     - target: {fileID: 1235377780743516801, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
-      propertyPath: m_TextStyleHashCode
-      value: -1183493901
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1295449646526717075, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1295449646526717075, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 7381293524286429453, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
-      propertyPath: m_TextStyleHashCode
-      value: -1183493901
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7589463234963604717, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
       propertyPath: m_Pivot.x
@@ -1217,174 +1163,6 @@ MonoBehaviour:
     z: 16
   sectorLoadRadiusInBlocks: 1200
   sectorUnloadRadiusInBlocks: 1600
---- !u!1 &532991812
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 532991816}
-  - component: {fileID: 532991815}
-  - component: {fileID: 532991814}
-  - component: {fileID: 532991817}
-  - component: {fileID: 532991818}
-  m_Layer: 0
-  m_Name: TeaserCam
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &532991814
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 532991812}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90eebaab98e4b44b0ba8c79821e554e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineSplineDolly
-  m_SplineSettings:
-    Spline: {fileID: 2049553485}
-    Position: 0
-    Units: 1
-  SplineOffset: {x: 0, y: 0, z: 0}
-  CameraRotation: 0
-  Damping:
-    Enabled: 0
-    Position: {x: 0, y: 0, z: 0}
-    Angular: 0
-  AutomaticDolly:
-    Enabled: 0
-    Method:
-      rid: -2
-  m_LegacyPosition: -1
-  m_LegacyUnits: 0
-  m_LegacySpline: {fileID: 0}
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
---- !u!114 &532991815
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 532991812}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
-  Priority:
-    Enabled: 0
-    m_Value: 0
-  OutputChannel: 1
-  StandbyUpdate: 2
-  m_StreamingVersion: 20241001
-  m_LegacyPriority: 0
-  Target:
-    TrackingTarget: {fileID: 1451126157}
-    LookAtTarget: {fileID: 0}
-    CustomLookAtTarget: 0
-  Lens:
-    FieldOfView: 60
-    OrthographicSize: 5
-    NearClipPlane: 0.3
-    FarClipPlane: 6000
-    Dutch: 0
-    ModeOverride: 0
-    PhysicalProperties:
-      GateFit: 2
-      SensorSize: {x: 21.946, y: 16.002}
-      LensShift: {x: 0, y: 0}
-      FocusDistance: 10
-      Iso: 200
-      ShutterSpeed: 0.005
-      Aperture: 16
-      BladeCount: 5
-      Curvature: {x: 2, y: 11}
-      BarrelClipping: 0.25
-      Anamorphism: 0
-  BlendHint: 0
---- !u!4 &532991816
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 532991812}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.359985, y: 17.67, z: 29.810059}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2049553486}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &532991817
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 532991812}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &532991818
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 532991812}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62d54399b04b4fa48a73e121d4937dd4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachinePanTilt
-  ReferenceFrame: 0
-  RecenterTarget: 0
-  PanAxis:
-    Value: 0
-    Center: 0
-    Range: {x: -180, y: 180}
-    Wrap: 1
-    Recentering:
-      Enabled: 0
-      Wait: 1
-      Time: 2
-    Restrictions: 0
-  TiltAxis:
-    Value: 0
-    Center: 0
-    Range: {x: -70, y: 70}
-    Wrap: 0
-    Recentering:
-      Enabled: 0
-      Wait: 1
-      Time: 2
-    Restrictions: 0
 --- !u!1 &640496239
 GameObject:
   m_ObjectHideFlags: 0
@@ -1612,233 +1390,6 @@ MonoBehaviour:
   numSectors: {x: 6, y: 1, z: 6}
   height: 1
   blockId: 32768
---- !u!1 &693896460
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 693896463}
-  - component: {fileID: 693896462}
-  - component: {fileID: 693896464}
-  m_Layer: 0
-  m_Name: MillwindDolly
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &693896462
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 693896460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
-  m_Spline:
-    m_EditModeType: 1
-    m_Knots: []
-    m_MetaData: []
-    m_Closed: 0
-    m_IntData:
-      m_Data: []
-    m_FloatData:
-      m_Data: []
-    m_Float4Data:
-      m_Data: []
-    m_ObjectData:
-      m_Data: []
-  m_Splines:
-  - m_EditModeType: 1
-    m_Knots:
-    - Position:
-        x: 0
-        y: 0
-        z: 0
-      TangentIn:
-        x: -0
-        y: -0
-        z: -10.0187
-      TangentOut:
-        x: 0
-        y: 0
-        z: 10.0187
-      Rotation:
-        value:
-          x: 0.78727555
-          y: 0.08723008
-          z: 0.5207959
-          w: 0.31837052
-    - Position:
-        x: 87.71999
-        y: -41.119995
-        z: -25.53003
-      TangentIn:
-        x: 0
-        y: 0
-        z: -46.339653
-      TangentOut:
-        x: 0
-        y: 0
-        z: 111.55213
-      Rotation:
-        value:
-          x: 0.050461512
-          y: 0.8012559
-          z: -0.057613716
-          w: 0.59339976
-    - Position:
-        x: 653.96
-        y: -46.690002
-        z: -206.48004
-      TangentIn:
-        x: 0
-        y: 0
-        z: -124.43934
-      TangentOut:
-        x: 0
-        y: 0
-        z: 47.57424
-      Rotation:
-        value:
-          x: 0.012599157
-          y: 0.7838358
-          z: -0.0020882133
-          w: 0.62083673
-    - Position:
-        x: 736.26
-        y: -19.039993
-        z: -185.28003
-      TangentIn:
-        x: -0
-        y: -0
-        z: -30.612555
-      TangentOut:
-        x: 0
-        y: 0
-        z: 35.17812
-      Rotation:
-        value:
-          x: -0.081547074
-          y: 0.70432407
-          z: 0.049899492
-          w: 0.7034115
-    - Position:
-        x: 850.47003
-        y: -13.589996
-        z: -214.51001
-      TangentIn:
-        x: -0
-        y: -0
-        z: -27.069796
-      TangentOut:
-        x: 0
-        y: 0
-        z: 17.013668
-      Rotation:
-        value:
-          x: -0.015776342
-          y: 0.91010356
-          z: 0.03996081
-          w: 0.41214767
-    - Position:
-        x: 867.606
-        y: -8.615997
-        z: -257.58002
-      TangentIn:
-        x: -0
-        y: -0
-        z: -13.458589
-      TangentOut:
-        x: 0
-        y: 0
-        z: 12.376304
-      Rotation:
-        value:
-          x: 0.049910113
-          y: 0.9830631
-          z: 0.17614676
-          w: -0.008259376
-    - Position:
-        x: 853.211
-        y: 11.920006
-        z: -287.99805
-      TangentIn:
-        x: -0
-        y: -0
-        z: -3.9423351
-      TangentOut:
-        x: 0
-        y: 0
-        z: 3.9423351
-      Rotation:
-        value:
-          x: 0.08493898
-          y: 0.9373219
-          z: 0.25810125
-          w: -0.21816686
-    m_MetaData:
-    - Mode: 0
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    - Mode: 0
-      Tension: 0.5
-    - Mode: 0
-      Tension: 0.5
-    - Mode: 0
-      Tension: 0.5
-    - Mode: 0
-      Tension: 0.5
-    m_Closed: 0
-    m_IntData:
-      m_Data: []
-    m_FloatData:
-      m_Data: []
-    m_Float4Data:
-      m_Data: []
-    m_ObjectData:
-      m_Data: []
-  m_Knots:
-    m_KnotsLink: []
---- !u!4 &693896463
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 693896460}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -150.76, y: -85.91, z: 1029.78}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1142671010}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &693896464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 693896460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aaa1053f30c65f64b81023cc0fbcfee8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Titania.Teaser.CinemachineSplineLiveEdit
-  includeChildren: 1
 --- !u!1 &780538854
 GameObject:
   m_ObjectHideFlags: 0
@@ -2750,7 +2301,7 @@ MonoBehaviour:
   playerBounds:
     m_Position: {x: -2, y: -2, z: -2}
     m_Size: {x: 5, y: 5, z: 5}
---- !u!1 &1142671009
+--- !u!1 &1129501729
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2758,166 +2309,83 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1142671010}
-  - component: {fileID: 1142671013}
-  - component: {fileID: 1142671012}
-  - component: {fileID: 1142671014}
-  - component: {fileID: 1142671015}
+  - component: {fileID: 1129501730}
+  - component: {fileID: 1129501732}
+  - component: {fileID: 1129501731}
   m_Layer: 0
-  m_Name: MillwindCam
+  m_Name: MinecraftLoader
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1142671010
+  m_IsActive: 0
+--- !u!4 &1129501730
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1142671009}
+  m_GameObject: {fileID: 1129501729}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 693896463}
+  m_Father: {fileID: 1451126157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1142671012
+--- !u!114 &1129501731
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1142671009}
+  m_GameObject: {fileID: 1129501729}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90eebaab98e4b44b0ba8c79821e554e1, type: 3}
+  m_Script: {fileID: 11500000, guid: c393fb4b89c229b4aabce7e00bb71417, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineSplineDolly
-  m_SplineSettings:
-    Spline: {fileID: 693896462}
-    Position: 0
-    Units: 1
-  SplineOffset: {x: 0, y: 0, z: 0}
-  CameraRotation: 2
-  Damping:
-    Enabled: 0
-    Position: {x: 0, y: 0, z: 0}
-    Angular: 0
-  AutomaticDolly:
-    Enabled: 0
-    Method:
-      rid: -2
-  m_LegacyPosition: -1
-  m_LegacyUnits: 0
-  m_LegacySpline: {fileID: 0}
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
---- !u!114 &1142671013
+  m_EditorClassIdentifier: Titania.MinecraftSaveLoader::Titania.Minecraft.MinecraftSaveLoader
+  saveDirectory: F:/RP_Games/VoxelisX-family/minecraft-saves/1.21.10 The World of
+    Akra/Khrushchyovka 01
+  dimension: 0
+  loadOnStart: 1
+  originSector:
+    x: 0
+    y: 3
+    z: 0
+  halfExtentSectors:
+    x: 30
+    y: 4
+    z: 30
+  unknownBlockFallbackId: 32768
+  previewSummary: 'DataVersion: 4556
+
+    Populated chunks: 156,702
+
+    Region data:
+    651.77 MiB
+
+    Approx. occupied sectors: 59 x 4 x 59
+
+    Approx. sector bounds:
+    (-29, -1, -19) to (29, 2, 39)'
+--- !u!114 &1129501732
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1142671009}
+  m_GameObject: {fileID: 1129501729}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
-  Priority:
-    Enabled: 0
-    m_Value: 0
-  OutputChannel: 1
-  StandbyUpdate: 2
-  m_StreamingVersion: 20241001
-  m_LegacyPriority: 0
-  Target:
-    TrackingTarget: {fileID: 0}
-    LookAtTarget: {fileID: 0}
-    CustomLookAtTarget: 0
-  Lens:
-    FieldOfView: 60.000004
-    OrthographicSize: 5
-    NearClipPlane: 0.3
-    FarClipPlane: 6000
-    Dutch: 0
-    ModeOverride: 0
-    PhysicalProperties:
-      GateFit: 2
-      SensorSize: {x: 21.946, y: 16.002}
-      LensShift: {x: 0, y: 0}
-      FocusDistance: 10
-      Iso: 200
-      ShutterSpeed: 0.005
-      Aperture: 16
-      BladeCount: 5
-      Curvature: {x: 2, y: 11}
-      BarrelClipping: 0.25
-      Anamorphism: 0
-  BlendHint: 0
---- !u!95 &1142671014
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1142671009}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1142671015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1142671009}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62d54399b04b4fa48a73e121d4937dd4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachinePanTilt
-  ReferenceFrame: 0
-  RecenterTarget: 0
-  PanAxis:
-    Value: 0
-    Center: 0
-    Range: {x: -180, y: 180}
-    Wrap: 1
-    Recentering:
-      Enabled: 0
-      Wait: 1
-      Time: 2
-    Restrictions: 0
-  TiltAxis:
-    Value: 0
-    Center: 0
-    Range: {x: -70, y: 70}
-    Wrap: 0
-    Recentering:
-      Enabled: 0
-      Wait: 1
-      Time: 2
-    Restrictions: 0
+  m_EditorClassIdentifier: voxelis.Core::Voxelis.VoxelEntity
+  isStatic: 1
+  _shouldResetMotionVectors: 0
+  isProtected: 0
+  excludeFromWorldSave: 0
 --- !u!1 &1161193841
 GameObject:
   m_ObjectHideFlags: 0
@@ -4185,6 +3653,7 @@ Transform:
   - {fileID: 1664823312}
   - {fileID: 119567562}
   - {fileID: 1317126677}
+  - {fileID: 1129501730}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1481054655
@@ -4282,128 +3751,6 @@ MonoBehaviour:
   _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
---- !u!1 &1512760757
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1512760761}
-  - component: {fileID: 1512760760}
-  - component: {fileID: 1512760759}
-  - component: {fileID: 1512760762}
-  - component: {fileID: 1512760763}
-  m_Layer: 0
-  m_Name: Teaser
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1512760759
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1512760757}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e944585559e69024e9ca5ae6948b5520, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Titania.Teaser.TeaserDirector
-  controlGate: {fileID: 0}
-  capture: {fileID: 0}
-  resumeKey: 32
-  pauseCaptureDuringPlayerControl: 1
-  shots: []
-  restartKey: 286
-  previousShotKey: 287
-  nextShotKey: 288
-  toggleCaptureKey: 290
-  playOnStart: 0
---- !u!320 &1512760760
-PlayableDirector:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1512760757}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: 7ee596bba5842854199652c4c7cfe467, type: 2}
-  m_InitialState: 0
-  m_WrapMode: 2
-  m_DirectorUpdateMode: 1
-  m_InitialTime: 0
-  m_SceneBindings:
-  - key: {fileID: -6815609183145493805, guid: 7ee596bba5842854199652c4c7cfe467, type: 2}
-    value: {fileID: 103367405}
-  - key: {fileID: -3472587854849314175, guid: 7ee596bba5842854199652c4c7cfe467, type: 2}
-    value: {fileID: 330585550}
-  - key: {fileID: 1331805652913522763, guid: 7ee596bba5842854199652c4c7cfe467, type: 2}
-    value: {fileID: 532991817}
-  - key: {fileID: -2411329056973760051, guid: 7ee596bba5842854199652c4c7cfe467, type: 2}
-    value: {fileID: 1142671014}
-  m_ExposedReferences:
-    m_References:
-    - 66aa5a596456f404da66300a94a08ce3: {fileID: 532991815}
-    - 6cacff816e541ec438923a166bde9afb: {fileID: 1142671013}
---- !u!4 &1512760761
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1512760757}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1512760762
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1512760757}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aba6a1fbbce726a4fa3071e16a9f7081, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Titania.Teaser.TeaserControlGate
-  rayCast: {fileID: 330585551}
-  freeCam: {fileID: 1513280956}
-  handInventory: {fileID: 5194266677940547128}
-  toolInventory: {fileID: 5194266677940547127}
-  extraPlayerScripts: []
-  uiGroups: []
-  playerUiGroups: []
-  lockCursorOnPlayerControl: 1
---- !u!114 &1512760763
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1512760757}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac295b433b22b2b49a1dc661e1f2e054, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Titania.Teaser.TeaserCapture
-  captureFrameRate: 60
-  superSize: 1
-  outputDirectory: capture
-  takeName: teaser
-  captureOnStart: 0
-  matchWorldTickRate: 0
 --- !u!1 &1513280953
 GameObject:
   m_ObjectHideFlags: 0
@@ -4421,7 +3768,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1513280954
 Transform:
   m_ObjectHideFlags: 0
@@ -5120,233 +4467,6 @@ Transform:
   - {fileID: 912271789}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2049553483
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2049553486}
-  - component: {fileID: 2049553485}
-  - component: {fileID: 2049553487}
-  m_Layer: 0
-  m_Name: MainDolly
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2049553485
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2049553483}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
-  m_Spline:
-    m_EditModeType: 1
-    m_Knots: []
-    m_MetaData: []
-    m_Closed: 0
-    m_IntData:
-      m_Data: []
-    m_FloatData:
-      m_Data: []
-    m_Float4Data:
-      m_Data: []
-    m_ObjectData:
-      m_Data: []
-  m_Splines:
-  - m_EditModeType: 1
-    m_Knots:
-    - Position:
-        x: 17.359985
-        y: 17.67
-        z: 29.810059
-      TangentIn:
-        x: 0
-        y: 0
-        z: -42.851246
-      TangentOut:
-        x: 0
-        y: 0
-        z: 42.851246
-      Rotation:
-        value:
-          x: -0.0031122612
-          y: 0.9402189
-          z: -0.0011499996
-          w: -0.34055424
-    - Position:
-        x: -33.28
-        y: 9.57
-        z: -63.98999
-      TangentIn:
-        x: 0
-        y: 0
-        z: -16.62666
-      TangentOut:
-        x: 0
-        y: 0
-        z: 16.62666
-      Rotation:
-        value:
-          x: 0.030662464
-          y: 0.9538591
-          z: -0.18800588
-          w: 0.23209168
-    - Position:
-        x: 38.160004
-        y: -27.349998
-        z: -93.599976
-      TangentIn:
-        x: 0
-        y: 0
-        z: -9.683172
-      TangentOut:
-        x: 0
-        y: 0
-        z: 9.683172
-      Rotation:
-        value:
-          x: 0.12193027
-          y: 0.82637936
-          z: -0.15003298
-          w: 0.5288859
-    - Position:
-        x: 66.76999
-        y: -42.96
-        z: -113.23999
-      TangentIn:
-        x: 0
-        y: 0
-        z: -12.851273
-      TangentOut:
-        x: 0
-        y: 0
-        z: 12.851273
-      Rotation:
-        value:
-          x: 0.11859438
-          y: 0.8941591
-          z: -0.17708129
-          w: 0.39377284
-    - Position:
-        x: 88.759995
-        y: -61.760002
-        z: -166.66003
-      TangentIn:
-        x: 0
-        y: 0
-        z: -13.240868
-      TangentOut:
-        x: 0
-        y: 0
-        z: 13.240868
-      Rotation:
-        value:
-          x: 0.015722116
-          y: 0.89567053
-          z: -0.1359179
-          w: 0.423147
-    - Position:
-        x: 128.29
-        y: -62.690002
-        z: -178.30994
-      TangentIn:
-        x: 0
-        y: 0
-        z: -6.0204406
-      TangentOut:
-        x: -6.770691
-        y: -6.8671265
-        z: 5.8078613
-      Rotation:
-        value:
-          x: -0.07695599
-          y: 0.79233056
-          z: -0.12974066
-          w: 0.5911493
-    - Position:
-        x: 186.26
-        y: -66.37
-        z: -170.73999
-      TangentIn:
-        x: 0
-        y: 0
-        z: -15.218784
-      TangentOut:
-        x: 0
-        y: 0
-        z: 2.9601877
-      Rotation:
-        value:
-          x: -0.08870008
-          y: 0.69167125
-          z: 0.1077937
-          w: 0.7085928
-    m_MetaData:
-    - Mode: 2
-      Tension: 0.5
-    - Mode: 2
-      Tension: 0.5
-    - Mode: 2
-      Tension: 0.5
-    - Mode: 2
-      Tension: 0.5
-    - Mode: 2
-      Tension: 0.5
-    - Mode: 4
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    m_Closed: 0
-    m_IntData:
-      m_Data: []
-    m_FloatData:
-      m_Data: []
-    m_Float4Data:
-      m_Data: []
-    m_ObjectData:
-      m_Data: []
-  m_Knots:
-    m_KnotsLink: []
---- !u!4 &2049553486
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2049553483}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -327.56, y: -15.82, z: 1202.62}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 532991816}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2049553487
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2049553483}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aaa1053f30c65f64b81023cc0fbcfee8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Titania.Teaser.CinemachineSplineLiveEdit
-  includeChildren: 1
 --- !u!1 &2093278290
 GameObject:
   m_ObjectHideFlags: 0
@@ -6397,7 +5517,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8045012919049684733, guid: c2bc19146367c68468c23b4ddd334085, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8249904474465027235, guid: c2bc19146367c68468c23b4ddd334085, type: 3}
       propertyPath: m_AnchorMax.y
@@ -6564,28 +5684,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f08c2c7e821d4349aebe679bad63bb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VoxelInteractionToolInventoryView
---- !u!114 &5194266677940547127 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4888695780036319752, guid: c2bc19146367c68468c23b4ddd334085, type: 3}
-  m_PrefabInstance: {fileID: 5194266677940547125}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b54a16eeeb21f44ea364c8fdeced9ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VoxelInteractionToolInventory
---- !u!114 &5194266677940547128 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4674052632887694381, guid: c2bc19146367c68468c23b4ddd334085, type: 3}
-  m_PrefabInstance: {fileID: 5194266677940547125}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f4e590553694aaeb16c2aba5035bbce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HandInventory
 --- !u!1001 &7940751877417677871
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6660,10 +5758,6 @@ SceneRoots:
   - {fileID: 1413039596}
   - {fileID: 677507417}
   - {fileID: 780538860}
-  - {fileID: 1512760761}
-  - {fileID: 103367404}
-  - {fileID: 2049553486}
-  - {fileID: 693896463}
   - {fileID: 1451126157}
   - {fileID: 1693632875}
   - {fileID: 1983184929}
