@@ -43,16 +43,10 @@ namespace Titania.Teaser
 
         [Header("Wiring")]
         [SerializeField] private TeaserControlGate controlGate;
-        [SerializeField] private TeaserCapture capture;
 
         [Header("Handoff")]
         [Tooltip("Key that returns control to the sequence after a WaitForKey shot.")]
         [SerializeField] private KeyCode resumeKey = KeyCode.Space;
-
-        [Tooltip("Pause frame capture while the player has control. The captured video then jumps " +
-                 "over the interactive part; record that part as a separate real-time take. " +
-                 "Turn off to capture it too - the player will feel the capture frame rate.")]
-        [SerializeField] private bool pauseCaptureDuringPlayerControl = true;
 
         [Header("Shot navigation")]
         [Tooltip("Named times you can jump to while iterating. No rebuild needed.")]
@@ -61,7 +55,6 @@ namespace Titania.Teaser
         [SerializeField] private KeyCode restartKey = KeyCode.F5;
         [SerializeField] private KeyCode previousShotKey = KeyCode.F6;
         [SerializeField] private KeyCode nextShotKey = KeyCode.F7;
-        [SerializeField] private KeyCode toggleCaptureKey = KeyCode.F9;
 
         [Tooltip("Start the sequence automatically on play. Off is usually right while iterating: " +
                  "set the scene up first, then press the restart key.")]
@@ -99,13 +92,6 @@ namespace Titania.Teaser
                 controlGate = FindFirstObjectByType<TeaserControlGate>();
             }
 
-            if (capture == null)
-            {
-                capture = FindFirstObjectByType<TeaserCapture>();
-            }
-
-            // Game time is what Time.captureFramerate drives, so an offline capture and the
-            // sequence advance by the same amount every frame. Anything else would drift.
             director.timeUpdateMode = DirectorUpdateMode.GameTime;
             director.playOnAwake = false;
         }
@@ -153,10 +139,6 @@ namespace Titania.Teaser
                 JumpToShot(currentShot - 1);
             }
 
-            if (Input.GetKeyDown(toggleCaptureKey) && capture != null)
-            {
-                capture.Toggle();
-            }
         }
 
         // ------------------------------------------------------------------ Transport
@@ -461,11 +443,6 @@ namespace Titania.Teaser
             waitingForResume = true;
             director.Pause();
 
-            if (pauseCaptureDuringPlayerControl && capture != null)
-            {
-                capture.SetPaused(true);
-            }
-
             Log($"Player has control. Press {resumeKey} to continue.");
         }
 
@@ -480,11 +457,6 @@ namespace Titania.Teaser
             }
 
             waitingForResume = false;
-
-            if (pauseCaptureDuringPlayerControl && capture != null)
-            {
-                capture.SetPaused(false);
-            }
 
             director.Resume();
             Log("Sequence resumed.");

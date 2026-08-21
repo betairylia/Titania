@@ -31,12 +31,8 @@ public static class TitaniaConsoleCommands
             "Toggle physics gravity on/off. '/gravity' toggles; off preserves the current vector to restore.",
             "/gravity on|off|status");
 
-        // Same handler under both names: the console has no alias table, and '/cs' is short enough
-        // to type mid-build, which is the whole point of the command.
-        const string cursorShapeHelp =
-            "Set the break/place cursor shape and size (size is the full width, 1-20). " +
-            "Also on Alt + wheel (size) and Ctrl + wheel (shape).";
-        const string cursorShapeUsage = "/cursor-shape [line|circle|quad|box|sphere] [size]";
+        const string cursorShapeHelp = "/cursor-shape [line|circle|quad|box|sphere] [size(1-20)]";
+        const string cursorShapeUsage = cursorShapeHelp;
 
         DevConsole.RegisterCommand("cursor-shape", CursorShapeCommand, cursorShapeHelp, cursorShapeUsage);
         DevConsole.RegisterCommand("cs", CursorShapeCommand, cursorShapeHelp, cursorShapeUsage);

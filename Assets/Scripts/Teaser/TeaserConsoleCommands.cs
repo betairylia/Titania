@@ -21,17 +21,14 @@ namespace Titania.Teaser
         private static void Register()
         {
             DevConsole.RegisterCommand("entity", Entity,
-                "List voxel entities with their persistent GUIDs, or freeze/unfreeze one.",
-                "/entity list [filter] | freeze <ref> | unfreeze <ref> | info <ref>");
+                "List voxel entities, or change their freeze and protection states.",
+                "/entity list [filter] | freeze|unfreeze|protect|unprotect|info <ref>");
 
             DevConsole.RegisterCommand("teaser", Teaser,
                 "Drive the teaser sequence: transport, scripted drags, and HUD groups.",
                 "/teaser play|stop|restart|resume|status | shot <n> | " +
                 "drag <key> <entity> [target] [anchor] | release <key> | ui [groups]");
 
-            DevConsole.RegisterCommand("capture", Capture,
-                "Offline frame capture. Frames land next to the game, with an encode.cmd beside them.",
-                "/capture start|stop|toggle|status");
         }
 
         // ------------------------------------------------------------------ /entity
@@ -51,13 +48,18 @@ namespace Titania.Teaser
                     SetFrozen(args, option == "freeze");
                     return;
 
+                case "protect":
+                case "unprotect":
+                    SetProtected(args, option == "protect");
+                    return;
+
                 case "info":
                     EntityInfo(args);
                     return;
 
                 default:
                     DevConsole.PrintError(
-                        $"Unknown /entity option '{option}'. Use: list | freeze | unfreeze | info.");
+                        $"Unknown /entity option '{option}'. Use: list | freeze | unfreeze | protect | unprotect | info.");
                     return;
             }
         }
@@ -146,6 +148,17 @@ namespace Titania.Teaser
             }
 
             DevConsole.Print($"{entity.name}: {message}");
+        }
+
+        private static void SetProtected(string[] args, bool isProtected)
+        {
+            if (!RequireEntity(args, 1, out VoxelEntity entity))
+            {
+                return;
+            }
+
+            entity.IsProtected = isProtected;
+            DevConsole.Print($"{entity.name} is now {(isProtected ? "protected" : "unprotected")}.");
         }
 
         // ------------------------------------------------------------------ /teaser
@@ -238,46 +251,6 @@ namespace Titania.Teaser
                     DevConsole.PrintError(
                         $"Unknown /teaser option '{option}'. Use: play | stop | restart | resume | " +
                         "shot | drag | release | ui | status.");
-                    return;
-            }
-        }
-
-        // ------------------------------------------------------------------ /capture
-
-        private static void Capture(string[] args)
-        {
-            TeaserCapture capture = UnityEngine.Object.FindFirstObjectByType<TeaserCapture>();
-            if (capture == null)
-            {
-                DevConsole.PrintError("No TeaserCapture in the scene.");
-                return;
-            }
-
-            string option = args.Length > 0 ? args[0].ToLowerInvariant() : "status";
-
-            switch (option)
-            {
-                case "start":
-                    capture.StartCapture();
-                    return;
-
-                case "stop":
-                    capture.StopCapture();
-                    return;
-
-                case "toggle":
-                    capture.Toggle();
-                    return;
-
-                case "status":
-                    DevConsole.Print(capture.IsCapturing
-                        ? $"Capturing, {capture.FrameCount} frames so far."
-                        : "Not capturing.");
-                    return;
-
-                default:
-                    DevConsole.PrintError(
-                        $"Unknown /capture option '{option}'. Use: start | stop | toggle | status.");
                     return;
             }
         }
