@@ -22,7 +22,7 @@ namespace Titania.Teaser
         {
             DevConsole.RegisterCommand("entity", Entity,
                 "List voxel entities, or change their freeze and protection states.",
-                "/entity list [filter] | freeze|unfreeze|protect|unprotect|info <ref>");
+                "/entity list [filter] | freeze|unfreeze|protect|unprotect|info <GUID-prefix|name>");
 
             DevConsole.RegisterCommand("teaser", Teaser,
                 "Drive the teaser sequence: transport, scripted drags, and HUD groups.",
@@ -76,7 +76,7 @@ namespace Titania.Teaser
             List<VoxelEntity> entities = world.AllEntities;
             int shown = 0;
 
-            DevConsole.Print("Entities (GUID  state  name):");
+            DevConsole.Print("Entities (GUID  state):");
 
             foreach (VoxelEntity entity in entities)
             {
@@ -95,7 +95,7 @@ namespace Titania.Teaser
                     ? "protected"
                     : entity.IsStatic ? "frozen" : "moving";
 
-                DevConsole.Print($"  {entity.PersistentGuid}  {state,-9}  {entity.name}");
+                DevConsole.Print($"  {entity.PersistentGuid}  {state}");
                 shown++;
             }
 
@@ -295,13 +295,15 @@ namespace Titania.Teaser
 
             if (args.Length <= index || string.IsNullOrWhiteSpace(args[index]))
             {
-                DevConsole.PrintError("Name an entity by GUID or by name. /entity list shows both.");
+                DevConsole.PrintError("Name an entity by GUID prefix or by name. /entity list shows both.");
                 return false;
             }
 
-            if (!TeaserActors.TryResolveEntity(args[index], out entity))
+            if (!TeaserActors.TryResolveEntity(args[index], out entity, out bool ambiguousGuidPrefix))
             {
-                DevConsole.PrintError($"No entity matches '{args[index]}'.");
+                DevConsole.PrintError(ambiguousGuidPrefix
+                    ? $"GUID prefix '{args[index]}' matches multiple entities. Use more digits."
+                    : $"No entity matches '{args[index]}'.");
                 return false;
             }
 

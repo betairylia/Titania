@@ -40,7 +40,28 @@ namespace Titania.Teaser
         /// </remarks>
         public static bool TryResolveEntity(string reference, out VoxelEntity entity)
         {
+            return TryResolveEntity(reference, out entity, out _, false);
+        }
+
+        /// <summary>
+        /// Finds a voxel entity and reports whether a GUID prefix matched more than one entity.
+        /// </summary>
+        public static bool TryResolveEntity(
+            string reference,
+            out VoxelEntity entity,
+            out bool ambiguousGuidPrefix)
+        {
+            return TryResolveEntity(reference, out entity, out ambiguousGuidPrefix, true);
+        }
+
+        private static bool TryResolveEntity(
+            string reference,
+            out VoxelEntity entity,
+            out bool ambiguousGuidPrefix,
+            bool allowGuidPrefix)
+        {
             entity = null;
+            ambiguousGuidPrefix = false;
 
             if (string.IsNullOrWhiteSpace(reference))
             {
@@ -55,7 +76,9 @@ namespace Titania.Teaser
                 cacheFrame = Time.frameCount;
             }
 
-            if (ResolvedThisFrame.TryGetValue(reference, out entity) && entity != null)
+            if (!allowGuidPrefix &&
+                ResolvedThisFrame.TryGetValue(reference, out entity) &&
+                entity != null)
             {
                 return true;
             }
@@ -66,7 +89,11 @@ namespace Titania.Teaser
                 return false;
             }
 
-            bool hasGuid = TryParseGuid(reference, out Guid128 guid);
+            Guid128 guid = Guid128.Zero;
+            string guidPrefix = string.Empty;
+            bool hasGuid = !allowGuidPrefix && TryParseGuid(reference, out guid);
+            bool hasGuidPrefix = allowGuidPrefix &&
+                                 TryNormalizeGuidPrefix(reference, out guidPrefix);
 
             foreach (VoxelEntity candidate in world.AllEntities)
             {
@@ -75,21 +102,71 @@ namespace Titania.Teaser
                     continue;
                 }
 
-                bool match = hasGuid
-                    ? candidate.PersistentGuid == guid
-                    : string.Equals(candidate.name, reference, StringComparison.OrdinalIgnoreCase);
+                bool match = hasGuidPrefix
+                    ? candidate.PersistentGuid.ToString().StartsWith(
+                        guidPrefix,
+                        StringComparison.OrdinalIgnoreCase)
+                    : hasGuid
+                        ? candidate.PersistentGuid == guid
+                        : string.Equals(candidate.name, reference, StringComparison.OrdinalIgnoreCase);
 
                 if (!match)
                 {
                     continue;
                 }
 
+                if (hasGuidPrefix && entity != null)
+                {
+                    entity = null;
+                    ambiguousGuidPrefix = true;
+                    return false;
+                }
+
                 entity = candidate;
+
+                if (hasGuidPrefix)
+                {
+                    continue;
+                }
+
                 ResolvedThisFrame[reference] = candidate;
                 return true;
             }
 
-            return false;
+            if (entity == null)
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        private static bool TryNormalizeGuidPrefix(string text, out string prefix)
+        {
+            prefix = string.Empty;
+
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                return false;
+            }
+
+            prefix = text.Replace("-", string.Empty).Trim();
+            if (prefix.Length == 0 || prefix.Length > GuidHexLength)
+            {
+                prefix = string.Empty;
+                return false;
+            }
+
+            for (int i = 0; i < prefix.Length; i++)
+            {
+                if (!Uri.IsHexDigit(prefix[i]))
+                {
+                    prefix = string.Empty;
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         /// <summary>
