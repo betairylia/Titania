@@ -853,8 +853,10 @@ namespace Titania.Interaction
             // The local coordinate is logged because it is the one number a scripted drag needs and
             // cannot get any other way: it names a voxel in the body's own frame, which stays true
             // however the body later moves.
+            PhysicsInfo physicsInfo = hitTarget.GetSlot<PhysicsInfo>(SectorSlotId.PhysicsInfo, hit);
             Debug.Log(
                 $"Picked block: {block.data} | meta: {hitTarget.GetMeta(hit).data} | " +
+                $"physics: 0x{physicsInfo.data:X2} | " +
                 $"voxel {hit.x},{hit.y},{hit.z} of {hitTarget.name}");
         }
 
