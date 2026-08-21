@@ -1242,6 +1242,9 @@ MonoBehaviour:
   groundTint:
     m_OverrideState: 1
     m_Value: {r: 0.12, g: 0.1, b: 0.09, a: 1}
+  renderPlanetGround:
+    m_OverrideState: 1
+    m_Value: 1
   groundColorTexture:
     m_OverrideState: 1
     m_Value: {fileID: 0}
@@ -1263,6 +1266,34 @@ MonoBehaviour:
   spaceRotation:
     m_OverrideState: 1
     m_Value: {x: 0, y: 0, z: 0}
+  distantPlanet:
+    m_OverrideState: 1
+    m_Value: 0
+  distantPlanetTexture:
+    m_OverrideState: 1
+    m_Value: {fileID: 0}
+    dimension: 1
+  distantPlanetAzimuth:
+    m_OverrideState: 1
+    m_Value: 45
+  distantPlanetElevation:
+    m_OverrideState: 1
+    m_Value: 25
+  distantPlanetAngularDiameter:
+    m_OverrideState: 1
+    m_Value: 2.6
+  distantPlanetAspectRatio:
+    m_OverrideState: 1
+    m_Value: 0
+  distantPlanetRotation:
+    m_OverrideState: 1
+    m_Value: 0
+  distantPlanetTint:
+    m_OverrideState: 1
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
+  distantPlanetIntensity:
+    m_OverrideState: 1
+    m_Value: 1
   colorSaturation:
     m_OverrideState: 1
     m_Value: 1
