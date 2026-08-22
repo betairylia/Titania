@@ -854,10 +854,44 @@ namespace Titania.Interaction
             // cannot get any other way: it names a voxel in the body's own frame, which stays true
             // however the body later moves.
             PhysicsInfo physicsInfo = hitTarget.GetSlot<PhysicsInfo>(SectorSlotId.PhysicsInfo, hit);
+            string physicsKeyMark = IsPhysicsKey(hitTarget, hit) ? " (K)" : string.Empty;
             Debug.Log(
                 $"Picked block: {block.data} | meta: {hitTarget.GetMeta(hit).data} | " +
-                $"physics: 0x{physicsInfo.data:X2} | " +
+                $"physics: 0x{physicsInfo.data:X2}{physicsKeyMark} | " +
                 $"voxel {hit.x},{hit.y},{hit.z} of {hitTarget.name}");
+        }
+
+        private static bool IsPhysicsKey(VoxelEntity entity, int3 position)
+        {
+            VoxelEntityData data = entity.GetDataCopy();
+            int sectorShift = Sector.SHIFT_IN_BLOCKS + Sector.SHIFT_IN_BRICKS;
+            int3 sectorPosition = new(
+                position.x >> sectorShift,
+                position.y >> sectorShift,
+                position.z >> sectorShift);
+
+            if (!data.sectors.TryGetValue(sectorPosition, out SectorHandle sector))
+            {
+                return false;
+            }
+
+            int sectorMask = Sector.BRICK_MASK | (Sector.SECTOR_MASK << Sector.SHIFT_IN_BLOCKS);
+            int x = position.x & sectorMask;
+            int y = position.y & sectorMask;
+            int z = position.z & sectorMask;
+            int voxelIndex = Sector.ToBlockIdx(
+                x & Sector.BRICK_MASK,
+                y & Sector.BRICK_MASK,
+                z & Sector.BRICK_MASK);
+            int maskOffset = (voxelIndex >> 6) * sizeof(ulong);
+            ulong mask = sector.Get().GetBrickAux<ulong>(
+                SectorSlotId.PhysicsInfo,
+                x >> Sector.SHIFT_IN_BLOCKS,
+                y >> Sector.SHIFT_IN_BLOCKS,
+                z >> Sector.SHIFT_IN_BLOCKS,
+                maskOffset);
+
+            return (mask & (1UL << (voxelIndex & 63))) != 0;
         }
 
         /// <summary>
