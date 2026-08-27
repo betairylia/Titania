@@ -2346,30 +2346,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c393fb4b89c229b4aabce7e00bb71417, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Titania.MinecraftSaveLoader::Titania.Minecraft.MinecraftSaveLoader
-  saveDirectory: F:/RP_Games/VoxelisX-family/minecraft-saves/1.21.10 The World of
-    Akra/Khrushchyovka 01
-  dimension: 0
-  loadOnStart: 1
-  originSector:
-    x: 0
-    y: 3
-    z: 0
-  halfExtentSectors:
-    x: 30
-    y: 4
-    z: 30
-  unknownBlockFallbackId: 32768
-  previewSummary: 'DataVersion: 4556
-
-    Populated chunks: 156,702
-
-    Region data:
-    651.77 MiB
-
-    Approx. occupied sectors: 59 x 4 x 59
-
-    Approx. sector bounds:
-    (-29, -1, -19) to (29, 2, 39)'
 --- !u!114 &1129501732
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3228,6 +3204,9 @@ MonoBehaviour:
   enableContactDebugLogging: 0
   contactDebugSpikeSpeedDelta: 1
   contactDebugForceFrames: 0
+  enableContactProfiling: 1
+  contactProfilingLogInterval: 60
+  contactProfilingAverage: 1
   gravity: {x: 0, y: -9.81, z: 0}
   linearAirFriction: 0.05
   angularAirFriction: 0.05

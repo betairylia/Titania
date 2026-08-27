@@ -4294,7 +4294,6 @@ GameObject:
   - component: {fileID: 1512760760}
   - component: {fileID: 1512760759}
   - component: {fileID: 1512760762}
-  - component: {fileID: 1512760763}
   m_Layer: 0
   m_Name: Teaser
   m_TagString: Untagged
@@ -4315,14 +4314,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Titania.Teaser.TeaserDirector
   controlGate: {fileID: 0}
-  capture: {fileID: 0}
   resumeKey: 32
-  pauseCaptureDuringPlayerControl: 1
   shots: []
   restartKey: 286
   previousShotKey: 287
   nextShotKey: 288
-  toggleCaptureKey: 290
   playOnStart: 0
 --- !u!320 &1512760760
 PlayableDirector:
@@ -4386,24 +4382,6 @@ MonoBehaviour:
   uiGroups: []
   playerUiGroups: []
   lockCursorOnPlayerControl: 1
---- !u!114 &1512760763
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1512760757}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac295b433b22b2b49a1dc661e1f2e054, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Titania.Teaser.TeaserCapture
-  captureFrameRate: 60
-  superSize: 1
-  outputDirectory: capture
-  takeName: teaser
-  captureOnStart: 0
-  matchWorldTickRate: 0
 --- !u!1 &1513280953
 GameObject:
   m_ObjectHideFlags: 0
