@@ -28,6 +28,13 @@ namespace Dynamics
                  "any were dropped). Use this to confirm motors are firing.")]
         [SerializeField] private bool debugMotor;
 
+        [Header("Wireworld Chimes")]
+        [Tooltip("Frequency of the zero-ratio note, in hertz. The default is concert A4.")]
+        [SerializeField, UnityEngine.Min(1f)] private float chimeBaseFrequency = 440f;
+
+        [Tooltip("FM synthesis controls for Wireworld chime notes. Modulator Ratio and Modulation Index control the timbre.")]
+        [SerializeField] private FmInstrumentSettings chimeInstrument = FmInstrumentSettings.BasicChime;
+
         [Header("Plants (grass / flower)")]
         [Tooltip("Chance that each newly grown grass voxel is flower-capable (GrowFlower = 1). Flowers " +
                  "then bloom in sheltered air pockets beside such grass. Live-tunable while playing.")]
@@ -54,7 +61,7 @@ namespace Dynamics
 
             Application.targetFrameRate = 60;
 
-            wireWorld = new WireWorld(world, motorImpulse);
+            wireWorld = new WireWorld(world, motorImpulse, chimeBaseFrequency, chimeInstrument);
             world.automataStage.RegisterHook(wireWorld);
 
             // plantWorld = new PlantWorld(Blocks.GRASS.id, Blocks.FLOWER.id, flowerProbability);
@@ -73,6 +80,8 @@ namespace Dynamics
             {
                 wireWorld.MotorImpulse = motorImpulse;
                 wireWorld.DebugMotor = debugMotor;
+                wireWorld.SetChimeInstrument(chimeBaseFrequency, chimeInstrument);
+                wireWorld.UpdateAudio();
             }
 
             if (plantWorld != null)

@@ -895,11 +895,8 @@ namespace Titania.Interaction
         }
 
         /// <summary>
-        /// Spark tool: energize the targeted conductor by forcing it into the WireWorld "head" state,
-        /// injecting a current the CA then propagates. Only blocks the CA treats as conductors are
-        /// affected — a conducting subtype (conductor/motor) currently in the idle or tail group; the
-        /// same low-byte classification <see cref="WireWorldJob"/> uses. Air, non-wire blocks, inert
-        /// wire subtypes (rootstone/chimes), and cells already in the head state are left untouched.
+        /// Spark tool: energize the targeted wire by forcing it into the WireWorld "head" state.
+        /// A freshly sparked idle chime starts from the zero ratio and applies its own operation.
         /// The write marks the brick dirty, so the spark is picked up on the next tick like any edit.
         /// </summary>
         private void SparkBlock()
@@ -919,7 +916,17 @@ namespace Titania.Interaction
                 return; // not a wire in a sparkable state, or already a head
             }
 
-            ushort sparkedId = WireBits.WithGroup(id, WireBits.HeadGroup);
+            int subtype = WireBits.Subtype(id);
+            if (WireBits.IsIdle(id) && WireBits.IsChimeSubtype(subtype))
+            {
+                short meta = subtype == WireBits.CoreSubtype
+                    ? ChimeMeta.Zero(add: false)
+                    : ChimeMeta.ApplyPrime(ChimeMeta.Zero(add: true),
+                        subtype - WireBits.FirstPrimeChimeSubtype);
+                hitTarget.SetMeta(hit, new Meta { data = meta });
+            }
+
+            ushort sparkedId = WireBits.WithState(id, WireBits.HeadGroup);
             hitTarget.SetBlock(hit, new Block(sparkedId));
             Announce($"Sparked {FormatBlock(sparkedId)}");
         }

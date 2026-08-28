@@ -151,6 +151,14 @@ MonoBehaviour:
   doTick: 1
   motorImpulse: 5
   debugMotor: 0
+  chimeBaseFrequency: 440
+  chimeInstrument:
+    Duration: 1.5
+    Amplitude: 0.1
+    ModulatorRatio: 2
+    ModulationIndex: 1.5
+    Attack: 0.002
+    Release: 1
   flowerProbability: 0.1
   fernLeafletChance: 0.15
   fernFrondDensity: 0.3
@@ -4028,7 +4036,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1664823312
 Transform:
   m_ObjectHideFlags: 0
