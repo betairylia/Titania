@@ -3,17 +3,17 @@ using System.Collections.Generic;
 using Titania;
 using Unity.Collections;
 using UnityEngine;
-using Voxelis;
-using Voxelis.Rendering.Meshing;
-using Voxelis.Simulation;
+using Caelix;
+using Caelix.Rendering.Meshing;
+using Caelix.Simulation;
 using Vector3 = System.Numerics.Vector3;
 
 namespace Dynamics
 {
     public class TitaniaCore : MonoBehaviour
     {
-        private VoxelisXWorld world;
-        // private VoxelisXRenderer renderer;
+        private CaelixWorld world;
+        // private CaelixRenderer renderer;
         // private VoxelMeshRendererComponent meshingRenderer;
         // private VoxelRayCast rayCaster;
 
@@ -54,8 +54,8 @@ namespace Dynamics
 
         void Start()
         {
-            world = (VoxelisXWorld)(VoxelisXWorld.instance);
-            // renderer = FindFirstObjectByType<VoxelisXRenderer>();
+            world = (CaelixWorld)(CaelixWorld.instance);
+            // renderer = FindFirstObjectByType<CaelixRenderer>();
             // meshingRenderer = FindFirstObjectByType<VoxelMeshRendererComponent>();
             // rayCaster = FindFirstObjectByType<VoxelRayCast>();
 

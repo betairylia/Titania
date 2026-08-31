@@ -1,17 +1,17 @@
-# Using VoxelisX
+# Using Caelix
 
-This guide explains how to build with VoxelisX from the outside: what the engine
+This guide explains how to build with Caelix from the outside: what the engine
 models, how to set up a scene, which APIs are intended for gameplay code, and
 which systems are currently limited or experimental.
 
-The examples assume a Unity project that has the VoxelisX package installed and
-can reference the `Voxelis` namespace. VoxelisX is currently a Unity package for
-Unity `6000.0` with Burst, Collections, Entities, Mathematics, and URP
+The examples assume a Unity project that has the Caelix package installed and
+can reference the `Caelix` namespace. Caelix is currently a Unity package for
+Unity `6000.5` with Burst, Collections, Entities, Mathematics, and URP
 dependencies.
 
 ## Mental Model
 
-VoxelisX is an entity-based voxel engine. A scene contains one `VoxelisXWorld`,
+Caelix is an entity-based voxel engine. A scene contains one `CaelixWorld`,
 and the world owns a list of `VoxelEntity` components. Each `VoxelEntity` has its
 own local voxel coordinate space, transform, sectors, bricks, and blocks.
 
@@ -23,9 +23,9 @@ The important levels are:
 | Brick | Sparse allocation unit containing blocks | `8 x 8 x 8` blocks |
 | Sector | Large spatial chunk containing bricks | `16 x 16 x 16` bricks |
 | VoxelEntity | Transformable collection of sectors | Any number of sectors |
-| VoxelisXWorld | Tick owner for entities, automata, physics, and renderers | Scene-level singleton |
+| CaelixWorld | Tick owner for entities, automata, physics, and renderers | Scene-level singleton |
 
-Every block is either a whole cube or empty. VoxelisX does not currently support
+Every block is either a whole cube or empty. Caelix does not currently support
 partial voxel shapes, slopes, per-block collision meshes, or non-uniform block
 sizes.
 
@@ -36,21 +36,16 @@ assumptions.
 
 ## Blocks
 
-`Block` is the atomic storage type. It is a fixed 32-bit value:
+`Block` is the atomic storage type. It is a fixed 16-bit value.
+Titania stores separate per-voxel metadata in a sector slot.
+`Block.Empty` means all block bits are zero.
 
-- Upper 16 bits: block ID, currently used by rendering as RGB555 color plus one
-  emission bit.
-- Lower 16 bits: metadata.
-- `Block.Empty` means all 32 bits are zero.
-
-Use `block.isEmpty`, not only `block.id == 0`, when deciding whether a voxel is
-empty. Metadata-only data is still non-empty by the engine contract if its
-packed `data` value is nonzero.
+Use `block.isEmpty` when deciding whether a voxel is empty.
 
 Example block creation:
 
 ```csharp
-using Voxelis;
+using Caelix;
 
 Block empty = Block.Empty;
 
@@ -73,20 +68,20 @@ and refer to it through fixed-size metadata or an entity-level side table.
 
 A minimal runtime scene usually needs:
 
-1. A GameObject with `VoxelisXWorld`.
-2. A GameObject with `VoxelisXPhysicsWorld`, assigned to the world's
+1. A GameObject with `CaelixWorld`.
+2. A GameObject with `CaelixPhysicsWorld`, assigned to the world's
    `physicsWorld` field.
 3. One or more GameObjects with `VoxelEntity`.
 4. A renderer:
    - `VoxelMeshRendererComponent` for mesh rendering.
-   - `VoxelisXRenderer` plus the URP renderer feature and ray tracing material
+   - `CaelixRenderer` plus the URP renderer feature and ray tracing material
      setup for the ray traced path.
 5. Optional camera interaction through `VoxelRayCast`.
 
-`VoxelEntity` registers itself with `VoxelisXCoreWorld.instance` in `OnEnable`
+`VoxelEntity` registers itself with `CaelixCoreWorld.instance` in `OnEnable`
 and unregisters in `OnDisable`.
 
-Important: `VoxelisXWorld.freeze` currently defaults to `true`. In that state
+Important: `CaelixWorld.freeze` currently defaults to `true`. In that state
 the world performs the first tick and then stops ticking. For a continuously
 running scene, disable `freeze` in the inspector or in setup code.
 
@@ -95,12 +90,12 @@ Example scene bootstrap:
 ```csharp
 using UnityEngine;
 using Unity.Mathematics;
-using Voxelis;
+using Caelix;
 
-public sealed class VoxelisXBootstrap : MonoBehaviour
+public sealed class CaelixBootstrap : MonoBehaviour
 {
     [SerializeField] private VoxelEntity entity;
-    [SerializeField] private VoxelisXWorld world;
+    [SerializeField] private CaelixWorld world;
 
     private void Start()
     {
@@ -128,7 +123,7 @@ To convert from Unity world space to entity-local voxel coordinates:
 ```csharp
 using Unity.Mathematics;
 using UnityEngine;
-using Voxelis;
+using Caelix;
 
 public static int3 WorldPointToVoxel(VoxelEntity entity, Vector3 worldPoint)
 {
@@ -159,7 +154,7 @@ brick slot.
 ```csharp
 using Unity.Mathematics;
 using UnityEngine;
-using Voxelis;
+using Caelix;
 
 public sealed class BuildExample : MonoBehaviour
 {
@@ -214,12 +209,12 @@ Typical setup:
 The loader swaps MagicaVoxel Y/Z into Unity-style coordinates:
 
 ```text
-Vox X -> Voxelis local X
-Vox Y -> Voxelis local Z
-Vox Z -> Voxelis local Y
+Vox X -> Caelix local X
+Vox Y -> Caelix local Z
+Vox Z -> Caelix local Y
 ```
 
-Colors are quantized from 8-bit RGB to VoxelisX RGB555 by shifting each color
+Colors are quantized from 8-bit RGB to Caelix RGB555 by shifting each color
 channel right by 3.
 
 ## Player Raycasts And Block Interaction
@@ -237,7 +232,7 @@ Setup:
 1. Add `VoxelRayCast` to a Camera.
 2. Assign `targetWorld`.
 3. Optionally assign a `pointed` transform for hit visualization.
-4. Either let `VoxelisXWorld` call `rayCaster.Tick()` or enable `autoTick` on
+4. Either let `CaelixWorld` call `rayCaster.Tick()` or enable `autoTick` on
    the raycaster.
 
 Example using the raycast result from another script:
@@ -245,7 +240,7 @@ Example using the raycast result from another script:
 ```csharp
 using Unity.Mathematics;
 using UnityEngine;
-using Voxelis;
+using Caelix;
 
 public sealed class PaintHitVoxel : MonoBehaviour
 {
@@ -267,17 +262,12 @@ public sealed class PaintHitVoxel : MonoBehaviour
 
 ## Automata And Tick Hooks
 
-VoxelisX has a staged tick system. `VoxelisXWorld` currently runs:
+Caelix has a staged tick system. `CaelixWorld` currently runs:
 
-- `DoTick(WorldStageInputs)`, a virtual pre-automata extension point.
 - `automataStage`, called after required bricks are collected and alien read
   context is built.
 - `physicsWorld.SimulateStep(...)`, after automata snapshots are applied and
   entity data is copied back.
-
-There is also a `physicsStage` field, but the current built-in tick does not
-schedule it. Treat it as reserved until the physics stage is wired into the
-world tick.
 
 Hooks must be registered before the first `Schedule()` call. Once a stage has
 run, registering more hooks throws an exception.
@@ -294,23 +284,23 @@ brick's first voxel red.
 ```csharp
 using Unity.Mathematics;
 using UnityEngine;
-using Voxelis;
-using Voxelis.Tick;
+using Caelix;
+using Caelix.Tick;
 
 public sealed class RedAutomataInstaller : MonoBehaviour
 {
-    [SerializeField] private VoxelisXWorld world;
+    [SerializeField] private CaelixWorld world;
 
     private void Start()
     {
         world.automataStage.RegisterHook(
-            new ManagedHook<VoxelisXWorld.AutomataStageInputs>(inputs =>
+            new ManagedHook<CaelixWorld.AutomataStageInputs>(inputs =>
             {
                 Block red = new Block(31, 0, 0, false);
 
                 for (int i = 0; i < inputs.BricksRequiredUpdate.Length; i++)
                 {
-                    VoxelisXCoreWorld.BrickInfo brick = inputs.BricksRequiredUpdate[i];
+                    CaelixCoreWorld.BrickInfo brick = inputs.BricksRequiredUpdate[i];
                     int3 pos = brick.BrickOrigin;
                     brick.Sector.SetBlock(pos.x, pos.y, pos.z, red);
                 }
@@ -334,15 +324,15 @@ using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
-using Voxelis;
-using Voxelis.Tick;
+using Caelix;
+using Caelix.Tick;
 
 public sealed class NeighborCountHook
-    : BurstParallelJobHook<VoxelisXWorld.AutomataStageInputs, NeighborCountJob>
+    : BurstParallelJobHook<CaelixWorld.AutomataStageInputs, NeighborCountJob>
 {
     protected override bool UseChaining => true;
 
-    protected override NeighborCountJob PrepareJob(VoxelisXWorld.AutomataStageInputs inputs)
+    protected override NeighborCountJob PrepareJob(CaelixWorld.AutomataStageInputs inputs)
     {
         return new NeighborCountJob
         {
@@ -351,7 +341,7 @@ public sealed class NeighborCountHook
         };
     }
 
-    protected override int GetBatchCount(VoxelisXWorld.AutomataStageInputs inputs)
+    protected override int GetBatchCount(CaelixWorld.AutomataStageInputs inputs)
     {
         return inputs.BricksRequiredUpdate.Length;
     }
@@ -360,12 +350,12 @@ public sealed class NeighborCountHook
 [BurstCompile]
 public struct NeighborCountJob : IJobParallelFor
 {
-    [ReadOnly] public NativeArray<VoxelisXCoreWorld.BrickInfo> Bricks;
+    [ReadOnly] public NativeArray<CaelixCoreWorld.BrickInfo> Bricks;
     [ReadOnly] public AutomataReadContext ReadContext;
 
     public void Execute(int index)
     {
-        VoxelisXCoreWorld.BrickInfo brick = Bricks[index];
+        CaelixCoreWorld.BrickInfo brick = Bricks[index];
         VoxelNeighborhoodReader reader = ReadContext.CreateReader(brick);
 
         for (int z = 0; z < Sector.SIZE_IN_BLOCKS; z++)
@@ -448,20 +438,20 @@ target sectors or bricks; it only marks already allocated target bricks.
 
 ## Save And Load
 
-`VoxelisXWorld.Save(path)` writes all registered entities to a `.vxw` file.
+`CaelixWorld.Save(path)` writes all registered entities to a `.cxw` file.
 Each entity keeps a persistent GUID, transform, sectors, sector previews, and
 compressed sector payloads.
 
 ```csharp
 using System.IO;
 using UnityEngine;
-using Voxelis;
+using Caelix;
 
 public sealed class SaveLoadControls : MonoBehaviour
 {
-    [SerializeField] private VoxelisXWorld world;
+    [SerializeField] private CaelixWorld world;
 
-    private string PathName => Path.Combine(Application.persistentDataPath, "world.vxw");
+    private string PathName => Path.Combine(Application.persistentDataPath, "world.cxw");
 
     public void Save()
     {
@@ -475,36 +465,12 @@ public sealed class SaveLoadControls : MonoBehaviour
 }
 ```
 
-For prefab-based entities, use the overload with an entity factory:
-
-```csharp
-using UnityEngine;
-using Voxelis;
-using Voxelis.IO;
-
-public sealed class PrefabWorldLoader : MonoBehaviour
-{
-    [SerializeField] private VoxelisXWorld world;
-    [SerializeField] private VoxelEntity entityPrefab;
-
-    public void Load(string path)
-    {
-        world.Load(path, (EntityRecord rec) =>
-        {
-            VoxelEntity entity = Instantiate(entityPrefab);
-            entity.transform.SetPositionAndRotation(rec.Transform.Position, rec.Transform.Rotation);
-            return entity;
-        });
-    }
-}
-```
-
-On load, VoxelisX restores saved `requireUpdate` state and marks non-empty
-bricks for first-frame render upload.
+On load, `CaelixWorld` creates the saved entities, restores body state and
+`requireUpdate`, and marks non-empty bricks for first-frame render upload.
 
 ## Rendering Options
 
-VoxelisX currently has two renderer paths.
+Caelix currently has two renderer paths.
 
 ### Mesh Renderer
 
@@ -516,7 +482,7 @@ Setup:
 1. Add `VoxelMeshRendererComponent` to a scene GameObject.
 2. Assign a material using the voxel mesh shader.
 3. Choose a chunk size, usually `32`.
-4. Let `VoxelisXWorld` call its `Tick()` via the assigned
+4. Let `CaelixWorld` call its `Tick()` via the assigned
    `meshingRenderer` field, or enable the component's `autoTick`.
 
 Call `RegenerateAllMeshes()` after large offline generation if the renderer has
@@ -524,7 +490,7 @@ not observed normal dirty flags.
 
 ### Ray Traced Renderer
 
-`VoxelisXRenderer` manages ray tracing acceleration structures for sectors and
+`CaelixRenderer` manages ray tracing acceleration structures for sectors and
 is intended for URP ray tracing setups. It requires the ray tracing materials,
 renderer feature, and platform support to be configured correctly.
 
@@ -541,7 +507,7 @@ Example procedural loader:
 ```csharp
 using Unity.Collections;
 using Unity.Mathematics;
-using Voxelis;
+using Caelix;
 
 public sealed class FlatWorldLoader : InfiniteLoader
 {
@@ -561,22 +527,18 @@ public sealed class FlatWorldLoader : InfiniteLoader
 }
 ```
 
-Current limitation: `VoxelisXWorld.TickWorldLoaders()` exists, but the call is
-currently commented out in `VoxelisXWorld.Tick()`. Until that is wired back in,
+Current limitation: `CaelixWorld.TickWorldLoaders()` exists, but the call is
+currently commented out in `CaelixWorld.Tick()`. Until that is wired back in,
 call your loader's `Tick()` yourself or enable it from your own game loop.
 
 ## Physics Status
 
-The public components for voxel physics are present but should be treated as
-work in progress:
+The voxel physics package is an experimental R&D system:
 
 - `VoxelBody` can be attached to a `VoxelEntity`.
 - Mass property jobs exist for voxel contents.
-- `VoxelisXPhysicsWorld` wraps Unity Physics simulation settings.
-- Contact resolution and body integration are not complete.
-
-Use transform motion and custom gameplay collision/raycast code for production
-behavior unless you are explicitly developing the physics layer.
+- `CaelixPhysicsWorld` wraps Unity Physics simulation settings.
+- Contact resolution and body integration are active areas of research.
 
 ## Current Engine Limits
 
@@ -587,7 +549,7 @@ These are engine contracts, not just implementation details:
 - `VoxelEntity` scale must stay `1`.
 - The active neighborhood is Moore: 26 neighbors including faces, edges, and
   corners.
-- Block data is fixed-size `uint`; no variable-length payloads in voxel storage.
+- Block data is fixed-size `ushort`; no variable-length payloads in voxel storage.
 - Local voxel data wins over alien fallback reads.
 - Alien reads are occupancy reads only. Do not write through alien reads.
 - Alien occupancy is sampled at the center of the queried local voxel.
@@ -599,9 +561,8 @@ These are engine contracts, not just implementation details:
 - Sector and brick dimensions are fixed: `8 x 8 x 8` blocks per brick,
   `16 x 16 x 16` bricks per sector, `128 x 128 x 128` blocks per sector.
 - Hook registration must happen before the first tick schedule for that stage.
-- Infinite streaming is not currently driven by `VoxelisXWorld.Tick()`.
-- Voxel physics exists as scaffolding and partial implementation, not a complete
-  production collision/rigidbody system.
+- Infinite streaming is not currently driven by `CaelixWorld.Tick()`.
+- Voxel physics is experimental and is not a production-stable rigidbody system.
 - Ray traced rendering requires a correctly configured URP ray tracing platform;
   mesh rendering is the safer compatibility path.
 

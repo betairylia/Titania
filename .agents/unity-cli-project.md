@@ -1,6 +1,6 @@
 # Titania `unity.exe` project manual
 
-Last verified: 2026-08-28
+Last verified: 2026-08-31
 
 This file contains Titania-specific Unity CLI knowledge. For the complete CLI command reference, read the vendor-maintained global manual at `/mnt/c/Users/betairya/.codex/AGENTS.md`.
 
@@ -22,12 +22,12 @@ This file contains Titania-specific Unity CLI knowledge. For the complete CLI co
 | Pipeline package | `com.unity.pipeline` `0.5.0-exp.1` |
 | Test Framework | `com.unity.test-framework` `1.7.0` |
 | Connected-editor tools | 142 tools from `unity.exe list` |
-| Tests | 224 EditMode; 0 PlayMode |
+| Tests | 227 EditMode; 0 PlayMode |
 | Active build target | `StandaloneWindows64` |
 | Installed build targets | `StandaloneWindows`, `StandaloneWindows64` |
-| Enabled build scene | `Assets/VoxelisX/Scenes/SampleScene.unity` |
+| Enabled build scene | `Assets/Caelix/Scenes/SampleScene.unity` |
 
-The test inventory currently comes from the `voxelis.voxelisx.tests` assembly exposed through the testable `com.voxelis.voxelisx` package.
+The test inventory comes from the `Caelix.Core.Tests`, `Caelix.Physics.Tests`, and `Caelix.Tests` assemblies. The testable packages are `ink.irylia.caelix.core`, `ink.irylia.caelix.physics`, and `ink.irylia.caelix`.
 
 ## Command distinctions
 
@@ -103,6 +103,8 @@ unity.exe command audit_status
 
 Poll `audit_status` until `completed`, then inspect the CSV. The Pipeline command surface currently exposes both commands.
 
+Project Auditor currently returns `unavailable` because `com.unity.project-auditor-rules` is not installed. Do not treat this as a completed audit.
+
 ### Build validation
 
 ```bash
@@ -121,4 +123,4 @@ The top-level build command guards against a dirty worktree. Add `--allow-dirty-
 
 ## Current live observations
 
-At the last verification, `unity.exe status` reported one `ready` Titania Editor. `unity.exe command recompile_status` reported `completed`, `failed: false`, and no compiler errors. These are observations, not durable guarantees; re-run the commands for every validation claim.
+At the last verification, `unity.exe status` reported one `ready` Titania Editor. Unity reported no compiler errors. All 227 EditMode tests passed. The `StandaloneWindows64` dry-run build was valid. These are observations, not durable guarantees; re-run the commands for every validation claim.

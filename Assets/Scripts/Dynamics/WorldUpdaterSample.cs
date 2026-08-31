@@ -3,7 +3,7 @@ using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
 using UnityEngine;
-using Voxelis;
+using Caelix;
 using Titania;
 
 [RequireComponent(typeof(VoxelEntity))]

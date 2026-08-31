@@ -147,10 +147,18 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b48d1d2373824818b009b6c2e1305805, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dynamics.TitaniaCore
   doTick: 1
   motorImpulse: 5
   debugMotor: 0
+  chimeBaseFrequency: 440
+  chimeInstrument:
+    Duration: 0.5
+    Amplitude: 0.2
+    ModulatorRatio: 2
+    ModulationIndex: 2
+    Attack: 0.01
+    Release: 0.2
   flowerProbability: 0.1
   fernLeafletChance: 0.15
   fernFrondDensity: 0.3
@@ -268,7 +276,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4421f99772f444c4b8c6b01ad29656cc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.BmpFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.BmpFileLoader
   bmpFilePath: Vox/bmp/caelix_1.bmp
   loadAsStone: 0
   blockConversionPalette:
@@ -298,7 +306,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &119567565
@@ -312,7 +320,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -363,7 +371,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &174666788
@@ -377,7 +385,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -392,7 +400,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -407,7 +415,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -593,7 +601,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
   m_RenderShadows: 0
   m_RequiresDepthTextureOption: 2
   m_RequiresOpaqueTextureOption: 2
@@ -637,7 +645,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBrain
   ShowDebugText: 0
   ShowCameraFrustum: 1
   IgnoreTimeScale: 0
@@ -669,7 +677,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 862e2f2dff5044d5b83f06ff537e459f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.TitaniaRayCast
+  m_EditorClassIdentifier: Assembly-CSharp::Titania.Interaction.TitaniaRayCast
   pointed: {fileID: 677507417}
   targetWorld: {fileID: 1323362755}
   handblock: 0
@@ -733,7 +741,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/Titania/Windmill-house.vox
   LoadAsStone: 0
   blockConversionPalette:
@@ -798,7 +806,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &353108814
@@ -812,7 +820,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -1039,7 +1047,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
   m_CustomShadowLayers: 0
@@ -1147,7 +1155,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d09795f2121446ab62c72aa507e60a4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.Simulation.TemporaryCharacterCollider
   player: {fileID: 1413039596}
   thresholdDistance: 8
   playerBounds:
@@ -1164,7 +1172,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
   doTick: 0
 --- !u!4 &418377514
 Transform:
@@ -1192,7 +1200,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -1208,7 +1216,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6fead0b37c6f403c9e0314ce949936df, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::Titania.SimpleInfWorldLoader
   allowParallelization: 0
   loadCenter: {fileID: 330585546}
   sectorLoadBounds:
@@ -1430,7 +1438,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/Titania/Windmill-blade.vox
   LoadAsStone: 0
   blockConversionPalette:
@@ -1495,7 +1503,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &640496243
@@ -1509,7 +1517,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 0
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -1590,7 +1598,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &681851934
@@ -1871,7 +1879,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89875cdc57c54474a8a74efd9b2a3b5d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineInputAxisController
   ScanRecursively: 1
   SuppressInputWhileBlending: 1
   IgnoreTimeScale: 0
@@ -1929,7 +1937,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a076c17fe76165e4f8ed21498b877bf9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFreeLookModifier
   Easing: 0
   Modifiers: []
   references:
@@ -1946,7 +1954,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f38bda98361e1de48a4ca2bd86ea3c17, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineRotationComposer
   Composition:
     ScreenPosition: {x: 0, y: 0.2}
     DeadZone:
@@ -1975,7 +1983,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3b5d7c088409d9a40b7b09aa707777f8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineOrbitalFollow
   TargetOffset: {x: 0, y: 0, z: 0}
   TrackerSettings:
     BindingMode: 4
@@ -2038,7 +2046,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
     Enabled: 0
     m_Value: 0
@@ -2131,7 +2139,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &796669356
@@ -2145,7 +2153,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -2160,7 +2168,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -2175,7 +2183,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -2208,7 +2216,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
   m_IsGlobal: 1
   priority: 0
   blendDistance: 0
@@ -2275,7 +2283,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &855064308
@@ -2289,7 +2297,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -2304,7 +2312,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -2319,7 +2327,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -2370,7 +2378,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &904656435
@@ -2384,7 +2392,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -2399,7 +2407,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -2414,7 +2422,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -2626,7 +2634,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/Titania/240-100-billboard.vox
   LoadAsStone: 0
   blockConversionPalette:
@@ -2646,7 +2654,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1017118450
@@ -2660,7 +2668,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -2695,7 +2703,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
   doTick: 0
 --- !u!114 &1096133961
 MonoBehaviour:
@@ -2708,7 +2716,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a3bbac7d361946edaa4754b3a65205d6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::Caelix.TestWorld
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -2744,7 +2752,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d09795f2121446ab62c72aa507e60a4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.Simulation.TemporaryCharacterCollider
   player: {fileID: 1413039596}
   thresholdDistance: 5
   playerBounds:
@@ -2963,7 +2971,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1161193844
@@ -2977,8 +2985,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c6a6bfa3fd34e77bdb2bb2dc63ff1d2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VL32FileLoader
-  vl32FilePath: F:\RP_Games\VoxelisX-family\VoxelisX\StressTest\san-miguel.2048.vl32
+  m_EditorClassIdentifier: Caelix::Caelix.VL32FileLoader
+  vl32FilePath: F:\RP_Games\Caelix-family\Caelix\StressTest~\san-miguel.2048.vl32
   swapYAndZ: 0
   loadAsStone: 1
 --- !u!114 &1161193845
@@ -2992,7 +3000,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -3023,8 +3031,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c6a6bfa3fd34e77bdb2bb2dc63ff1d2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VL32FileLoader
-  vl32FilePath: F:\RP_Games\VoxelisX-family\VoxelisX\StressTest\san-miguel.8192.vl32
+  m_EditorClassIdentifier: Caelix::Caelix.VL32FileLoader
+  vl32FilePath: F:\RP_Games\Caelix-family\Caelix\StressTest~\san-miguel.8192.vl32
   swapYAndZ: 0
   loadAsStone: 1
 --- !u!4 &1229203752 stripped
@@ -3141,7 +3149,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/vox-models-master/#treehouse/#treehouse.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -3171,7 +3179,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
   doTick: 0
 --- !u!114 &1262035200
 MonoBehaviour:
@@ -3184,7 +3192,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/monu9.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -3199,7 +3207,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/Titania/windmill.vox
   LoadAsStone: 0
   blockConversionPalette:
@@ -3264,7 +3272,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -3280,7 +3288,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1262035204
@@ -3294,7 +3302,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/castle.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -3344,7 +3352,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3937b583f98342647b856fa2d049dd64, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.Authoring.VoxelSplineAuthoring
+  m_EditorClassIdentifier: Caelix::Caelix.Authoring.VoxelSplineAuthoring
   bakeTarget: {fileID: 0}
   generatedVoxelCount: 370
   mode: 1
@@ -3367,7 +3375,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1317126680
@@ -3381,7 +3389,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.Core::Voxelis.VoxelEntity
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -3572,7 +3580,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1318984028
@@ -3586,7 +3594,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -3601,7 +3609,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -3616,7 +3624,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -3636,7 +3644,7 @@ GameObject:
   - component: {fileID: 1323362758}
   - component: {fileID: 1323362757}
   m_Layer: 0
-  m_Name: VoxelisX
+  m_Name: Caelix
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3668,7 +3676,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 21d979c72cc16984587e02446140a1e7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::CaelixRenderer
   world: {fileID: 1323362755}
   test: {fileID: 0}
   brickMat: {fileID: 2100000, guid: f5f7eddbc97938f47aa80c5e85b42965, type: 2}
@@ -3688,7 +3696,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cb7443f1f03b4c61afa56c8d74cd29df, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelisXWorld
+  m_EditorClassIdentifier: Caelix::Caelix.CaelixWorld
   physicsWorld: {fileID: 1323362758}
   rayCaster: {fileID: 330585551}
   rayTracedRenderer: {fileID: 1323362753}
@@ -3713,7 +3721,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e2399a0de5d4d45149496e2083b3f181, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.Rendering.Meshing.VoxelMeshRendererComponent
+  m_EditorClassIdentifier: Caelix::Caelix.Rendering.Meshing.VoxelMeshRendererComponent
   chunkSize: 32
   material: {fileID: 2100000, guid: f1d0eaa48aa684e359fccb40c8db214a, type: 2}
   trackedEntityCount: 0
@@ -3731,7 +3739,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71f98de5344e2492fa410f62446ac9e2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::VoxelisXDebugGUI
+  m_EditorClassIdentifier: Caelix::CaelixDebugGUI
   showOnStart: 0
   toggleKey: 112
   orbitToggleKey: 111
@@ -3756,10 +3764,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ff74003d9f2400485d992eb64b0d6f8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.Simulation.VoxelisXPhysicsWorld
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.Simulation.CaelixPhysicsWorld
   enableContactDebugLogging: 0
   contactDebugSpikeSpeedDelta: 1
   contactDebugForceFrames: 0
+  enableContactProfiling: 0
+  contactProfilingLogInterval: 60
+  contactProfilingAverage: 1
   gravity: {x: 0, y: -9.81, z: 0}
   linearAirFriction: 0.05
   angularAirFriction: 0.05
@@ -3828,7 +3839,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1335252744
@@ -3842,7 +3853,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -3857,7 +3868,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -3872,7 +3883,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -3909,7 +3920,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/player.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -3924,7 +3935,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -3956,7 +3967,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
   doTick: 0
 --- !u!143 &1413039599
 CharacterController:
@@ -3994,7 +4005,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c3eed0560b024e63b6d84654a62e2a54, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimplePlayer
   playerSpeed: 1.7
   jumpHeight: 0.4
   cameraTransform: {fileID: 780538860}
@@ -4034,7 +4045,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/ground.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -4049,7 +4060,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -4080,7 +4091,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1417524164
@@ -4094,7 +4105,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/monu9.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -4122,7 +4133,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/#haunted_house.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -4137,7 +4148,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/vox-models-master/#treehouse/#treehouse.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -4233,7 +4244,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1481054658
@@ -4247,7 +4258,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/calibratedCoM.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -4262,7 +4273,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -4277,7 +4288,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -4469,7 +4480,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55e09c622ea03b645bd629414175b38b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::FreeCam
   movementSpeed: 10
   fastMovementSpeed: 150
   freeLookSensitivity: 3
@@ -4563,7 +4574,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55e09c622ea03b645bd629414175b38b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::FreeCam
   movementSpeed: 10
   fastMovementSpeed: 50
   freeLookSensitivity: 3
@@ -4601,7 +4612,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/monu9.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -4616,7 +4627,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
   doTick: 1
 --- !u!114 &1638671886
 MonoBehaviour:
@@ -4629,7 +4640,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -4660,7 +4671,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d1be922bcf0432a8737676df5f59602, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.Simulation.UnityPhysicsCollider
   lifeMax: 1
 --- !u!1 &1664823311
 GameObject:
@@ -4707,7 +4718,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1664823315
@@ -4721,7 +4732,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -4737,7 +4748,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4421f99772f444c4b8c6b01ad29656cc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.BmpFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.BmpFileLoader
   bmpFilePath: Vox/bmp/ww800x600.bmp
   loadAsStone: 0
   blockConversionPalette:
@@ -4792,7 +4803,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/3x3x3.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -4807,7 +4818,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelEntity
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 0
@@ -4838,7 +4849,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1693632877
@@ -4852,7 +4863,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxFileLoader
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
   voxFilePath: Vox/cog.vox
   LoadAsStone: 0
   blockConversionPalette: []
@@ -5054,7 +5065,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!1 &1983184928
@@ -5371,7 +5382,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ca9afce25f0455eb669557ea3fc8b54, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::Titania.SimpleWorld
   isStatic: 1
   _shouldResetMotionVectors: 0
   isProtected: 1
@@ -5388,7 +5399,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
   doTick: 1
 --- !u!114 &2093278295
 MonoBehaviour:
@@ -5401,7 +5412,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d09795f2121446ab62c72aa507e60a4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.Simulation.TemporaryCharacterCollider
   player: {fileID: 1413039596}
   thresholdDistance: 8
   playerBounds:
@@ -5418,7 +5429,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: voxelis.voxelisx::Voxelis.VoxelBody
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
   physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!1 &2123379487
@@ -5450,7 +5461,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.UI.InputSystemUIInputModule
   m_SendPointerHoverToParent: 1
   m_MoveRepeatDelay: 0.5
   m_MoveRepeatRate: 0.1
@@ -5481,7 +5492,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10

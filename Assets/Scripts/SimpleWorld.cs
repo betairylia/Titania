@@ -7,8 +7,8 @@ using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
-using Voxelis;
-using VoxelisX;
+using Caelix;
+using Caelix;
 
 namespace Titania
 {

@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
-using Voxelis;
-using Voxelis.Utils;
+using Caelix;
+using Caelix.Utils;
 
 namespace Titania.Teaser
 {
@@ -83,7 +83,7 @@ namespace Titania.Teaser
                 return true;
             }
 
-            VoxelisXWorld world = UnityEngine.Object.FindFirstObjectByType<VoxelisXWorld>();
+            CaelixWorld world = UnityEngine.Object.FindFirstObjectByType<CaelixWorld>();
             if (world == null)
             {
                 return false;

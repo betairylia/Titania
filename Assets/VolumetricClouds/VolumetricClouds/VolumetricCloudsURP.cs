@@ -794,7 +794,7 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
         [Obsolete]
     #endif
         private readonly RTHandle[] cloudsRTHandles = new RTHandle[2]; // avoid GC allocation
-// VOXELISX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
+// CAELIX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
 // no longer have a base method. RecordRenderGraph below already performs the same
 // work, so they are simply compiled out on 6.5+.
 #if !UNITY_6000_5_OR_NEWER
@@ -865,7 +865,7 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
         }
 #endif
 
-// VOXELISX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
+// CAELIX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
 // no longer have a base method. RecordRenderGraph below already performs the same
 // work, so they are simply compiled out on 6.5+.
 #if !UNITY_6000_5_OR_NEWER
@@ -1229,7 +1229,7 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
         }
 
         #region Non Render Graph Pass
-// VOXELISX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
+// CAELIX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
 // no longer have a base method. RecordRenderGraph below already performs the same
 // work, so they are simply compiled out on 6.5+.
 #if !UNITY_6000_5_OR_NEWER
@@ -1259,7 +1259,7 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
         }
 #endif
 
-// VOXELISX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
+// CAELIX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
 // no longer have a base method. RecordRenderGraph below already performs the same
 // work, so they are simply compiled out on 6.5+.
 #if !UNITY_6000_5_OR_NEWER
@@ -1549,7 +1549,7 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
             return RenderSettings.sun;
         }
 
-// VOXELISX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
+// CAELIX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
 // no longer have a base method. RecordRenderGraph below already performs the same
 // work, so they are simply compiled out on 6.5+.
 #if !UNITY_6000_5_OR_NEWER
@@ -1593,7 +1593,7 @@ public class VolumetricCloudsURP : ScriptableRendererFeature
         }
 #endif
 
-// VOXELISX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
+// CAELIX PATCH: URP 17.5 (Unity 6.5) removed Compatibility Mode; these overrides
 // no longer have a base method. RecordRenderGraph below already performs the same
 // work, so they are simply compiled out on 6.5+.
 #if !UNITY_6000_5_OR_NEWER

@@ -4,7 +4,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using Voxelis;
+using Caelix;
 
 /// <summary>
 /// A lightweight in-game debug console / chatbox for the prototype.
@@ -291,7 +291,7 @@ public sealed class DevConsole : MonoBehaviour
         isOpen = open;
 
         // Drive the shared engine-level gate so both game and engine input handlers
-        // (e.g. VoxelisXDebugGUI) suppress their own polling while we have focus.
+        // (e.g. CaelixDebugGUI) suppress their own polling while we have focus.
         InputFocus.KeyboardCaptured = open;
 
         if (open)

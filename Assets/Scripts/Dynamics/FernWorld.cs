@@ -3,9 +3,9 @@ using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
-using Voxelis;
-using Voxelis.Tick;
-using VoxelisX;
+using Caelix;
+using Caelix.Tick;
+using Caelix;
 
 namespace Dynamics
 {
@@ -120,7 +120,7 @@ namespace Dynamics
     [BurstCompile]
     public struct FernWorldJob : IJobParallelForDefer
     {
-        public NativeArray<VoxelisXWorld.BrickInfo> brickInfos;
+        public NativeArray<CaelixWorld.BrickInfo> brickInfos;
 
         public ushort plantId;
         public ushort flowerId;
@@ -133,7 +133,7 @@ namespace Dynamics
 
         public void Execute(int index)
         {
-            VoxelisXWorld.BrickInfo brickInfo = brickInfos[index];
+            CaelixWorld.BrickInfo brickInfo = brickInfos[index];
             SectorHandle workingSector = brickInfo.Sector;
             var reader = new SectorNeighborhoodReaderHelper(brickInfo.Sector, brickInfo.Neighbors);
 
@@ -294,7 +294,7 @@ namespace Dynamics
     /// <see cref="TitaniaCore"/> after the other automata; chains so shared snapshots are never written
     /// concurrently. Seeds are planted via the BreakPlace tool (placing a PLANT block).
     /// </summary>
-    public class FernWorld : ITickHook<VoxelisXWorld.AutomataStageInputs>
+    public class FernWorld : ITickHook<CaelixWorld.AutomataStageInputs>
     {
         private readonly ushort plantId;
         private readonly ushort flowerId;
@@ -313,7 +313,7 @@ namespace Dynamics
             FrondDensity = frondDensity;
         }
 
-        public bool Execute(VoxelisXWorld.AutomataStageInputs inputs, JobHandle stageStart, JobHandle chained,
+        public bool Execute(CaelixWorld.AutomataStageInputs inputs, JobHandle stageStart, JobHandle chained,
             out JobHandle handle)
         {
             var job = new FernWorldJob

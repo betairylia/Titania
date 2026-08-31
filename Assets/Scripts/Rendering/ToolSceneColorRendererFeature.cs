@@ -9,9 +9,9 @@ namespace Titania.Rendering
     /// Publishes the final camera color for screen-space tool UI.
     /// </summary>
     /// <remarks>
-    /// The tool icon cannot use destination-color blending because VoxelisX presents its
+    /// The tool icon cannot use destination-color blending because Caelix presents its
     /// RenderGraph output through a custom render pass. Publishing the active camera color
-    /// gives the UI shader the actual composed scene, including VoxelisX pixels.
+    /// gives the UI shader the actual composed scene, including Caelix pixels.
     /// </remarks>
     public sealed class ToolSceneColorRendererFeature : ScriptableRendererFeature
     {

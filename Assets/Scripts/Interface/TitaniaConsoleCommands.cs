@@ -2,8 +2,8 @@ using System;
 using System.IO;
 using Titania.Interaction;
 using UnityEngine;
-using Voxelis;
-using Voxelis.Simulation;
+using Caelix;
+using Caelix.Simulation;
 
 /// <summary>
 /// Registers the prototype's game-specific console commands with <see cref="DevConsole"/>.
@@ -88,11 +88,11 @@ public static class TitaniaConsoleCommands
     }
 
     // Resolved lazily at execution time; the world may not exist yet at registration.
-    private static VoxelisXWorld World => UnityEngine.Object.FindFirstObjectByType<VoxelisXWorld>();
+    private static CaelixWorld World => UnityEngine.Object.FindFirstObjectByType<CaelixWorld>();
 
     // Same lazy-resolve pattern as World; avoids MonoSingleton.instance auto-creating a temp instance.
-    private static VoxelisXPhysicsWorld PhysicsWorld =>
-        UnityEngine.Object.FindFirstObjectByType<VoxelisXPhysicsWorld>();
+    private static CaelixPhysicsWorld PhysicsWorld =>
+        UnityEngine.Object.FindFirstObjectByType<CaelixPhysicsWorld>();
 
     // Gravity vector to restore when turning gravity back on. Seeded to Unity's default; updated to
     // whatever the world was actually using each time gravity is switched off, so custom vectors survive.
@@ -100,7 +100,7 @@ public static class TitaniaConsoleCommands
 
     private static void Save(string[] args)
     {
-        VoxelisXWorld world = RequireWorld();
+        CaelixWorld world = RequireWorld();
         if (world == null)
         {
             return;
@@ -124,7 +124,7 @@ public static class TitaniaConsoleCommands
 
     private static void Load(string[] args)
     {
-        VoxelisXWorld world = RequireWorld();
+        CaelixWorld world = RequireWorld();
         if (world == null)
         {
             return;
@@ -148,7 +148,7 @@ public static class TitaniaConsoleCommands
 
     private static void Tick(string[] args)
     {
-        VoxelisXWorld world = RequireWorld();
+        CaelixWorld world = RequireWorld();
         if (world == null)
         {
             return;
@@ -195,10 +195,10 @@ public static class TitaniaConsoleCommands
 
     private static void Gravity(string[] args)
     {
-        VoxelisXPhysicsWorld physics = PhysicsWorld;
+        CaelixPhysicsWorld physics = PhysicsWorld;
         if (physics == null)
         {
-            DevConsole.PrintError("No VoxelisXPhysicsWorld found in the scene.");
+            DevConsole.PrintError("No CaelixPhysicsWorld found in the scene.");
             return;
         }
 
@@ -248,7 +248,7 @@ public static class TitaniaConsoleCommands
     /// (dt = 1/TPS), not the measured/actual frame rate. Returns false on a bad argument so the
     /// caller skips the trailing status print.
     /// </summary>
-    private static bool TrySetTps(VoxelisXWorld world, string[] args)
+    private static bool TrySetTps(CaelixWorld world, string[] args)
     {
         if (args.Length < 2)
         {
@@ -272,7 +272,7 @@ public static class TitaniaConsoleCommands
     /// frozen worlds, so each manual call temporarily opens that gate and then restores the prior
     /// run state. This makes <c>/tick step</c> useful both while frozen and while the simulation runs.
     /// </summary>
-    private static bool StepWorld(VoxelisXWorld world, string[] args)
+    private static bool StepWorld(CaelixWorld world, string[] args)
     {
         const int defaultStepCount = 1;
         const int maximumStepCount = 1000;
@@ -295,7 +295,7 @@ public static class TitaniaConsoleCommands
         bool wasFrozen = world.freeze;
         try
         {
-            // VoxelisXWorld.Tick exits early for a frozen world after its first tick.
+            // CaelixWorld.Tick exits early for a frozen world after its first tick.
             // Set this false only for the direct calls below, then restore it in finally.
             world.freeze = false;
             for (int i = 0; i < stepCount; i++)
@@ -312,19 +312,19 @@ public static class TitaniaConsoleCommands
         return true;
     }
 
-    private static string FormatTickStatus(VoxelisXWorld world)
+    private static string FormatTickStatus(CaelixWorld world)
     {
         float tps = world.targetTPS;
         string dt = tps > 0f ? $"{1000f / tps:F2} ms" : "Time.deltaTime";
         return $"Simulation is {(world.freeze ? "FROZEN" : "RUNNING")}. Target TPS: {tps:0.###} (fixed dt = {dt}).";
     }
 
-    private static VoxelisXWorld RequireWorld()
+    private static CaelixWorld RequireWorld()
     {
-        VoxelisXWorld world = World;
+        CaelixWorld world = World;
         if (world == null)
         {
-            DevConsole.PrintError("No VoxelisXWorld found in the scene.");
+            DevConsole.PrintError("No CaelixWorld found in the scene.");
         }
 
         return world;

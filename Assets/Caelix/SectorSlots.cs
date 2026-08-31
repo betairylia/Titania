@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
 using Unity.Mathematics;
-using Voxelis;
+using Caelix;
 
-namespace VoxelisX
+namespace Caelix
 {
     public struct Meta : IEquatable<Meta>
     {

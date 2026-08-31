@@ -7,7 +7,7 @@ using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Serialization;
-using Voxelis;
+using Caelix;
 
 namespace Titania
 {

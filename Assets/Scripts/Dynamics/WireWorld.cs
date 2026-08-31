@@ -4,10 +4,10 @@ using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
-using Voxelis;
-using Voxelis.Tick;
-using Voxelis.Utils;
-using VoxelisX;
+using Caelix;
+using Caelix.Simulation;
+using Caelix.Tick;
+using Caelix.Utils;
 
 namespace Dynamics
 {
@@ -177,7 +177,7 @@ namespace Dynamics
     [BurstCompile]
     public struct WireWorldJob : IJobParallelForDefer
     {
-        public NativeArray<VoxelisXWorld.BrickInfo> brickInfos;
+        public NativeArray<CaelixWorld.BrickInfo> brickInfos;
         [ReadOnly] public AutomataReadContext ctx;
 
         /// <summary>Motor thrusts produced this tick; drained next tick into the force command stream.</summary>
@@ -187,7 +187,7 @@ namespace Dynamics
 
         public void Execute(int index)
         {
-            VoxelisXWorld.BrickInfo brickInfo = brickInfos[index];
+            CaelixWorld.BrickInfo brickInfo = brickInfos[index];
             SectorHandle workingSector = brickInfo.Sector;
 
             VoxelNeighborhoodReader reader = ctx.CreateReader(brickInfo);
@@ -221,7 +221,7 @@ namespace Dynamics
             }
         }
 
-        private void EmitMotorThrust(VoxelisXWorld.BrickInfo brickInfo, int3 sectorLocalVoxel, int3 dirLocal)
+        private void EmitMotorThrust(CaelixWorld.BrickInfo brickInfo, int3 sectorLocalVoxel, int3 dirLocal)
         {
             int3 entityLocalVoxel = brickInfo.SectorPos * Sector.SECTOR_SIZE_IN_BLOCKS + sectorLocalVoxel;
             float3 worldPos = math.transform(brickInfo.LocalToWorld, entityLocalVoxel + new float3(0.5f));
@@ -245,7 +245,7 @@ namespace Dynamics
         private ushort NextState(
             ushort currentId,
             int3 blockPos,
-            VoxelisXWorld.BrickInfo brickInfo,
+            CaelixWorld.BrickInfo brickInfo,
             ref VoxelNeighborhoodReader reader,
             ref SectorNeighborhoodReaderHelper localReader,
             out bool motorFired,
@@ -399,7 +399,7 @@ namespace Dynamics
         }
 
         private short ReadMeta(
-            VoxelisXWorld.BrickInfo brickInfo,
+            CaelixWorld.BrickInfo brickInfo,
             int3 sectorLocalVoxel,
             ref SectorNeighborhoodReaderHelper localReader,
             out float3 worldPosition)
@@ -453,9 +453,9 @@ namespace Dynamics
         }
     }
 
-    public class WireWorld : ITickHook<VoxelisXWorld.AutomataStageInputs>, IDisposable
+    public class WireWorld : ITickHook<CaelixWorld.AutomataStageInputs>, IDisposable
     {
-        private readonly VoxelisXWorld world;
+        private readonly CaelixWorld world;
         private readonly ChimeAudioSystem chimeAudio;
         private NativeQueue<MotorEvent> motorEvents;
         private NativeQueue<ChimeNoteEvent> noteEvents;
@@ -467,7 +467,7 @@ namespace Dynamics
         public bool DebugMotor;
 
         public WireWorld(
-            VoxelisXWorld world,
+            CaelixWorld world,
             float motorImpulse,
             float chimeBaseFrequency,
             FmInstrumentSettings chimeInstrument)
@@ -480,7 +480,7 @@ namespace Dynamics
             ValidateWireEncoding();
         }
 
-        public bool Execute(VoxelisXWorld.AutomataStageInputs inputs, JobHandle stageStart, JobHandle chained,
+        public bool Execute(CaelixWorld.AutomataStageInputs inputs, JobHandle stageStart, JobHandle chained,
             out JobHandle handle)
         {
             // Drain the PREVIOUS tick's motor thrusts (that job has long completed) into the world's
@@ -529,7 +529,9 @@ namespace Dynamics
                 return;
             }
 
-            VoxelBodyForceCommandStream forces = world != null ? world.BodyForceCommands : null;
+            VoxelBodyForceCommandStream forces = world != null
+                ? CaelixPhysicsWorld.instance.BodyForceCommands
+                : null;
             if (forces == null)
             {
                 motorEvents.Clear();
@@ -571,8 +573,7 @@ namespace Dynamics
             return world != null
                    && world.entities.TryGetValue(entityId, out VoxelEntity e)
                    && !e.IsStatic
-                   && world.bodies != null
-                   && world.bodies.TryGetValue(entityId, out VoxelBody body)
+                   && CaelixPhysicsWorld.instance.Bodies.TryGetValue(entityId, out VoxelBody body)
                    && body != null
                    && body.enabled;
         }

@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6ae13139a64980e43843121a61fad6b5, type: 3}
-  m_Name: VoxelisXRendererFeature
-  m_EditorClassIdentifier: 
+  m_Name: CaelixRendererFeature
+  m_EditorClassIdentifier: Caelix::CaelixRendererFeature
   m_Active: 1
   tracer: {fileID: 4807578003741378534, guid: bff544cbe0384a8409d64cfca7bef279, type: 3}
   indirectPipelineShader: {fileID: 4800000, guid: 96cc1c6f5c8a4f8a98fd70a9d7d3ad4e, type: 3}
@@ -72,8 +72,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8168f21fd9087e34baa03f1bf0e141e7, type: 3}
-  m_Name: VoxelisXBudgetRendererFeature
-  m_EditorClassIdentifier: voxelis.voxelisx::VoxelisXBudgetRendererFeature
+  m_Name: CaelixBudgetRendererFeature
+  m_EditorClassIdentifier: Caelix::CaelixBudgetRendererFeature
   m_Active: 0
   tracer: {fileID: 4807578003741378534, guid: 55d674198709c7a42904c5ab6c830c59, type: 3}
   budgetShadeShader: {fileID: 4800000, guid: 45eadce9c9914824caf5b6ae9b3501d3, type: 3}
@@ -125,7 +125,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de640fe3d0db1804a85f9fc8f5cadab6, type: 3}
   m_Name: PC_Renderer
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalRendererData
   debugShaders:
     debugReplacementPS: {fileID: 4800000, guid: cf852408f2e174538bcd9b7fda1c5ae7, type: 3}
     hdrDebugViewPS: {fileID: 4800000, guid: 573620ae32aec764abd4d728906d2587, type: 3}
@@ -185,7 +185,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c1c34126d0c3824cb7e942eb35d4fa6, type: 3}
   m_Name: PhysicallyBasedSkyURP
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PBSkyURP::PhysicallyBasedSkyURP
   m_Active: 1
   m_Shader: {fileID: 4800000, guid: cba92fa286f80234db50615beb33eab2, type: 3}
   m_LutShader: {fileID: 4800000, guid: b2d9c6e519415af43a8d8e54c3ca5a4d, type: 3}
@@ -229,7 +229,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: af24e90db4bf58443aff8888b8b7e207, type: 3}
   m_Name: VolumetricCloudsURP
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: VolumetricCloudsURP::VolumetricCloudsURP
   m_Active: 0
   material: {fileID: 2100000, guid: 3748131af20412e478461c6445c73923, type: 2}
   renderingDebugger: 0

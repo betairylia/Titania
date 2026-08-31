@@ -3,9 +3,9 @@ using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
-using Voxelis;
-using Voxelis.Tick;
-using VoxelisX;
+using Caelix;
+using Caelix.Tick;
+using Caelix;
 
 namespace Dynamics
 {
@@ -89,7 +89,7 @@ namespace Dynamics
     [BurstCompile]
     public struct PlantWorldJob : IJobParallelForDefer
     {
-        public NativeArray<VoxelisXWorld.BrickInfo> brickInfos;
+        public NativeArray<CaelixWorld.BrickInfo> brickInfos;
 
         public ushort grassId;
         public ushort flowerId;
@@ -103,7 +103,7 @@ namespace Dynamics
 
         public void Execute(int index)
         {
-            VoxelisXWorld.BrickInfo brickInfo = brickInfos[index];
+            CaelixWorld.BrickInfo brickInfo = brickInfos[index];
             SectorHandle workingSector = brickInfo.Sector;
             var reader = new SectorNeighborhoodReaderHelper(brickInfo.Sector, brickInfo.Neighbors);
 
@@ -151,7 +151,7 @@ namespace Dynamics
             }
         }
 
-        private void UpdateAir(int3 p, VoxelisXWorld.BrickInfo brickInfo, ref SectorNeighborhoodReaderHelper reader, SectorHandle working)
+        private void UpdateAir(int3 p, CaelixWorld.BrickInfo brickInfo, ref SectorNeighborhoodReaderHelper reader, SectorHandle working)
         {
             // Rule 3: grow one voxel of grass where a growing lower grass with spare potential is aimed.
             // Grass growth takes precedence over flowering for a contested air cell.
@@ -289,7 +289,7 @@ namespace Dynamics
     /// <see cref="TitaniaCore"/> after <see cref="WireWorld"/>; it chains (returns true) so the two
     /// automata never write the same sector snapshots concurrently.
     /// </summary>
-    public class PlantWorld : ITickHook<VoxelisXWorld.AutomataStageInputs>
+    public class PlantWorld : ITickHook<CaelixWorld.AutomataStageInputs>
     {
         private readonly ushort grassId;
         private readonly ushort flowerId;
@@ -306,7 +306,7 @@ namespace Dynamics
             tickSeed = 0x1234567u;
         }
 
-        public bool Execute(VoxelisXWorld.AutomataStageInputs inputs, JobHandle stageStart, JobHandle chained,
+        public bool Execute(CaelixWorld.AutomataStageInputs inputs, JobHandle stageStart, JobHandle chained,
             out JobHandle handle)
         {
             // Advance the per-tick seed (LCG step) so randomised growth varies from tick to tick while

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
-using Voxelis;
-using Voxelis.Utils;
+using Caelix;
+using Caelix.Utils;
 using Vector3 = UnityEngine.Vector3;
 
 [RequireComponent(typeof(VoxelEntity))]

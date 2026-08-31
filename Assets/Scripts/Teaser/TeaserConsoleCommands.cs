@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using Titania.Interaction;
 using UnityEngine;
-using Voxelis;
+using Caelix;
 
 namespace Titania.Teaser
 {
@@ -66,10 +66,10 @@ namespace Titania.Teaser
 
         private static void ListEntities(string filter)
         {
-            VoxelisXWorld world = World;
+            CaelixWorld world = World;
             if (world == null)
             {
-                DevConsole.PrintError("No VoxelisXWorld in the scene.");
+                DevConsole.PrintError("No CaelixWorld in the scene.");
                 return;
             }
 
@@ -258,7 +258,7 @@ namespace Titania.Teaser
         // ------------------------------------------------------------------ Shared
 
         // Resolved at execution time, not registration: the world may not exist yet.
-        private static VoxelisXWorld World => UnityEngine.Object.FindFirstObjectByType<VoxelisXWorld>();
+        private static CaelixWorld World => UnityEngine.Object.FindFirstObjectByType<CaelixWorld>();
 
         /// <summary>Parses "x,y,z" (commas or spaces) as a local voxel coordinate.</summary>
         private static bool TryParseVoxel(string text, out Vector3Int voxel)

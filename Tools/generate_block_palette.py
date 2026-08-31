@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Render a palette PNG from Assets/VoxelisX/BlockDefinitions.csv.
+"""Render a palette PNG from Assets/Caelix/BlockDefinitions.csv.
 
 Rules (fixed by design, see --help for the knobs):
   * one square per CSV row that HAS an albedo colour; rows with all three
@@ -31,7 +31,7 @@ except ImportError:
     sys.exit("Pillow is required:  python -m pip install Pillow")
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_CSV = os.path.join(REPO_ROOT, "Assets", "VoxelisX", "BlockDefinitions.csv")
+DEFAULT_CSV = os.path.join(REPO_ROOT, "Assets", "Caelix", "BlockDefinitions.csv")
 DEFAULT_OUT = os.path.join(REPO_ROOT, "Tools", "BlockPalette.png")
 
 ALBEDO_COLUMNS = ("albedoR", "albedoG", "albedoB")

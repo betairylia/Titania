@@ -8,7 +8,7 @@ thrown away when Play Mode ends. The clips here carry only strings, and strings 
 `TimelineAsset` — a project asset that survives. That is what makes it safe to author, retime and
 re-aim the whole teaser while the game runs.
 
-It also solves a second problem: the ball and the contraption are spawned at runtime by a `.vxw`
+It also solves a second problem: the ball and the contraption are spawned at runtime by a `.cxw`
 load, so at author time there is no object to bind to. They are named by **persistent GUID**, which
 is round-tripped through the save file.
 
@@ -127,7 +127,7 @@ what this switches off; the video would run at the wrong speed. Pick one method.
 
 ### Frame rate — the one number that matters
 
-`VoxelisXWorld.Update` runs **exactly one tick per rendered frame**, with a fixed
+`CaelixWorld.Update` runs **exactly one tick per rendered frame**, with a fixed
 `dt = 1 / targetTPS`. The simulation therefore runs at the frame rate, not at real time.
 `TitaniaCore` caps the editor at 60 fps, and `targetTPS` defaults to 100, so what you author is
 already 0.6× real time.
@@ -140,7 +140,7 @@ gives real-time-correct physics that will not match your blocking.
 
 - Windows Standalone is already locked to D3D12, so DXR works. Check the first build on screen
   anyway, in case shader stripping drops the ray tracing shaders.
-- Copy the `.vxw` save into `<exeDir>/saves/`.
+- Copy the `.cxw` save into `<exeDir>/saves/`.
 - Use a Release build for speed; make one Development Build first to read the logs.
 - After a hard camera cut the temporal denoiser has no history. Hold a few frames, or blend.
 - The frame dump has no usable audio. Add music in the edit.
