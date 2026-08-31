@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.jiaozi158.unity-physically-based-sky-urp": "file:../../VoxelisX-family/com.jiaozi158.unity-physically-based-sky-urp",
+    "com.jiaozi158.unity-physically-based-sky-urp": "file:../../Caelix-family/com.jiaozi158.unity-physically-based-sky-urp",
     "com.sandrofigo.voxreader": "5.0.0",
     "com.unity.ai.navigation": "2.0.14",
     "com.unity.cinemachine": "3.1.7",
