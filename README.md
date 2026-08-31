@@ -1,4 +1,4 @@
-# Titania (Prototype)
+# Titania (Prologue)
 
 **Titania** is an in-development open-world voxel exploration game.
 
