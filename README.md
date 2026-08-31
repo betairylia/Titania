@@ -22,7 +22,8 @@ workspace/
 │   ├── Caelix/
 │   ├── Caelix-Core/
 │   ├── Caelix-physics/
-└── └── com.jiaozi158.unity-physically-based-sky-urp/  # <-- This does not belongs to Caelix; Only used for sky rendering
+└── └── com.jiaozi158.unity-physically-based-sky-urp/  # <-- This does not belongs to Caelix;
+                                                             Only used for sky rendering
 ```
 
 ### 2. Configure Package References
