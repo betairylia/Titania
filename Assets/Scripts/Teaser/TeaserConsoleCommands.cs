@@ -66,10 +66,10 @@ namespace Titania.Teaser
 
         private static void ListEntities(string filter)
         {
-            CaelixWorld world = World;
+            CaelixHost world = World;
             if (world == null)
             {
-                DevConsole.PrintError("No CaelixWorld in the scene.");
+                DevConsole.PrintError("No CaelixHost in the scene.");
                 return;
             }
 
@@ -258,7 +258,7 @@ namespace Titania.Teaser
         // ------------------------------------------------------------------ Shared
 
         // Resolved at execution time, not registration: the world may not exist yet.
-        private static CaelixWorld World => UnityEngine.Object.FindFirstObjectByType<CaelixWorld>();
+        private static CaelixHost World => UnityEngine.Object.FindFirstObjectByType<CaelixHost>();
 
         /// <summary>Parses "x,y,z" (commas or spaces) as a local voxel coordinate.</summary>
         private static bool TryParseVoxel(string text, out Vector3Int voxel)

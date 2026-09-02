@@ -11,6 +11,7 @@
   <Project Path="Caelix.Core.csproj" />
   <Project Path="Caelix.Physics.Tests.csproj" />
   <Project Path="Unity.Numerics.Linear.Sparse.csproj" />
+  <Project Path="Caelix.Simulation.csproj" />
   <Project Path="Caelix.Editor.csproj" />
   <Project Path="Caelix.Tests.csproj" />
   <Project Path="VolumetricCloudsURP.csproj" />

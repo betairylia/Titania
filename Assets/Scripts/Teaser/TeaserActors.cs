@@ -83,7 +83,7 @@ namespace Titania.Teaser
                 return true;
             }
 
-            CaelixWorld world = UnityEngine.Object.FindFirstObjectByType<CaelixWorld>();
+            CaelixHost world = UnityEngine.Object.FindFirstObjectByType<CaelixHost>();
             if (world == null)
             {
                 return false;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Titania;
 using Unity.Collections;
@@ -12,7 +12,9 @@ namespace Dynamics
 {
     public class TitaniaCore : MonoBehaviour
     {
+        private CaelixHost host;
         private CaelixWorld world;
+        private ChimeAudioSystem chimeAudio;
         // private CaelixRenderer renderer;
         // private VoxelMeshRendererComponent meshingRenderer;
         // private VoxelRayCast rayCaster;
@@ -54,21 +56,33 @@ namespace Dynamics
 
         void Start()
         {
-            world = (CaelixWorld)(CaelixWorld.instance);
+            host = CaelixHost.Any;
+            if (host == null)
+            {
+                Debug.LogError("TitaniaCore: no CaelixHost in the scene.", this);
+                return;
+            }
+
+            host.EnsureInitialized();
+            world = host.World;
             // renderer = FindFirstObjectByType<CaelixRenderer>();
             // meshingRenderer = FindFirstObjectByType<VoxelMeshRendererComponent>();
             // rayCaster = FindFirstObjectByType<VoxelRayCast>();
 
             Application.targetFrameRate = 60;
 
-            wireWorld = new WireWorld(world, motorImpulse, chimeBaseFrequency, chimeInstrument);
-            world.automataStage.RegisterHook(wireWorld);
+            // Chimes are server events; the audio system is client-side and listens for them.
+            chimeAudio = new ChimeAudioSystem(chimeBaseFrequency, chimeInstrument);
+            host.Client.RegisterEvent<ChimeNoteEvent>((worldId, note) => chimeAudio.Play(note.Meta, note.WorldPosition));
+
+            wireWorld = new WireWorld(world, motorImpulse);
+            world.AutomataStage.RegisterHook(wireWorld);
 
             // plantWorld = new PlantWorld(Blocks.GRASS.id, Blocks.FLOWER.id, flowerProbability);
-            // world.automataStage.RegisterHook(plantWorld);
+            // world.AutomataStage.RegisterHook(plantWorld);
 
             // fernWorld = new FernWorld(Blocks.PLANT.id, Blocks.FLOWER.id, fernLeafletChance, fernFrondDensity);
-            // world.automataStage.RegisterHook(fernWorld);
+            // world.AutomataStage.RegisterHook(fernWorld);
         }
 
         // TODO: FIXME: Implement proper input handling and change ticking to FixedUpdate
@@ -80,8 +94,8 @@ namespace Dynamics
             {
                 wireWorld.MotorImpulse = motorImpulse;
                 wireWorld.DebugMotor = debugMotor;
-                wireWorld.SetChimeInstrument(chimeBaseFrequency, chimeInstrument);
-                wireWorld.UpdateAudio();
+                chimeAudio?.SetInstrument(chimeBaseFrequency, chimeInstrument);
+                chimeAudio?.Update();
             }
 
             if (plantWorld != null)

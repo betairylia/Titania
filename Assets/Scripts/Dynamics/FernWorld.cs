@@ -4,6 +4,7 @@ using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
 using Caelix;
+using Caelix.Simulation;
 using Caelix.Tick;
 using Caelix;
 
@@ -120,7 +121,7 @@ namespace Dynamics
     [BurstCompile]
     public struct FernWorldJob : IJobParallelForDefer
     {
-        public NativeArray<CaelixWorld.BrickInfo> brickInfos;
+        public NativeArray<BrickInfo> brickInfos;
 
         public ushort plantId;
         public ushort flowerId;
@@ -133,7 +134,7 @@ namespace Dynamics
 
         public void Execute(int index)
         {
-            CaelixWorld.BrickInfo brickInfo = brickInfos[index];
+            BrickInfo brickInfo = brickInfos[index];
             SectorHandle workingSector = brickInfo.Sector;
             var reader = new SectorNeighborhoodReaderHelper(brickInfo.Sector, brickInfo.Neighbors);
 

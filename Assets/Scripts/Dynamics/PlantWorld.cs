@@ -4,6 +4,7 @@ using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
 using Caelix;
+using Caelix.Simulation;
 using Caelix.Tick;
 using Caelix;
 
@@ -89,7 +90,7 @@ namespace Dynamics
     [BurstCompile]
     public struct PlantWorldJob : IJobParallelForDefer
     {
-        public NativeArray<CaelixWorld.BrickInfo> brickInfos;
+        public NativeArray<BrickInfo> brickInfos;
 
         public ushort grassId;
         public ushort flowerId;
@@ -103,7 +104,7 @@ namespace Dynamics
 
         public void Execute(int index)
         {
-            CaelixWorld.BrickInfo brickInfo = brickInfos[index];
+            BrickInfo brickInfo = brickInfos[index];
             SectorHandle workingSector = brickInfo.Sector;
             var reader = new SectorNeighborhoodReaderHelper(brickInfo.Sector, brickInfo.Neighbors);
 
@@ -151,7 +152,7 @@ namespace Dynamics
             }
         }
 
-        private void UpdateAir(int3 p, CaelixWorld.BrickInfo brickInfo, ref SectorNeighborhoodReaderHelper reader, SectorHandle working)
+        private void UpdateAir(int3 p, BrickInfo brickInfo, ref SectorNeighborhoodReaderHelper reader, SectorHandle working)
         {
             // Rule 3: grow one voxel of grass where a growing lower grass with spare potential is aimed.
             // Grass growth takes precedence over flowering for a contested air cell.

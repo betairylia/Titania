@@ -177,7 +177,7 @@ namespace Dynamics
     [BurstCompile]
     public struct WireWorldJob : IJobParallelForDefer
     {
-        public NativeArray<CaelixWorld.BrickInfo> brickInfos;
+        public NativeArray<BrickInfo> brickInfos;
         [ReadOnly] public AutomataReadContext ctx;
 
         /// <summary>Motor thrusts produced this tick; drained next tick into the force command stream.</summary>
@@ -187,7 +187,7 @@ namespace Dynamics
 
         public void Execute(int index)
         {
-            CaelixWorld.BrickInfo brickInfo = brickInfos[index];
+            BrickInfo brickInfo = brickInfos[index];
             SectorHandle workingSector = brickInfo.Sector;
 
             VoxelNeighborhoodReader reader = ctx.CreateReader(brickInfo);
@@ -221,7 +221,7 @@ namespace Dynamics
             }
         }
 
-        private void EmitMotorThrust(CaelixWorld.BrickInfo brickInfo, int3 sectorLocalVoxel, int3 dirLocal)
+        private void EmitMotorThrust(BrickInfo brickInfo, int3 sectorLocalVoxel, int3 dirLocal)
         {
             int3 entityLocalVoxel = brickInfo.SectorPos * Sector.SECTOR_SIZE_IN_BLOCKS + sectorLocalVoxel;
             float3 worldPos = math.transform(brickInfo.LocalToWorld, entityLocalVoxel + new float3(0.5f));
@@ -245,7 +245,7 @@ namespace Dynamics
         private ushort NextState(
             ushort currentId,
             int3 blockPos,
-            CaelixWorld.BrickInfo brickInfo,
+            BrickInfo brickInfo,
             ref VoxelNeighborhoodReader reader,
             ref SectorNeighborhoodReaderHelper localReader,
             out bool motorFired,
@@ -399,7 +399,7 @@ namespace Dynamics
         }
 
         private short ReadMeta(
-            CaelixWorld.BrickInfo brickInfo,
+            BrickInfo brickInfo,
             int3 sectorLocalVoxel,
             ref SectorNeighborhoodReaderHelper localReader,
             out float3 worldPosition)
@@ -456,7 +456,6 @@ namespace Dynamics
     public class WireWorld : ITickHook<CaelixWorld.AutomataStageInputs>, IDisposable
     {
         private readonly CaelixWorld world;
-        private readonly ChimeAudioSystem chimeAudio;
         private NativeQueue<MotorEvent> motorEvents;
         private NativeQueue<ChimeNoteEvent> noteEvents;
 
@@ -468,15 +467,12 @@ namespace Dynamics
 
         public WireWorld(
             CaelixWorld world,
-            float motorImpulse,
-            float chimeBaseFrequency,
-            FmInstrumentSettings chimeInstrument)
+            float motorImpulse)
         {
             this.world = world;
             MotorImpulse = motorImpulse;
             motorEvents = new NativeQueue<MotorEvent>(Allocator.Persistent);
             noteEvents = new NativeQueue<ChimeNoteEvent>(Allocator.Persistent);
-            chimeAudio = new ChimeAudioSystem(chimeBaseFrequency, chimeInstrument);
             ValidateWireEncoding();
         }
 
@@ -503,22 +499,12 @@ namespace Dynamics
             return true;
         }
 
-        /// <summary>Consumes completed Burst waveforms and starts their 3D voices on the main thread.</summary>
-        public void UpdateAudio()
-        {
-            chimeAudio.Update();
-        }
-
-        public void SetChimeInstrument(float baseFrequency, FmInstrumentSettings instrument)
-        {
-            chimeAudio.SetInstrument(baseFrequency, instrument);
-        }
 
         private void DrainNoteEvents()
         {
             while (noteEvents.TryDequeue(out ChimeNoteEvent note))
             {
-                chimeAudio.Play(note.Meta, note.WorldPosition);
+                world.EmitEvent(note); // played by the client's chime audio system
             }
         }
 
@@ -529,9 +515,7 @@ namespace Dynamics
                 return;
             }
 
-            VoxelBodyForceCommandStream forces = world != null
-                ? CaelixPhysicsWorld.instance.BodyForceCommands
-                : null;
+            VoxelBodyForceCommandStream forces = world != null ? world.Forces : null;
             if (forces == null)
             {
                 motorEvents.Clear();
@@ -571,11 +555,9 @@ namespace Dynamics
         private bool HasDynamicBody(Guid128 entityId)
         {
             return world != null
-                   && world.entities.TryGetValue(entityId, out VoxelEntity e)
-                   && !e.IsStatic
-                   && CaelixPhysicsWorld.instance.Bodies.TryGetValue(entityId, out VoxelBody body)
-                   && body != null
-                   && body.enabled;
+                   && world.TryGetEntity(entityId, out VoxelEntityData e)
+                   && !e.isStatic
+                   && world.HasBody(entityId);
         }
 
         /// <summary>
@@ -637,8 +619,6 @@ namespace Dynamics
             {
                 noteEvents.Dispose();
             }
-
-            chimeAudio.Dispose();
         }
     }
 }
