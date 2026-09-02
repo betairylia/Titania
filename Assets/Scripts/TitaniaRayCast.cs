@@ -209,18 +209,7 @@ namespace Titania.Interaction
                 return;
             }
 
-            UpdateDragVisual();
-        }
-
-        // The drag force is a per-tick acceleration command. Sending it per render frame would
-        // apply it more than once in ticks that span two frames, so it goes out on the fixed step,
-        // which is the server's tick clock.
-        private void FixedUpdate()
-        {
-            if (draggedBody != null)
-            {
-                ApplyDragForce();
-            }
+            SendDragTarget();
         }
 
         // The base class raycasts in LateUpdate; the preview must be rebuilt from that same frame's
@@ -633,7 +622,7 @@ namespace Titania.Interaction
 
             dragSpringVisual ??= new DragSpringVisual(transform);
             dragSpringVisual.Show();
-            ApplyDragForce();
+            SendDragTarget();
 
             message = $"Dragging {entity.name}";
             return true;
@@ -694,11 +683,17 @@ namespace Titania.Interaction
 
             dragSpringVisual ??= new DragSpringVisual(transform);
             dragSpringVisual.Show();
-            ApplyDragForce();
+            SendDragTarget();
             Announce("Moving");
         }
 
-        private void ApplyDragForce()
+        /// <summary>
+        /// Refreshes the held drag with the current target point. The server owns the spring: it
+        /// computes the force every tick from the body's own pose and velocity, so this only has
+        /// to say where the anchor should go. Sent every frame while dragging, which also keeps the
+        /// drag alive across the server's timeout.
+        /// </summary>
+        private void SendDragTarget()
         {
             if (draggedBody == null || draggedEntity == null)
             {
@@ -708,33 +703,8 @@ namespace Titania.Interaction
 
             Vector3 targetAnchorWorld = CurrentDragTargetWorld();
             Vector3 currentAnchorWorld = draggedEntity.transform.TransformPoint(dragAnchorLocal);
-            Vector3 anchorVelocity = GetPointVelocity(draggedBody, draggedEntity, currentAnchorWorld);
-            Vector3 acceleration =
-                (targetAnchorWorld - currentAnchorWorld) * dragSpring -
-                anchorVelocity * dragDamping;
-
-            if (maximumDragAcceleration > 0.0f)
-            {
-                acceleration = Vector3.ClampMagnitude(acceleration, maximumDragAcceleration);
-            }
-
-            draggedBody.AddForceAtPosition(
-                acceleration,
-                currentAnchorWorld,
-                VoxelBodyForceMode.Acceleration);
-        }
-
-        private void UpdateDragVisual()
-        {
-            if (draggedBody == null || draggedEntity == null)
-            {
-                return;
-            }
-
-            dragSpringVisual?.Update(
-                draggedEntity.transform.TransformPoint(dragAnchorLocal),
-                CurrentDragTargetWorld(),
-                mainCamera);
+            dragSpringVisual?.Update(currentAnchorWorld, targetAnchorWorld, mainCamera);
+            draggedBody.SetDrag(dragAnchorLocal, targetAnchorWorld, dragSpring, dragDamping, maximumDragAcceleration);
         }
 
         private void EndDrag(bool announce = false)
@@ -743,6 +713,7 @@ namespace Titania.Interaction
 
             if (draggedBody != null)
             {
+                draggedBody.ReleaseDrag();
                 if (draggedBodyWasStatic)
                 {
                     StopBodyMotion(draggedBody);
@@ -812,31 +783,6 @@ namespace Titania.Interaction
                 data.massProperties.centerOfMass.x,
                 data.massProperties.centerOfMass.y,
                 data.massProperties.centerOfMass.z));
-        }
-
-        private static Vector3 GetPointVelocity(
-            VoxelBody body,
-            VoxelEntity entity,
-            Vector3 pointWorld)
-        {
-            VoxelBodyData data = body.GetDataCopy();
-            Vector3 linearVelocity = new Vector3(
-                data.motionVelocity.LinearVelocity.x,
-                data.motionVelocity.LinearVelocity.y,
-                data.motionVelocity.LinearVelocity.z);
-            Vector3 angularVelocityLocal = new Vector3(
-                data.motionVelocity.AngularVelocity.x,
-                data.motionVelocity.AngularVelocity.y,
-                data.motionVelocity.AngularVelocity.z);
-            Vector3 angularVelocityWorld = entity.transform.rotation * angularVelocityLocal;
-            Vector3 centerOfMassWorld = entity.transform.TransformPoint(new Vector3(
-                data.massProperties.centerOfMass.x,
-                data.massProperties.centerOfMass.y,
-                data.massProperties.centerOfMass.z));
-
-            return linearVelocity + Vector3.Cross(
-                angularVelocityWorld,
-                pointWorld - centerOfMassWorld);
         }
 
         private static void StopBodyMotion(VoxelBody body)
