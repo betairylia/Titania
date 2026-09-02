@@ -69,7 +69,6 @@ namespace Dynamics
             // meshingRenderer = FindFirstObjectByType<VoxelMeshRendererComponent>();
             // rayCaster = FindFirstObjectByType<VoxelRayCast>();
 
-            Application.targetFrameRate = 60;
 
             // Chimes are server events; the audio system is client-side and listens for them.
             chimeAudio = new ChimeAudioSystem(chimeBaseFrequency, chimeInstrument);
