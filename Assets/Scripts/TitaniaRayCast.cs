@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Dynamics;
 using Titania;
@@ -209,7 +209,18 @@ namespace Titania.Interaction
                 return;
             }
 
-            ApplyDragForce();
+            UpdateDragVisual();
+        }
+
+        // The drag force is a per-tick acceleration command. Sending it per render frame would
+        // apply it more than once in ticks that span two frames, so it goes out on the fixed step,
+        // which is the server's tick clock.
+        private void FixedUpdate()
+        {
+            if (draggedBody != null)
+            {
+                ApplyDragForce();
+            }
         }
 
         // The base class raycasts in LateUpdate; the preview must be rebuilt from that same frame's
@@ -697,7 +708,6 @@ namespace Titania.Interaction
 
             Vector3 targetAnchorWorld = CurrentDragTargetWorld();
             Vector3 currentAnchorWorld = draggedEntity.transform.TransformPoint(dragAnchorLocal);
-            dragSpringVisual?.Update(currentAnchorWorld, targetAnchorWorld, mainCamera);
             Vector3 anchorVelocity = GetPointVelocity(draggedBody, draggedEntity, currentAnchorWorld);
             Vector3 acceleration =
                 (targetAnchorWorld - currentAnchorWorld) * dragSpring -
@@ -712,6 +722,19 @@ namespace Titania.Interaction
                 acceleration,
                 currentAnchorWorld,
                 VoxelBodyForceMode.Acceleration);
+        }
+
+        private void UpdateDragVisual()
+        {
+            if (draggedBody == null || draggedEntity == null)
+            {
+                return;
+            }
+
+            dragSpringVisual?.Update(
+                draggedEntity.transform.TransformPoint(dragAnchorLocal),
+                CurrentDragTargetWorld(),
+                mainCamera);
         }
 
         private void EndDrag(bool announce = false)
