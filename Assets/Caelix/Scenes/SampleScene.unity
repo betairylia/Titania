@@ -253,7 +253,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &119567565
 MonoBehaviour:
@@ -268,9 +267,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1 &174666785
 GameObject:
   m_ObjectHideFlags: 0
@@ -318,7 +322,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &174666788
 MonoBehaviour:
@@ -363,9 +366,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1 &222511518
 GameObject:
   m_ObjectHideFlags: 0
@@ -753,7 +761,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &353108814
 MonoBehaviour:
@@ -768,9 +775,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1001 &373604713
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1102,11 +1114,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d09795f2121446ab62c72aa507e60a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.Simulation.TemporaryCharacterCollider
-  player: {fileID: 1413039596}
-  thresholdDistance: 8
-  playerBounds:
-    m_Position: {x: -3, y: -3, z: -3}
-    m_Size: {x: 6, y: 6, z: 6}
 --- !u!114 &418377512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1148,9 +1155,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!114 &418377516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1282,7 +1294,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &640496243
 MonoBehaviour:
@@ -1297,9 +1308,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 0
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1 &677507416
 GameObject:
   m_ObjectHideFlags: 0
@@ -1377,7 +1393,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &681851934
 MonoBehaviour:
@@ -1392,9 +1407,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Titania.SuperflatWorld
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
   numSectors: {x: 6, y: 1, z: 6}
   height: 1
   blockId: 32768
@@ -1691,7 +1711,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &796669356
 MonoBehaviour:
@@ -1736,9 +1755,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1835,7 +1859,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &855064308
 MonoBehaviour:
@@ -1880,9 +1903,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1 &904656432
 GameObject:
   m_ObjectHideFlags: 0
@@ -1930,7 +1958,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &904656435
 MonoBehaviour:
@@ -1975,9 +2002,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1 &912271788
 GameObject:
   m_ObjectHideFlags: 0
@@ -2206,7 +2238,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1017118450
 MonoBehaviour:
@@ -2221,9 +2252,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1 &1096133959
 GameObject:
   m_ObjectHideFlags: 0
@@ -2269,9 +2305,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix::Caelix.TestWorld
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
   numSectors:
     x: 8
     y: 8
@@ -2304,11 +2345,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d09795f2121446ab62c72aa507e60a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.Simulation.TemporaryCharacterCollider
-  player: {fileID: 1413039596}
-  thresholdDistance: 5
-  playerBounds:
-    m_Position: {x: -2, y: -2, z: -2}
-    m_Size: {x: 5, y: 5, z: 5}
 --- !u!1 &1129501729
 GameObject:
   m_ObjectHideFlags: 0
@@ -2367,9 +2403,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1 &1161193841
 GameObject:
   m_ObjectHideFlags: 0
@@ -2416,7 +2457,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1161193844
 MonoBehaviour:
@@ -2446,9 +2486,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!4 &1161193846
 Transform:
   m_ObjectHideFlags: 0
@@ -2718,9 +2763,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!114 &1262035203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2733,7 +2783,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1262035204
 MonoBehaviour:
@@ -2820,7 +2869,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1317126680
 MonoBehaviour:
@@ -2835,9 +2883,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 1
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!114 &1317126681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3025,7 +3078,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1318984028
 MonoBehaviour:
@@ -3070,9 +3122,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1 &1323362751
 GameObject:
   m_ObjectHideFlags: 0
@@ -3121,8 +3178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21d979c72cc16984587e02446140a1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix::CaelixRenderer
-  world: {fileID: 1323362755}
-  test: {fileID: 0}
+  host: {fileID: 1323362755}
   brickMat: {fileID: 2100000, guid: f5f7eddbc97938f47aa80c5e85b42965, type: 2}
   instanceCount: 1024
   numAABB: 0
@@ -3146,12 +3202,10 @@ MonoBehaviour:
   rayTracedRenderer: {fileID: 1323362753}
   meshingRenderer: {fileID: 1323362756}
   targetTPS: 60
-  slowmo: 5
   doAlienPropagation: 1
   alienMotionDirtyMask: 0
   alienIncludeMovingBricks: 0
   freeze: 0
-  isFirst: 1
   autoLoadOnStart: 0
   saveLoadPath: 
 --- !u!114 &1323362756
@@ -3166,6 +3220,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2399a0de5d4d45149496e2083b3f181, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix::Caelix.Rendering.Meshing.VoxelMeshRendererComponent
+  host: {fileID: 0}
   chunkSize: 32
   material: {fileID: 2100000, guid: f1d0eaa48aa684e359fccb40c8db214a, type: 2}
   trackedEntityCount: 0
@@ -3189,7 +3244,6 @@ MonoBehaviour:
   orbitToggleKey: 111
   rayTracingRenderer: {fileID: 1323362753}
   meshRendererComponent: {fileID: 1323362756}
-  physicsWorld: {fileID: 0}
   voxelWorld: {fileID: 0}
   showSectorBorders: 0
   showBrickBorders: 0
@@ -3209,12 +3263,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ff74003d9f2400485d992eb64b0d6f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.Simulation.CaelixPhysicsWorld
-  enableContactDebugLogging: 0
-  contactDebugSpikeSpeedDelta: 1
-  contactDebugForceFrames: 0
-  enableContactProfiling: 1
-  contactProfilingLogInterval: 60
-  contactProfilingAverage: 1
   gravity: {x: 0, y: -9.81, z: 0}
   linearAirFriction: 0.05
   angularAirFriction: 0.05
@@ -3237,6 +3285,11 @@ MonoBehaviour:
   multiThreaded: 1
   brickOverlapSerialThreshold: 2048
   verboseLogging: 0
+  enableContactDebugLogging: 0
+  contactDebugSpikeSpeedDelta: 1
+  enableContactProfiling: 1
+  contactProfilingLogInterval: 60
+  contactProfilingAverage: 1
 --- !u!1 &1335252741
 GameObject:
   m_ObjectHideFlags: 0
@@ -3284,7 +3337,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1335252744
 MonoBehaviour:
@@ -3329,9 +3381,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1 &1413039592
 GameObject:
   m_ObjectHideFlags: 0
@@ -3381,9 +3438,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!4 &1413039596
 Transform:
   m_ObjectHideFlags: 0
@@ -3450,11 +3512,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3eed0560b024e63b6d84654a62e2a54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimplePlayer
-  playerSpeed: 1.7
-  jumpHeight: 0.4
-  cameraTransform: {fileID: 780538860}
-  hand: {x: 1, y: 1, z: 0}
-  raycast: {fileID: 0}
 --- !u!1 &1417524158
 GameObject:
   m_ObjectHideFlags: 0
@@ -3506,9 +3563,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!4 &1417524162
 Transform:
   m_ObjectHideFlags: 0
@@ -3536,7 +3598,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1417524164
 MonoBehaviour:
@@ -3690,7 +3751,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1481054658
 MonoBehaviour:
@@ -3735,9 +3795,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1 &1513280953
 GameObject:
   m_ObjectHideFlags: 0
@@ -3987,9 +4052,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!4 &1638671887
 Transform:
   m_ObjectHideFlags: 0
@@ -4017,7 +4087,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d1be922bcf0432a8737676df5f59602, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.Simulation.UnityPhysicsCollider
-  lifeMax: 1
 --- !u!1 &1664823311
 GameObject:
   m_ObjectHideFlags: 0
@@ -4064,7 +4133,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1664823315
 MonoBehaviour:
@@ -4079,9 +4147,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!114 &1664823316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4165,9 +4238,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 0
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!4 &1693632875
 Transform:
   m_ObjectHideFlags: 0
@@ -4195,7 +4273,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!114 &1693632877
 MonoBehaviour:
@@ -4346,7 +4423,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1937355309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4360,9 +4437,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Titania.HorizonShowcaseWorld
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 1
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
   sizeInSectors: {x: 32, y: 8, z: 32}
   seed: 42
   generateOnStart: 1
@@ -4411,7 +4493,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!1 &1983184928
 GameObject:
@@ -4502,9 +4583,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Titania.SimpleWorld
   isStatic: 1
-  _shouldResetMotionVectors: 0
   isProtected: 1
   excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
   numSectors: {x: 16, y: 2, z: 16}
 --- !u!114 &2093278294
 MonoBehaviour:
@@ -4531,11 +4617,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d09795f2121446ab62c72aa507e60a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.Simulation.TemporaryCharacterCollider
-  player: {fileID: 1413039596}
-  thresholdDistance: 8
-  playerBounds:
-    m_Position: {x: -3, y: -3, z: -3}
-    m_Size: {x: 6, y: 6, z: 6}
 --- !u!114 &2093278297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4548,7 +4629,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
-  physicsEnabled: 0
   _accuratePhysics: 1
 --- !u!1 &2123379487
 GameObject:

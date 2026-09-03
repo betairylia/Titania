@@ -2,6 +2,9 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../VoxelisX-family/VoxelisX" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Caelix-family/Caelix" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Caelix-family/Caelix-Core" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Caelix-family/Caelix-physics" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Caelix-family/com.jiaozi158.unity-physically-based-sky-urp" vcs="Git" />
   </component>
 </project>
