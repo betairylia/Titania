@@ -32,20 +32,24 @@ MonoBehaviour:
       radius: 7
       distanceSigma: 18
     aTrous:
-      iterations: 5
+      iterations: 6
       useFaceHash: 0
       jitterTaps: 1
       normalPower: 64
-      depthSigma: 1
-      relativeDepthSigma: 0.0005
+      depthTolerance: 0.2
+      relativeDepthTolerance: 0.005
       radianceSigma: 4
   resolveDeltaCheckerboard: 1
+  colorResolve:
+    enabled: 1
+    blend: 0.1
+    clipScale: 1.25
   enableTemporalRadiance: 1
   temporalRadianceCurrentFrameMinWeight: 0
   temporalRadianceDepthRejection: 1
-  temporalRadianceDepthTolerance: 0.05
-  temporalRadianceRelativeDepthTolerance: 0.02
-  temporalRadianceNormalRejection: 0
+  temporalRadianceDepthTolerance: 0.1
+  temporalRadianceRelativeDepthTolerance: 0.005
+  temporalRadianceNormalRejection: 1
   temporalRadianceNormalThreshold: 0.85
   temporalRadianceBilinearHistory: 1
   debugView: 0
@@ -101,15 +105,15 @@ MonoBehaviour:
     useFaceHash: 0
     jitterTaps: 1
     normalPower: 64
-    depthSigma: 1
-    relativeDepthSigma: 0.01
+    depthTolerance: 0.2
+    relativeDepthTolerance: 0.005
     radianceSigma: 4
   resolveDeltaCheckerboard: 1
   enableTemporalAccumulation: 1
   temporalCurrentFrameMinWeight: 0
   temporalDepthRejection: 1
-  temporalDepthTolerance: 0.05
-  temporalRelativeDepthTolerance: 0.01
+  temporalDepthTolerance: 0.1
+  temporalRelativeDepthTolerance: 0.005
   temporalNormalRejection: 1
   temporalNormalThreshold: 0.85
   temporalBilinearHistory: 1
