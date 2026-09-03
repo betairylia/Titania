@@ -638,18 +638,13 @@ MonoBehaviour:
   maxDistance: 25
   placeContinuously: 0
   autoTick: 0
-  interactionTool: 0
+  toolAssets:
+  - {fileID: 11400000, guid: 8575e11ac2be4654d88794b3867172db, type: 2}
+  - {fileID: 11400000, guid: e0d4a53e33fa89d4fb029a6e424e7349, type: 2}
+  - {fileID: 11400000, guid: 02b02b6e7f0606848b31090cc453cfcd, type: 2}
+  - {fileID: 11400000, guid: e72c2f577dcb3654c8dcf2d4508b42a3, type: 2}
+  initialToolIndex: 0
   protectedWorldEntity: {fileID: 1417524161}
-  minimumDragDistance: 1
-  maximumDragDistance: 40
-  dragSpring: 80
-  dragDamping: 18
-  maximumDragAcceleration: 250
-  dropCopyKey: 117
-  shootCopyKey: 105
-  copySpawnDistance: 4
-  copyShootSpeed: 22
-  pastePreviewRadius: 14
 --- !u!1 &353108810
 GameObject:
   m_ObjectHideFlags: 0

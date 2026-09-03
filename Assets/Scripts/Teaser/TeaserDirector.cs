@@ -244,9 +244,10 @@ namespace Titania.Teaser
             Vector3Int? anchorVoxel = null)
         {
             TitaniaRayCast rayCast = controlGate != null ? controlGate.RayCast : null;
-            if (rayCast == null)
+            FreezeMoveTool freezeMove = rayCast != null ? rayCast.GetTool<FreezeMoveTool>() : null;
+            if (freezeMove == null)
             {
-                LogWarning("No TitaniaRayCast in the scene; cannot start a scripted drag.");
+                LogWarning("No FreezeMove tool on the TitaniaRayCast; cannot start a scripted drag.");
                 return false;
             }
 
@@ -285,7 +286,7 @@ namespace Titania.Teaser
                 }
             }
 
-            if (!rayCast.BeginScriptedDrag(entity, anchorWorld, target, targetOffset, out string message))
+            if (!freezeMove.BeginScriptedDrag(entity, anchorWorld, target, targetOffset, out string message))
             {
                 LogWarning($"Scripted drag refused: {message} ({TeaserActors.Describe(entity)})");
                 return false;
@@ -309,15 +310,16 @@ namespace Titania.Teaser
             activeDrags.Remove(dragKey);
 
             TitaniaRayCast rayCast = controlGate != null ? controlGate.RayCast : null;
-            if (rayCast == null)
+            FreezeMoveTool freezeMove = rayCast != null ? rayCast.GetTool<FreezeMoveTool>() : null;
+            if (freezeMove == null)
             {
                 return;
             }
 
             // Another clip may already hold something else. Only release our own grab.
-            if (rayCast.IsScriptedDragging && rayCast.DraggedEntity == entity)
+            if (freezeMove.IsScriptedDragging && freezeMove.DraggedEntity == entity)
             {
-                rayCast.EndScriptedDrag();
+                freezeMove.EndScriptedDrag();
                 Log($"Drag end '{dragKey}'");
             }
         }
@@ -326,6 +328,7 @@ namespace Titania.Teaser
         public bool SetFrozen(string entityReference, bool frozen)
         {
             TitaniaRayCast rayCast = controlGate != null ? controlGate.RayCast : null;
+            FreezeMoveTool freezeMove = rayCast != null ? rayCast.GetTool<FreezeMoveTool>() : null;
 
             if (!TeaserActors.TryResolveEntity(entityReference, out VoxelEntity entity))
             {
@@ -333,7 +336,7 @@ namespace Titania.Teaser
                 return false;
             }
 
-            if (rayCast == null)
+            if (freezeMove == null)
             {
                 // Nothing but the protection rule is tool-specific, so fall back to the flag.
                 if (entity.IsProtected && !frozen)
@@ -345,7 +348,7 @@ namespace Titania.Teaser
                 return true;
             }
 
-            if (!rayCast.SetFrozen(entity, frozen, out string message))
+            if (!freezeMove.SetFrozen(entity, frozen, out string message))
             {
                 LogWarning($"Freeze refused: {message} ({TeaserActors.Describe(entity)})");
                 return false;
@@ -469,7 +472,8 @@ namespace Titania.Teaser
         public void ReleaseAll()
         {
             TitaniaRayCast rayCast = controlGate != null ? controlGate.RayCast : null;
-            rayCast?.EndScriptedDrag();
+            FreezeMoveTool freezeMove = rayCast != null ? rayCast.GetTool<FreezeMoveTool>() : null;
+            freezeMove?.EndScriptedDrag();
             activeDrags.Clear();
             waitingForResume = false;
         }

@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7054fe9cd6907f4eae3b4ac932e6db9, type: 3}
+  m_Name: FreezeMove
+  m_EditorClassIdentifier: Assembly-CSharp::Titania.Interaction.FreezeMoveTool
+  displayName: Freeze / Move
+  inventoryLabel: Freeze-Move
+  icon: {fileID: 21300000, guid: 989c323e67734e7489529aac22b1f792, type: 3}
+  inventoryColor: {r: 0.55, g: 0.45, b: 0.85, a: 1}
+  inputHints: 'TAB
+
+    LMB
+
+    RMB (HOLD)
+
+    MMB'
+  actionHints: 'NEXT TOOL
+
+    FREEZE / UNFREEZE
+
+    MOVE
+
+    PICK'
+  minimumDragDistance: 1
+  maximumDragDistance: 40
+  dragSpring: 80
+  dragDamping: 18
+  maximumDragAcceleration: 250

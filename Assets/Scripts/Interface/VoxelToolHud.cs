@@ -7,12 +7,6 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Canvas))]
 public sealed class VoxelToolHud : MonoBehaviour
 {
-    [Header("Tool Icons")]
-    [SerializeField] private Sprite breakPlaceIcon;
-    [SerializeField] private Sprite freezeMoveIcon;
-    [SerializeField] private Sprite sparkIcon;
-    [SerializeField] private Sprite entityCopyIcon;
-
     [Header("UI References")]
     [SerializeField] private Image toolIcon;
     [SerializeField] private RectTransform messagePanel;
@@ -29,6 +23,7 @@ public sealed class VoxelToolHud : MonoBehaviour
 
     private float messageFadeStart = float.NegativeInfinity;
     private bool subscribed;
+    private InteractionTool shownTool;
 
     private void Awake()
     {
@@ -59,10 +54,7 @@ public sealed class VoxelToolHud : MonoBehaviour
     private void Start()
     {
         BindRayCaster();
-        VoxelInteractionTool tool = rayCaster != null
-            ? rayCaster.InteractionTool
-            : VoxelInteractionTool.BreakPlace;
-        SetTool(tool, false);
+        ShowTool(rayCaster != null ? rayCaster.SelectedTool : null, announce: false);
     }
 
     private void OnEnable()
@@ -84,21 +76,32 @@ public sealed class VoxelToolHud : MonoBehaviour
         messageGroup.alpha = FadeAlpha(now, messageFadeStart, messageFadeSeconds);
     }
 
-    public void SetTool(VoxelInteractionTool tool, bool announce)
+    /// <summary>Shows a tool's icon and its control hints. A null tool clears both.</summary>
+    public void ShowTool(InteractionTool tool, bool announce)
     {
         if (toolIcon == null)
         {
             return;
         }
 
-        toolIcon.sprite = IconFor(tool);
+        toolIcon.sprite = tool != null ? tool.Icon : null;
         toolIcon.enabled = toolIcon.sprite != null;
-        SetControlHints(tool);
+        controlInputText.text = tool != null ? tool.InputHints : string.Empty;
+        controlActionText.text = tool != null ? tool.ActionHints : string.Empty;
 
-        if (announce)
+        if (announce && tool != null)
         {
-            ShowMessage(DisplayName(tool));
+            ShowMessage(tool.DisplayName);
         }
+
+        shownTool = tool;
+    }
+
+    private void OnToolSelected(InteractionTool tool)
+    {
+        // The first selection happens while the scene starts up, whichever component's Start
+        // triggers it. Only a change away from a tool already on screen is worth a message.
+        ShowTool(tool, announce: shownTool != null && shownTool != tool);
     }
 
     private void BindRayCaster()
@@ -116,6 +119,7 @@ public sealed class VoxelToolHud : MonoBehaviour
         if (rayCaster != null)
         {
             rayCaster.OperationPerformed += ShowMessage;
+            rayCaster.ToolSelected += OnToolSelected;
             subscribed = true;
         }
     }
@@ -125,6 +129,7 @@ public sealed class VoxelToolHud : MonoBehaviour
         if (subscribed && rayCaster != null)
         {
             rayCaster.OperationPerformed -= ShowMessage;
+            rayCaster.ToolSelected -= OnToolSelected;
         }
 
         subscribed = false;
@@ -163,51 +168,6 @@ public sealed class VoxelToolHud : MonoBehaviour
         {
             fixedCrosshair.gameObject.SetActive(false);
         }
-    }
-
-    private void SetControlHints(VoxelInteractionTool tool)
-    {
-        switch (tool)
-        {
-            case VoxelInteractionTool.FreezeMove:
-                controlInputText.text = "TAB\nLMB\nRMB (HOLD)\nMMB";
-                controlActionText.text = "NEXT TOOL\nFREEZE / UNFREEZE\nMOVE\nPICK";
-                break;
-            case VoxelInteractionTool.Spark:
-                controlInputText.text = "TAB\nLMB\nRMB\nMMB";
-                controlActionText.text = "NEXT TOOL\nSPARK\nSPARK\nPICK";
-                break;
-            case VoxelInteractionTool.EntityCopy:
-                controlInputText.text = "TAB\nMMB\nRMB\nSHIFT + RMB\nU / I";
-                controlActionText.text = "NEXT TOOL\nCOPY ENTITY\nPASTE\nPASTE (DETACHED)\nDROP / SHOOT";
-                break;
-            default:
-                controlInputText.text = "TAB\nLMB\nRMB\nSHIFT + RMB\nMMB\nALT / CTRL + WHEEL";
-                controlActionText.text = "NEXT TOOL\nBREAK\nPLACE\nPLACE (DETACHED)\nPICK\nSIZE / SHAPE";
-                break;
-        }
-    }
-
-    private Sprite IconFor(VoxelInteractionTool tool)
-    {
-        return tool switch
-        {
-            VoxelInteractionTool.FreezeMove => freezeMoveIcon,
-            VoxelInteractionTool.Spark => sparkIcon,
-            VoxelInteractionTool.EntityCopy => entityCopyIcon,
-            _ => breakPlaceIcon,
-        };
-    }
-
-    private static string DisplayName(VoxelInteractionTool tool)
-    {
-        return tool switch
-        {
-            VoxelInteractionTool.FreezeMove => "Freeze / Move",
-            VoxelInteractionTool.Spark => "Spark",
-            VoxelInteractionTool.EntityCopy => "Entity Copy",
-            _ => "Break / Place",
-        };
     }
 
 }

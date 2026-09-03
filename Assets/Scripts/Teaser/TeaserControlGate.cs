@@ -10,9 +10,9 @@ namespace Titania.Teaser
     /// tools respond to the mouse, and which pieces of HUD are on screen.
     ///
     /// The gate never disables <see cref="TitaniaRayCast"/> itself. Disabling that component runs
-    /// its <c>OnDisable</c>, which drops whatever is being dragged - and a scripted drag has to
-    /// outlive the moment control is taken away (that is the whole point of the held-open door).
-    /// So the tool stays enabled and only its player input is switched off.
+    /// its <c>OnDisable</c>, which tells every tool to drop whatever it is holding - and a scripted
+    /// drag has to outlive the moment control is taken away (that is the whole point of the
+    /// held-open door). So the tool host stays enabled and only its player input is switched off.
     /// </summary>
     public sealed class TeaserControlGate : MonoBehaviour
     {

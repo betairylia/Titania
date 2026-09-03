@@ -118,7 +118,7 @@ public class FreeCam : MonoBehaviour
         }
 
         // U (drop) and I (shoot) now spawn the entity copy buffer instead of this test prefab.
-        // See TitaniaRayCast.SpawnCopyFromCamera.
+        // See EntityCopyTool.SpawnFromCamera.
 
         if (looking)
         {

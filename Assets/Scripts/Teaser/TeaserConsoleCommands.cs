@@ -126,9 +126,10 @@ namespace Titania.Teaser
                 return;
             }
 
-            TitaniaRayCast rayCast = UnityEngine.Object.FindFirstObjectByType<TitaniaRayCast>();
+            FreezeMoveTool freezeMove =
+                UnityEngine.Object.FindFirstObjectByType<TitaniaRayCast>()?.GetTool<FreezeMoveTool>();
 
-            if (rayCast == null)
+            if (freezeMove == null)
             {
                 if (entity.IsProtected && !frozen)
                 {
@@ -141,7 +142,7 @@ namespace Titania.Teaser
                 return;
             }
 
-            if (!rayCast.SetFrozen(entity, frozen, out string message))
+            if (!freezeMove.SetFrozen(entity, frozen, out string message))
             {
                 DevConsole.PrintError($"{message}: {entity.name}");
                 return;
