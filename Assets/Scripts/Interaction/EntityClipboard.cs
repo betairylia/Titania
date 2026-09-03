@@ -1,8 +1,9 @@
+using System;
 using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 using Caelix;
-using Caelix;
+using Caelix.Client;
 
 namespace Titania.Interaction
 {
@@ -19,24 +20,23 @@ namespace Titania.Interaction
     /// </summary>
     public sealed class EntityClipboard
     {
-        /// <summary>One copied voxel, positioned relative to the picked voxel.</summary>
-        public struct Voxel
-        {
-            public int3 Offset;
-            public ushort BlockId;
-            public short MetaData;
-        }
-
         /// <summary>
         /// Refuse to copy anything larger than this. A paste re-checks every voxel for collisions
         /// each time the preview moves, so an unbounded copy (a streamed world entity, say) would
         /// stall the frame rather than fail visibly.
         /// </summary>
-        public const int MaxVoxels = 65536;
+        public const int MaxVoxels = TitaniaNetTypes.MaxVoxelRecords;
 
         private static readonly List<int3> ScratchPositions = new();
 
-        public Voxel[] Voxels { get; private set; }
+        // Bumped by every capture. A reply that does not carry the newest id lost the race and is
+        // dropped, so a second copy started before the first reply arrives always wins.
+        private int pendingCaptureId;
+
+        /// <summary>
+        /// The copied voxels. <see cref="VoxelRecord.Position"/> is the offset from the picked voxel.
+        /// </summary>
+        public VoxelRecord[] Voxels { get; private set; }
 
         /// <summary>Hit face normal at pick time, in the source entity's local space.</summary>
         public int3 PickNormal { get; private set; } = new int3(0, 1, 0);
@@ -66,7 +66,9 @@ namespace Titania.Interaction
         public int3 BoundsMax { get; private set; }
 
         /// <summary>
-        /// Copies every solid voxel of <paramref name="source"/> into the buffer.
+        /// Starts a copy of every solid voxel of <paramref name="source"/>. Blocks are pre-checked on
+        /// the client replica; the voxels and their Meta come back from the server through
+        /// <see cref="TitaniaNetTypes.QueryEntityVoxels"/>, because Meta is not replicated.
         /// </summary>
         /// <param name="anchor">The picked voxel, in source-local space. Becomes offset (0,0,0).</param>
         /// <param name="normal">The picked face normal, in source-local space.</param>
@@ -74,22 +76,27 @@ namespace Titania.Interaction
         /// Source-local grid axis pointing away from the camera, perpendicular to
         /// <paramref name="normal"/>. See <see cref="PickViewAxis"/>.
         /// </param>
+        /// <param name="onCompleted">Runs when the reply arrives, with a HUD message. Not called when this method returns false.</param>
         /// <param name="message">Human-readable result, suitable for the HUD.</param>
-        public bool TryCapture(
+        /// <returns>False when the copy was refused before sending; <paramref name="message"/> says why.</returns>
+        public bool TryBeginCapture(
+            CaelixClient client,
+            ushort worldId,
             VoxelEntity source,
             int3 anchor,
             int3 normal,
             int3 viewAxis,
+            Action<string> onCompleted,
             out string message)
         {
-            if (source == null)
+            if (client == null || source == null || source.View == null)
             {
                 message = "No entity";
                 return false;
             }
 
             ScratchPositions.Clear();
-            bool complete = source.CollectSolidVoxelPositions(ScratchPositions, MaxVoxels + 1);
+            bool complete = source.View.Data.CollectSolidVoxelPositions(ScratchPositions, MaxVoxels + 1);
             if (!complete || ScratchPositions.Count > MaxVoxels)
             {
                 message = $"Too large to copy (> {MaxVoxels} voxels)";
@@ -102,34 +109,44 @@ namespace Titania.Interaction
                 return false;
             }
 
-            var copied = new Voxel[ScratchPositions.Count];
-            int3 min = int.MaxValue;
-            int3 max = int.MinValue;
+            string sourceName = source.name;
+            int captureId = ++pendingCaptureId;
+            int3 pickNormal = math.all(normal == int3.zero) ? new int3(0, 1, 0) : normal;
+            int3 pickViewAxis = math.all(viewAxis == int3.zero) ? new int3(0, 0, 1) : viewAxis;
 
-            for (int i = 0; i < ScratchPositions.Count; i++)
+            client.QueryEntityVoxels(source.PersistentGuid, anchor, MaxVoxels, (reply, records) =>
             {
-                int3 position = ScratchPositions[i];
-                int3 offset = position - anchor;
-                copied[i] = new Voxel
+                if (captureId != pendingCaptureId)
                 {
-                    Offset = offset,
-                    BlockId = source.GetBlock(position).data,
-                    MetaData = source.GetMeta(position).data
-                };
+                    return; // a newer copy superseded this one
+                }
 
-                min = math.min(min, offset);
-                max = math.max(max, offset);
-            }
+                if (reply.Complete == 0 || records.Length == 0)
+                {
+                    onCompleted?.Invoke("Copy failed");
+                    return;
+                }
 
-            Voxels = copied;
-            PickNormal = math.all(normal == int3.zero) ? new int3(0, 1, 0) : normal;
-            PickViewAxis = math.all(viewAxis == int3.zero) ? new int3(0, 0, 1) : viewAxis;
-            SourceName = source.name;
-            BoundsMin = min;
-            BoundsMax = max;
-            Version++;
+                int3 min = int.MaxValue;
+                int3 max = int.MinValue;
+                for (int i = 0; i < records.Length; i++)
+                {
+                    min = math.min(min, records[i].Position);
+                    max = math.max(max, records[i].Position);
+                }
 
-            message = $"Copied {source.name} ({copied.Length} voxels)";
+                Voxels = records;
+                PickNormal = pickNormal;
+                PickViewAxis = pickViewAxis;
+                SourceName = sourceName;
+                BoundsMin = min;
+                BoundsMax = max;
+                Version++;
+
+                onCompleted?.Invoke($"Copied {sourceName} ({records.Length} voxels)");
+            }, worldId);
+
+            message = $"Copying {sourceName}";
             return true;
         }
 
@@ -295,51 +312,46 @@ namespace Titania.Interaction
 
         /// <summary>
         /// True when <paramref name="localVoxel"/> of <paramref name="space"/> is already taken —
-        /// either by that entity's own blocks, or by any other entity overlapping it.
+        /// either by that view's own blocks, or by any other view overlapping it.
         /// </summary>
         /// <remarks>
-        /// Cross-entity tests follow the engine's alien-read rule: sample the centre of the voxel
-        /// (+0.5 on every axis), move that world point into the other entity's local space, and read
-        /// the block it falls in. Rotated entities therefore occlude each other exactly the way the
-        /// automata and physics see it.
+        /// Every read is on the client replica, which is what the tools may see. Cross-entity tests
+        /// follow the engine's alien-read rule: sample the centre of the voxel (+0.5 on every axis),
+        /// move that world point into the other view's local space with its replicated pose, and
+        /// read the block it falls in. Rotated entities therefore occlude each other exactly the way
+        /// the automata and physics see it.
         /// </remarks>
-        public static bool IsOccupied(List<VoxelEntity> entities, VoxelEntity space, int3 localVoxel)
+        public static bool IsOccupied(IReadOnlyList<EntityView> views, EntityView space, int3 localVoxel)
         {
             if (space == null)
             {
                 return false;
             }
 
-            if (!space.GetBlock(localVoxel).isEmpty)
+            if (!space.Data.GetBlock(localVoxel).isEmpty)
             {
                 return true;
             }
 
-            if (entities == null || entities.Count <= 1)
+            if (views == null || views.Count <= 1)
             {
                 return false;
             }
 
-            Vector3 worldCentre = space.transform.TransformPoint(new Vector3(
-                localVoxel.x + 0.5f,
-                localVoxel.y + 0.5f,
-                localVoxel.z + 0.5f));
+            float3 worldCentre = math.transform(space.Data.transform, (float3)localVoxel + 0.5f);
 
-            for (int i = 0; i < entities.Count; i++)
+            for (int i = 0; i < views.Count; i++)
             {
-                VoxelEntity other = entities[i];
+                EntityView other = views[i];
                 if (other == null || other == space)
                 {
                     continue;
                 }
 
-                Vector3 otherLocal = other.transform.InverseTransformPoint(worldCentre);
-                int3 otherVoxel = new int3(
-                    (int)math.floor(otherLocal.x),
-                    (int)math.floor(otherLocal.y),
-                    (int)math.floor(otherLocal.z));
+                float3 otherLocal = math.transform(math.inverse(other.Data.transform), worldCentre);
+                int3 otherVoxel = (int3)math.floor(otherLocal);
 
-                if (!other.GetBlock(otherVoxel).isEmpty)
+                if (!other.Data.GetBlock(otherVoxel).isEmpty)
                 {
                     return true;
                 }

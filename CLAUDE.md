@@ -152,7 +152,8 @@ voxel-vs-voxel narrowphase (`Collision/Queries/VoxelCollisionManifold.cs`), and 
 |---|---|
 | `Scripts/TitaniaCore.cs` | Bootstrap; registers the WireWorld automata hook |
 | `Scripts/Dynamics/WireWorld.cs` | 3D WireWorld cellular automaton (automata template) |
-| `Scripts/TitaniaRayCast.cs` | Interaction tools (extends engine `VoxelRayCast`): **BreakPlace** (LMB break / RMB place / MMB pick; Shift+RMB spawns a detached single-voxel dynamic entity) and **FreezeMove** "physics wand" (LMB freeze-toggle, RMB spring-damper drag; `protectedWorldEntity` is immune) |
+| `Scripts/TitaniaRayCast.cs` | Interaction tools (extends engine `VoxelRayCast`): **BreakPlace** (LMB break / RMB place / MMB pick; Shift+RMB spawns a detached, frozen entity from the stamp; unfreeze it with the wand) and **FreezeMove** "physics wand" (LMB freeze-toggle, RMB spring-damper drag; `protectedWorldEntity` is immune). Reads the client replica (`EntityView`) and sends every write as a command through `targetWorld.Client`; it never touches server data |
+| `Scripts/Interaction/TitaniaNetTypes.cs` | Titania's client→server commands and queries (`WriteVoxelsCommand` + `VoxelRecord` payload, `EntityVoxelsQuery`) and their registration; the reference for adding game commands |
 | `Scripts/Interface/DevConsole.cs` + `TitaniaConsoleCommands.cs` | In-game console; add commands via `DevConsole.RegisterCommand` from a `RuntimeInitializeOnLoadMethod` |
 | `Scripts/Interface/HandInventory*.cs`, `VoxelInteractionToolInventory*.cs` | Scroll-wheel block palette (from `BlockDefinitions.All` → `rayCaster.handblock`) and tool-switch UI |
 | `Scripts/SimpleWorld.cs`, `SimpleInfWorldLoader.cs`, `NoiseUtils.cs` | Burst heightmap terrain generation (finite + streaming variants) |

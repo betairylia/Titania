@@ -2626,7 +2626,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1262035196
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3202,6 +3202,7 @@ MonoBehaviour:
   rayTracedRenderer: {fileID: 1323362753}
   meshingRenderer: {fileID: 1323362756}
   targetTPS: 60
+  driveFixedTimestep: 1
   doAlienPropagation: 1
   alienMotionDirtyMask: 0
   alienIncludeMovingBricks: 0

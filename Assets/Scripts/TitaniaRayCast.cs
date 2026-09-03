@@ -5,7 +5,9 @@ using Titania;
 using Unity.Mathematics;
 using UnityEngine;
 using Caelix;
-using Caelix;
+using Caelix.Client;
+using Caelix.Simulation;
+using Caelix.Utils;
 
 namespace Titania.Interaction
 {
@@ -17,6 +19,13 @@ namespace Titania.Interaction
         EntityCopy
     }
 
+    /// <summary>
+    /// Titania's voxel interaction tools.
+    ///
+    /// Every read comes from the client replica (<see cref="EntityView"/>), and every write is a
+    /// command sent through <see cref="CaelixClient"/>. Nothing here touches server data, so the
+    /// tools behave the same in Host role and against a remote server.
+    /// </summary>
     public class TitaniaRayCast : VoxelRayCast
     {
         [Header("Voxel Interaction")]
@@ -59,9 +68,9 @@ namespace Titania.Interaction
                  "copies are clipped to this and faded out at the edge so the view stays readable.")]
         [SerializeField, Min(1.0f)] private float pastePreviewRadius = 14.0f;
 
-        private VoxelBody draggedBody;
         private VoxelEntity draggedEntity;
         private bool draggedBodyWasStatic;
+        private bool dragAnchorAtCenterOfMass;
         private Vector3 dragAnchorLocal;
         private float dragDistance;
 
@@ -79,7 +88,16 @@ namespace Titania.Interaction
         private VoxelCursorPreview cursorPreview;
         private readonly List<int3> shapeCells = new();
         private readonly EntityClipboard clipboard = new();
-        private List<VoxelEntity> entityCache;
+
+        // One batch of voxel writes, reused between operations. The whole batch goes out as a
+        // single WriteVoxelsCommand, so a shaped stamp is one message rather than one per voxel.
+        private VoxelRecord[] recordBuffer = new VoxelRecord[256];
+        private int recordCount;
+
+        // Names for entities this tool asked the server to create. The client spawns the view
+        // object when the spawn message comes back, and that is where the name can be applied.
+        private readonly Dictionary<Guid128, string> pendingViewNames = new();
+        private ClientWorld subscribedClientWorld;
 
         // Rotated payload offsets that survive the preview clip, cached so a large copy is swept
         // only when the copy or the face orientation changes — not on every cursor step.
@@ -101,14 +119,21 @@ namespace Titania.Interaction
         private static readonly Color PasteDimmedColor = new(1.0f, 0.55f, 0.45f, 0.35f);
         private static readonly Color TargetColor = new(1.0f, 1.0f, 1.0f, 0.70f);
 
+        private static readonly List<int3> centerScratch = new();
+
+        // Guids for entities this tool spawns. The client picks them so that the voxel writes can
+        // be sent in the same frame as the spawn command.
+        private static Unity.Mathematics.Random spawnRandom =
+            new((uint)(DateTime.Now.Ticks & 0xFFFFFFFF) | 1u);
+
         public VoxelInteractionTool InteractionTool => interactionTool;
-        public bool IsDragging => draggedBody != null;
+        public bool IsDragging => draggedEntity != null;
 
         /// <summary>The entity currently held by either a player drag or a scripted drag.</summary>
         public VoxelEntity DraggedEntity => draggedEntity;
 
         /// <summary>True while a drag is being driven by a script rather than by the mouse.</summary>
-        public bool IsScriptedDragging => scriptedDrag && draggedBody != null;
+        public bool IsScriptedDragging => scriptedDrag && draggedEntity != null;
 
         /// <summary>
         /// Whether the player may drive this tool. Turning it off is how a cutscene takes the tools
@@ -157,10 +182,79 @@ namespace Titania.Interaction
 
         private DragSpringVisual dragSpringVisual;
 
+        #region Boundary helpers
+
+        /// <summary>The client every write goes through. Null before the host is initialized.</summary>
+        private CaelixClient Client => targetWorld != null ? targetWorld.Client : null;
+
+        private ushort WorldId =>
+            targetWorld != null && targetWorld.ClientWorld != null ? targetWorld.ClientWorld.Id : (ushort)0;
+
+        /// <summary>Every replicated view, in spawn order. Read-only; no list is copied.</summary>
+        private IReadOnlyList<EntityView> Views =>
+            targetWorld != null && targetWorld.ClientWorld != null ? targetWorld.ClientWorld.Views : null;
+
+        private static EntityView ViewOf(VoxelEntity entity) => entity != null ? entity.View : null;
+
+        /// <summary>
+        /// Protection as the replica reports it. The component flag is the fallback, which keeps
+        /// authored entities protected in the frames before their spawn message arrives.
+        /// </summary>
+        private static bool IsProtectedView(VoxelEntity entity)
+        {
+            EntityView view = ViewOf(entity);
+            return view != null ? view.IsProtected : entity != null && entity.IsProtected;
+        }
+
+        private static Vector3 ViewToWorld(EntityView view, Vector3 local)
+        {
+            float3 world = math.transform(view.Data.transform, new float3(local.x, local.y, local.z));
+            return new Vector3(world.x, world.y, world.z);
+        }
+
+        private static Guid128 NewGuid() => Guid128.Random(ref spawnRandom);
+
+        private void ClearRecords()
+        {
+            recordCount = 0;
+        }
+
+        private void AddRecord(int3 position, ushort block, short meta)
+        {
+            if (recordCount == recordBuffer.Length)
+            {
+                Array.Resize(ref recordBuffer, recordBuffer.Length * 2);
+            }
+
+            recordBuffer[recordCount++] = new VoxelRecord { Position = position, Block = block, Meta = meta };
+        }
+
+        private ReadOnlySpan<VoxelRecord> Records => new(recordBuffer, 0, recordCount);
+
+        /// <summary>
+        /// Asks the server for a new entity with a guid this client chose, and remembers the name to
+        /// put on the view object when the spawn comes back. Voxel writes may be sent immediately.
+        /// </summary>
+        private void SpawnEntity(Guid128 guid, RigidTransform pose, bool isStatic, string name)
+        {
+            pendingViewNames[guid] = name;
+            Client.SpawnEntity(guid, pose, isStatic, hasBody: true, WorldId);
+        }
+
+        private void OnViewSpawned(EntityView view)
+        {
+            if (pendingViewNames.Remove(view.Guid, out string name) && view.Component != null)
+            {
+                view.Component.gameObject.name = name;
+            }
+        }
+
+        #endregion
+
         private void Start()
         {
             // Seed the persistent per-entity flag from the (optional) scene reference. After this,
-            // protection is driven entirely by VoxelEntity.IsProtected, which is saved into the .vxw
+            // protection is driven entirely by VoxelEntity.IsProtected, which is saved into the .cxw
             // and restored on load — so the protected world stays protected across a save/load cycle
             // even though loading spawns brand-new GameObjects that this reference can't point at.
             if (protectedWorldEntity != null)
@@ -174,6 +268,14 @@ namespace Titania.Interaction
             {
                 pointed.gameObject.SetActive(false);
                 pointed = null;
+            }
+
+            TitaniaNetTypes.EnsureRegistered(targetWorld);
+
+            if (targetWorld != null && targetWorld.ClientWorld != null)
+            {
+                subscribedClientWorld = targetWorld.ClientWorld;
+                subscribedClientWorld.ViewSpawned += OnViewSpawned;
             }
 
             CursorShape.Changed += OnCursorShapeChanged;
@@ -198,7 +300,7 @@ namespace Titania.Interaction
                 HandleCopySpawnInput();
             }
 
-            if (draggedBody == null)
+            if (draggedEntity == null)
             {
                 return;
             }
@@ -229,6 +331,13 @@ namespace Titania.Interaction
         private void OnDestroy()
         {
             CursorShape.Changed -= OnCursorShapeChanged;
+
+            if (subscribedClientWorld != null)
+            {
+                subscribedClientWorld.ViewSpawned -= OnViewSpawned;
+                subscribedClientWorld = null;
+            }
+
             dragSpringVisual?.Dispose();
             cursorPreview?.Dispose();
         }
@@ -316,19 +425,29 @@ namespace Titania.Interaction
                 return;
             }
 
-            Block removedBlock = hitTarget.GetBlock(hit);
+            if (hitView == null || Client == null)
+            {
+                return;
+            }
+
+            Block removedBlock = hitView.Data.GetBlock(hit);
             GenerateStamp(placing: false);
 
-            int removed = 0;
+            ClearRecords();
             foreach (int3 cell in shapeCells)
             {
-                if (hitTarget.GetBlock(cell).isEmpty)
+                if (hitView.Data.GetBlock(cell).isEmpty)
                 {
                     continue; // nothing there — skip so the count reports real work
                 }
 
-                hitTarget.SetBlock(cell, Block.Empty);
-                removed++;
+                AddRecord(cell, 0, 0);
+            }
+
+            int removed = recordCount;
+            if (removed > 0)
+            {
+                Client.WriteVoxels(hitTarget.PersistentGuid, Records, WriteVoxelsFlags.None, WorldId);
             }
 
             Announce(removed == 1
@@ -363,6 +482,11 @@ namespace Titania.Interaction
                 return;
             }
 
+            if (hitView == null || Client == null)
+            {
+                return;
+            }
+
             Block block = new Block(handblock);
             GenerateStamp(placing: true);
 
@@ -371,21 +495,24 @@ namespace Titania.Interaction
                 // Built from the free cells only, exactly like an attached place. A detached body
                 // spawned overlapping solid voxels would be shoved out by the solver on the next tick.
                 int3 anchor = hit + hitNormal;
-                VoxelEntity detachedEntity = null;
-                int detachedCount = 0;
 
+                ClearRecords();
                 foreach (int3 cell in shapeCells)
                 {
-                    if (!hitTarget.GetBlock(cell).isEmpty)
+                    if (!hitView.Data.GetBlock(cell).isEmpty)
                     {
                         continue;
                     }
 
-                    detachedEntity ??= CreateAlignedDetachedEntity(anchor);
-                    int3 local = DetachedEntityBlockPosition + (cell - anchor);
-                    detachedEntity.SetBlock(local, block);
-                    detachedEntity.SetMeta(local, NewBlockMeta());
-                    detachedCount++;
+                    AddRecord(DetachedEntityBlockPosition + (cell - anchor), handblock, NewBlockMeta().data);
+                }
+
+                int detachedCount = recordCount;
+                if (detachedCount > 0)
+                {
+                    Guid128 guid = NewGuid();
+                    SpawnEntity(guid, DetachedEntityPose(hitView, anchor), isStatic: true, "Detached Voxel Block");
+                    Client.WriteVoxels(guid, Records, WriteVoxelsFlags.WriteMeta, WorldId);
                 }
 
                 Announce(detachedCount switch
@@ -397,17 +524,25 @@ namespace Titania.Interaction
                 return;
             }
 
-            int placed = 0;
+            ClearRecords();
             foreach (int3 cell in shapeCells)
             {
-                if (!hitTarget.GetBlock(cell).isEmpty)
+                if (!hitView.Data.GetBlock(cell).isEmpty)
                 {
                     continue; // never overwrite existing voxels — the preview shows the same rule
                 }
 
-                hitTarget.SetBlock(cell, block);
-                hitTarget.SetMeta(cell, NewBlockMeta());
-                placed++;
+                AddRecord(cell, handblock, NewBlockMeta().data);
+            }
+
+            int placed = recordCount;
+            if (placed > 0)
+            {
+                Client.WriteVoxels(
+                    hitTarget.PersistentGuid,
+                    Records,
+                    WriteVoxelsFlags.OnlyEmpty | WriteVoxelsFlags.WriteMeta,
+                    WorldId);
             }
 
             Announce(placed == 1
@@ -454,37 +589,16 @@ namespace Titania.Interaction
         private static readonly int3 DetachedEntityBlockPosition =
             new int3(Sector.SECTOR_SIZE_IN_BLOCKS / 2);
 
-        private VoxelEntity CreateAlignedDetachedEntity(
-            int3 targetBlockPosition,
-            string name = "Detached Voxel Block",
-            bool? isStatic = null)
+        /// <summary>
+        /// The pose a detached entity needs so that <see cref="DetachedEntityBlockPosition"/> in its
+        /// own space lands on <paramref name="targetBlockPosition"/> in the target's space. Entity
+        /// scale is exactly 1 by engine contract, so this is a rotation plus a shifted origin.
+        /// </summary>
+        private static RigidTransform DetachedEntityPose(EntityView target, int3 targetBlockPosition)
         {
-            Transform targetTransform = hitTarget.transform;
-            GameObject obj = new GameObject(name);
-            obj.SetActive(false);
-            Transform objTransform = obj.transform;
-
-            objTransform.SetParent(targetTransform.parent, false);
-            objTransform.localRotation = targetTransform.localRotation;
-            objTransform.localScale = targetTransform.localScale;
-            // Shift the origin back by the in-entity block position before transforming. Entity scale
-            // is exactly 1 by engine contract, so this lands DetachedEntityBlockPosition in the new
-            // entity's space on targetBlockPosition in the target's space.
-            objTransform.position = targetTransform.TransformPoint(new Vector3(
-                targetBlockPosition.x - DetachedEntityBlockPosition.x,
-                targetBlockPosition.y - DetachedEntityBlockPosition.y,
-                targetBlockPosition.z - DetachedEntityBlockPosition.z));
-
-            var entity = obj.AddComponent<VoxelEntity>();
-            if (isStatic.HasValue)
-            {
-                // Awake consumes the serialized flag, so it has to be set while still inactive.
-                entity.IsStatic = isStatic.Value;
-            }
-
-            obj.AddComponent<VoxelBody>();
-            obj.SetActive(true);
-            return entity;
+            RigidTransform t = target.Data.transform;
+            float3 local = (float3)(targetBlockPosition - DetachedEntityBlockPosition);
+            return new RigidTransform(t.rot, math.transform(t, local));
         }
 
         // Fresh grass state for the Plants CA: random GrowthPotential 2..7 and GrowthDirection 1..9,
@@ -507,7 +621,8 @@ namespace Titania.Interaction
 
         private void ToggleFreeze(VoxelEntity entity)
         {
-            if (!SetFrozen(entity, entity != null && !entity.IsStatic, out string message))
+            EntityView view = ViewOf(entity);
+            if (!SetFrozen(entity, view != null && !view.IsStatic, out string message))
             {
                 Debug.Log(message, entity);
             }
@@ -524,29 +639,27 @@ namespace Titania.Interaction
         /// <returns>False when the entity has no usable body, or is the protected world.</returns>
         public bool SetFrozen(VoxelEntity entity, bool frozen, out string message)
         {
-            if (!TryGetInteractiveBody(entity, out VoxelBody body))
+            if (!TryGetInteractiveView(entity, out _))
             {
                 message = "No movable body";
                 return false;
             }
 
-            if (!frozen && IsProtectedWorld(entity))
+            if (!frozen && IsProtectedView(entity))
             {
                 message = "Protected";
                 return false;
             }
 
-            if (body == draggedBody)
+            if (entity == draggedEntity)
             {
                 EndDrag();
             }
 
-            if (frozen)
-            {
-                StopBodyMotion(body);
-            }
+            // The server zeroes the body's velocity when it freezes it, so there is nothing to stop
+            // from here.
+            Client?.SetEntityStatic(entity.PersistentGuid, frozen, WorldId);
 
-            entity.IsStatic = frozen;
             Debug.Log($"{entity.name} is now {(frozen ? "frozen" : "moving")}.", entity);
             message = frozen ? "Frozen" : "Unfrozen";
             return true;
@@ -565,7 +678,8 @@ namespace Titania.Interaction
         /// <param name="anchorWorld">
         /// The world point on the body to hold by. Pass null to hold it by its centre of mass, which
         /// is the stable choice for a scripted shot: it neither spins the body nor depends on which
-        /// face a camera happens to see.
+        /// face a camera happens to see. The server owns the exact centre of mass; the client only
+        /// estimates one for the spring visual.
         /// </param>
         /// <param name="target">The Transform to pull the anchor toward. Null holds it in place.</param>
         /// <param name="targetOffset">
@@ -582,24 +696,40 @@ namespace Titania.Interaction
         {
             EndDrag(); // a scripted grab always wins over whatever was held
 
-            if (!TryGetInteractiveBody(entity, out VoxelBody body))
+            if (!TryGetInteractiveView(entity, out EntityView view))
             {
                 message = "No movable body";
                 return false;
             }
 
-            if (IsProtectedWorld(entity))
+            if (IsProtectedView(entity))
             {
                 message = "Protected";
                 return false;
             }
 
-            Vector3 anchor = anchorWorld ?? CenterOfMassWorld(body, entity);
+            dragAnchorAtCenterOfMass = !anchorWorld.HasValue;
 
-            draggedBody = body;
+            Vector3 anchor;
+            if (dragAnchorAtCenterOfMass)
+            {
+                // Only the visual and the hold distance read this; the server holds the body by the
+                // centre of mass it computes itself.
+                float3 centerLocal = EstimateCenterLocal(view);
+                dragAnchorLocal = new Vector3(centerLocal.x, centerLocal.y, centerLocal.z);
+                anchor = ViewToWorld(view, dragAnchorLocal);
+            }
+            else
+            {
+                anchor = anchorWorld.Value;
+                float3 local = math.transform(
+                    math.inverse(view.Data.transform),
+                    new float3(anchor.x, anchor.y, anchor.z));
+                dragAnchorLocal = new Vector3(local.x, local.y, local.z);
+            }
+
             draggedEntity = entity;
-            draggedBodyWasStatic = entity.IsStatic;
-            dragAnchorLocal = entity.transform.InverseTransformPoint(anchor);
+            draggedBodyWasStatic = view.IsStatic;
 
             // Kept current even though a scripted drag does not read it, so that handing the grab
             // back to the player mid-shot does not snap the body toward the camera.
@@ -617,7 +747,7 @@ namespace Titania.Interaction
             // for the length of the grab, and restore the prior state in EndDrag.
             if (draggedBodyWasStatic)
             {
-                entity.IsStatic = false;
+                Client?.SetEntityStatic(entity.PersistentGuid, false, WorldId);
             }
 
             dragSpringVisual ??= new DragSpringVisual(transform);
@@ -639,35 +769,37 @@ namespace Titania.Interaction
 
         private void BeginDrag(VoxelEntity entity)
         {
-            if (draggedBody != null || !TryGetInteractiveBody(entity, out VoxelBody body))
+            if (draggedEntity != null)
             {
-                if (draggedBody == null)
-                {
-                    Announce("No movable body");
-                }
-
                 return;
             }
 
-            if (IsProtectedWorld(entity))
+            if (!TryGetInteractiveView(entity, out EntityView view))
+            {
+                Announce("No movable body");
+                return;
+            }
+
+            if (IsProtectedView(entity))
             {
                 Debug.Log("The protected world entity cannot be dragged.", entity);
                 Announce("Protected");
                 return;
             }
 
-            draggedBody = body;
             draggedEntity = entity;
-            draggedBodyWasStatic = entity.IsStatic;
+            draggedBodyWasStatic = view.IsStatic;
+            dragAnchorAtCenterOfMass = false;
 
-            Vector3 localFaceCenter = new Vector3(
+            // The grabbed point is the centre of the face that was clicked, in the body's own frame.
+            dragAnchorLocal = new Vector3(
                 hit.x + 0.5f + hitNormal.x * 0.5f,
                 hit.y + 0.5f + hitNormal.y * 0.5f,
                 hit.z + 0.5f + hitNormal.z * 0.5f);
-            Vector3 faceCenterWorld = entity.transform.TransformPoint(localFaceCenter);
+
+            Vector3 faceCenterWorld = ViewToWorld(view, dragAnchorLocal);
             Ray cameraRay = CenterCameraRay();
 
-            dragAnchorLocal = entity.transform.InverseTransformPoint(faceCenterWorld);
             dragDistance = Vector3.Dot(faceCenterWorld - cameraRay.origin, cameraRay.direction);
             dragDistance = Mathf.Clamp(
                 dragDistance,
@@ -678,7 +810,7 @@ namespace Titania.Interaction
             // for the duration of the grab, then restore its prior state in EndDrag.
             if (draggedBodyWasStatic)
             {
-                entity.IsStatic = false;
+                Client?.SetEntityStatic(entity.PersistentGuid, false, WorldId);
             }
 
             dragSpringVisual ??= new DragSpringVisual(transform);
@@ -695,34 +827,49 @@ namespace Titania.Interaction
         /// </summary>
         private void SendDragTarget()
         {
-            if (draggedBody == null || draggedEntity == null)
+            EntityView view = ViewOf(draggedEntity);
+            if (view == null || Client == null)
             {
                 EndDrag();
                 return;
             }
 
             Vector3 targetAnchorWorld = CurrentDragTargetWorld();
-            Vector3 currentAnchorWorld = draggedEntity.transform.TransformPoint(dragAnchorLocal);
+            Vector3 currentAnchorWorld = ViewToWorld(view, dragAnchorLocal);
             dragSpringVisual?.Update(currentAnchorWorld, targetAnchorWorld, mainCamera);
-            draggedBody.SetDrag(dragAnchorLocal, targetAnchorWorld, dragSpring, dragDamping, maximumDragAcceleration);
+
+            Client.SetDrag(
+                new DragCommand
+                {
+                    Entity = draggedEntity.PersistentGuid,
+                    AnchorLocal = new float3(dragAnchorLocal.x, dragAnchorLocal.y, dragAnchorLocal.z),
+                    AnchorAtCenterOfMass = (byte)(dragAnchorAtCenterOfMass ? 1 : 0),
+                    TargetWorld = new float3(targetAnchorWorld.x, targetAnchorWorld.y, targetAnchorWorld.z),
+                    Spring = dragSpring,
+                    Damping = dragDamping,
+                    MaxAcceleration = maximumDragAcceleration,
+                },
+                WorldId);
         }
 
         private void EndDrag(bool announce = false)
         {
-            bool wasDragging = draggedBody != null;
+            bool wasDragging = draggedEntity != null;
 
-            if (draggedBody != null)
+            if (wasDragging && Client != null)
             {
-                draggedBody.ReleaseDrag();
+                Guid128 guid = draggedEntity.PersistentGuid;
+                Client.ReleaseDrag(guid, WorldId);
                 if (draggedBodyWasStatic)
                 {
-                    StopBodyMotion(draggedBody);
-                    draggedEntity.IsStatic = true;
+                    // Freezing also zeroes the body's velocity on the server.
+                    Client.SetEntityStatic(guid, true, WorldId);
                 }
             }
 
-            draggedBody = null;
             draggedEntity = null;
+            draggedBodyWasStatic = false;
+            dragAnchorAtCenterOfMass = false;
             scriptedDrag = false;
             scriptedDragTarget = null;
             dragSpringVisual?.Hide();
@@ -733,22 +880,46 @@ namespace Titania.Interaction
             }
         }
 
-        private bool TryGetInteractiveBody(VoxelEntity entity, out VoxelBody body)
+        /// <summary>
+        /// The replicated view of an entity that can be dragged or frozen: it must exist and carry
+        /// a body.
+        /// </summary>
+        private bool TryGetInteractiveView(VoxelEntity entity, out EntityView view)
         {
-            if (entity != null && entity.TryGetComponent(out body) && body.enabled)
+            view = ViewOf(entity);
+            if (view != null && view.HasBody)
             {
                 return true;
             }
 
-            body = null;
+            view = null;
             Debug.Log("The targeted voxel entity does not have an enabled VoxelBody.", entity);
             return false;
         }
 
-        private bool IsProtectedWorld(VoxelEntity entity)
+        /// <summary>
+        /// The centroid of a view's solid voxels, in its own frame. Only an estimate of the centre
+        /// of mass — it ignores per-voxel density — and it is used for the spring visual and the
+        /// hold distance only; the server holds the body by the real centre of mass.
+        /// </summary>
+        private static float3 EstimateCenterLocal(EntityView view)
         {
-            // Flag-based (not reference-based) so it keeps working for entities materialized by /load.
-            return entity != null && entity.IsProtected;
+            centerScratch.Clear();
+            view.Data.CollectSolidVoxelPositions(centerScratch);
+            if (centerScratch.Count == 0)
+            {
+                return new float3(0.5f, 0.5f, 0.5f);
+            }
+
+            double3 sum = double3.zero;
+            for (int i = 0; i < centerScratch.Count; i++)
+            {
+                int3 position = centerScratch[i];
+                sum += new double3(position.x, position.y, position.z);
+            }
+
+            double3 mean = sum / centerScratch.Count;
+            return new float3((float)mean.x, (float)mean.y, (float)mean.z) + 0.5f;
         }
 
         private Ray CenterCameraRay()
@@ -776,25 +947,6 @@ namespace Titania.Interaction
                 : scriptedDragFallbackTarget;
         }
 
-        private static Vector3 CenterOfMassWorld(VoxelBody body, VoxelEntity entity)
-        {
-            VoxelBodyData data = body.GetDataCopy();
-            return entity.transform.TransformPoint(new Vector3(
-                data.massProperties.centerOfMass.x,
-                data.massProperties.centerOfMass.y,
-                data.massProperties.centerOfMass.z));
-        }
-
-        private static void StopBodyMotion(VoxelBody body)
-        {
-            VoxelBodyData data = body.GetDataCopy();
-            Unity.Physics.MotionVelocity velocity = data.motionVelocity;
-            velocity.LinearVelocity = float3.zero;
-            velocity.AngularVelocity = float3.zero;
-            data.motionVelocity = velocity;
-            body.CopyDataFrom(data);
-        }
-
         protected override void HandleMiddleClick()
         {
             if (!AcceptsPlayerInput)
@@ -804,63 +956,62 @@ namespace Titania.Interaction
 
             if (interactionTool == VoxelInteractionTool.EntityCopy)
             {
-                if (clipboard.TryCapture(hitTarget, hit, hitNormal, CurrentViewAxis(), out string result))
-                {
-                    cursorPreview?.Invalidate();
-                }
+                clipboard.TryBeginCapture(
+                    Client,
+                    WorldId,
+                    hitTarget,
+                    hit,
+                    hitNormal,
+                    CurrentViewAxis(),
+                    completed =>
+                    {
+                        // The reply lands a frame or more later; the tool may be gone by then.
+                        if (this == null)
+                        {
+                            return;
+                        }
+
+                        cursorPreview?.Invalidate();
+                        Announce(completed);
+                    },
+                    out string result);
 
                 Announce(result);
                 return;
             }
 
-            Block block = hitTarget.GetBlock(hit);
+            if (hitView == null)
+            {
+                return;
+            }
+
+            Block block = hitView.Data.GetBlock(hit);
             // Announce the pick; the hand inventory (if present) selects the matching palette entry,
             // which is what sets handblock. Writing handblock here is pointless — the inventory
             // re-asserts its cursor's block every frame. Unstocked blocks are ignored by design.
             BlockPicked?.Invoke(block);
             Announce($"Pick {FormatBlock(block.data)}");
-            // The local coordinate is logged because it is the one number a scripted drag needs and
-            // cannot get any other way: it names a voxel in the body's own frame, which stays true
-            // however the body later moves.
-            PhysicsInfo physicsInfo = hitTarget.GetSlot<PhysicsInfo>(SectorSlotId.PhysicsInfo, hit);
-            string physicsKeyMark = IsPhysicsKey(hitTarget, hit) ? " (K)" : string.Empty;
-            Debug.Log(
-                $"Picked block: {block.data} | meta: {hitTarget.GetMeta(hit).data} | " +
-                $"physics: 0x{physicsInfo.data:X2}{physicsKeyMark} | " +
-                $"voxel {hit.x},{hit.y},{hit.z} of {hitTarget.name}");
-        }
 
-        private static bool IsPhysicsKey(VoxelEntity entity, int3 position)
-        {
-            VoxelEntityData data = entity.GetDataCopy();
-            int sectorShift = Sector.SHIFT_IN_BLOCKS + Sector.SHIFT_IN_BRICKS;
-            int3 sectorPosition = new(
-                position.x >> sectorShift,
-                position.y >> sectorShift,
-                position.z >> sectorShift);
-
-            if (!data.sectors.TryGetValue(sectorPosition, out SectorHandle sector))
+            if (Client == null)
             {
-                return false;
+                return;
             }
 
-            int sectorMask = Sector.BRICK_MASK | (Sector.SECTOR_MASK << Sector.SHIFT_IN_BLOCKS);
-            int x = position.x & sectorMask;
-            int y = position.y & sectorMask;
-            int z = position.z & sectorMask;
-            int voxelIndex = Sector.ToBlockIdx(
-                x & Sector.BRICK_MASK,
-                y & Sector.BRICK_MASK,
-                z & Sector.BRICK_MASK);
-            int maskOffset = (voxelIndex >> 6) * sizeof(ulong);
-            ulong mask = sector.Get().GetBrickAux<ulong>(
-                SectorSlotId.PhysicsInfo,
-                x >> Sector.SHIFT_IN_BLOCKS,
-                y >> Sector.SHIFT_IN_BLOCKS,
-                z >> Sector.SHIFT_IN_BLOCKS,
-                maskOffset);
-
-            return (mask & (1UL << (voxelIndex & 63))) != 0;
+            // The local coordinate is logged because it is the one number a scripted drag needs and
+            // cannot get any other way: it names a voxel in the body's own frame, which stays true
+            // however the body later moves. Meta and PhysicsInfo are not replicated, so they come
+            // back from the server as a voxel query.
+            int3 queried = hit;
+            string entityName = hitTarget.name;
+            Client.QueryVoxel(hitTarget.PersistentGuid, queried, 0xFFFF, reply =>
+            {
+                reply.TryGetSlot((SectorSlotId)SectorSlots.TitaniaSectorSlots.Meta, out Meta meta);
+                reply.TryGetSlot(SectorSlotId.PhysicsInfo, out PhysicsInfo physicsInfo);
+                Debug.Log(
+                    $"Picked block: {block.data} | meta: {meta.data} | " +
+                    $"physics: 0x{physicsInfo.data:X2} | " +
+                    $"voxel {queried.x},{queried.y},{queried.z} of {entityName}");
+            }, WorldId);
         }
 
         /// <summary>
@@ -870,7 +1021,12 @@ namespace Titania.Interaction
         /// </summary>
         private void SparkBlock()
         {
-            ushort id = hitTarget.GetBlock(hit).data;
+            if (hitView == null || Client == null)
+            {
+                return;
+            }
+
+            ushort id = hitView.Data.GetBlock(hit).data;
 
             if (!WireBits.IsConductingSubtype(WireBits.Subtype(id)))
             {
@@ -886,17 +1042,21 @@ namespace Titania.Interaction
             }
 
             int subtype = WireBits.Subtype(id);
+            short meta = 0;
+            WriteVoxelsFlags flags = WriteVoxelsFlags.None;
             if (WireBits.IsIdle(id) && WireBits.IsChimeSubtype(subtype))
             {
-                short meta = subtype == WireBits.CoreSubtype
+                meta = subtype == WireBits.CoreSubtype
                     ? ChimeMeta.Zero(add: false)
                     : ChimeMeta.ApplyPrime(ChimeMeta.Zero(add: true),
                         subtype - WireBits.FirstPrimeChimeSubtype);
-                hitTarget.SetMeta(hit, new Meta { data = meta });
+                flags = WriteVoxelsFlags.WriteMeta;
             }
 
             ushort sparkedId = WireBits.WithState(id, WireBits.HeadGroup);
-            hitTarget.SetBlock(hit, new Block(sparkedId));
+            ClearRecords();
+            AddRecord(hit, sparkedId, meta);
+            Client.WriteVoxels(hitTarget.PersistentGuid, Records, flags, WorldId);
             Announce($"Sparked {FormatBlock(sparkedId)}");
         }
 
@@ -919,15 +1079,20 @@ namespace Titania.Interaction
                 return;
             }
 
+            if (hitView == null || Client == null)
+            {
+                return;
+            }
+
             int3 basePosition = hit + hitNormal;
             int3x3 rotation = CurrentPasteRotation();
-            EntityClipboard.Voxel[] voxels = clipboard.Voxels;
-            RefreshEntityCache();
+            VoxelRecord[] voxels = clipboard.Voxels;
+            IReadOnlyList<EntityView> views = Views;
 
             for (int i = 0; i < voxels.Length; i++)
             {
-                int3 position = basePosition + VoxelPlacement.Rotate(rotation, voxels[i].Offset);
-                if (VoxelPlacement.IsOccupied(entityCache, hitTarget, position))
+                int3 position = basePosition + VoxelPlacement.Rotate(rotation, voxels[i].Position);
+                if (VoxelPlacement.IsOccupied(views, hitView, position))
                 {
                     Announce("Blocked");
                     return;
@@ -938,17 +1103,25 @@ namespace Titania.Interaction
             {
                 // Frozen on arrival, as a free-floating copy that immediately falls apart against
                 // whatever it was aligned to is almost never what the placement was aiming for.
-                VoxelEntity pasted = CreateAlignedDetachedEntity(
-                    basePosition,
-                    $"{clipboard.SourceName} (Copy)",
-                    true);
+                Guid128 guid = NewGuid();
+                SpawnEntity(
+                    guid,
+                    DetachedEntityPose(hitView, basePosition),
+                    isStatic: true,
+                    $"{clipboard.SourceName} (Copy)");
 
-                WriteClipboardInto(pasted, DetachedEntityBlockPosition, rotation);
+                FillRecordsFromClipboard(DetachedEntityBlockPosition, rotation);
+                Client.WriteVoxels(guid, Records, WriteVoxelsFlags.WriteMeta, WorldId);
                 Announce($"Pasted {clipboard.SourceName} (detached)");
                 return;
             }
 
-            WriteClipboardInto(hitTarget, basePosition, rotation);
+            FillRecordsFromClipboard(basePosition, rotation);
+            Client.WriteVoxels(
+                hitTarget.PersistentGuid,
+                Records,
+                WriteVoxelsFlags.AllOrNothing | WriteVoxelsFlags.WriteMeta,
+                WorldId);
             Announce($"Pasted {clipboard.SourceName}");
         }
 
@@ -965,29 +1138,31 @@ namespace Titania.Interaction
                 return;
             }
 
+            if (Client == null)
+            {
+                return;
+            }
+
             Ray cameraRay = CenterCameraRay();
-            Vector3 spawnPoint = cameraRay.origin + cameraRay.direction * copySpawnDistance;
+            float3 spawnPoint = (float3)(cameraRay.origin + cameraRay.direction * copySpawnDistance);
+            var pose = new RigidTransform(
+                quaternion.identity,
+                spawnPoint - (float3)DetachedEntityBlockPosition - 0.5f);
 
-            GameObject obj = new GameObject($"{clipboard.SourceName} (Copy)");
-            obj.SetActive(false);
-            Transform objTransform = obj.transform;
-            objTransform.SetPositionAndRotation(
-                spawnPoint - new Vector3(
-                    DetachedEntityBlockPosition.x + 0.5f,
-                    DetachedEntityBlockPosition.y + 0.5f,
-                    DetachedEntityBlockPosition.z + 0.5f),
-                Quaternion.identity);
+            Guid128 guid = NewGuid();
+            SpawnEntity(guid, pose, isStatic: false, $"{clipboard.SourceName} (Copy)");
 
-            var entity = obj.AddComponent<VoxelEntity>();
-            entity.IsStatic = false; // Awake consumes this, so it must be set while inactive
-            var body = obj.AddComponent<VoxelBody>();
-            obj.SetActive(true);
-
-            WriteClipboardInto(entity, DetachedEntityBlockPosition, VoxelPlacement.Identity);
+            FillRecordsFromClipboard(DetachedEntityBlockPosition, VoxelPlacement.Identity);
+            Client.WriteVoxels(guid, Records, WriteVoxelsFlags.WriteMeta, WorldId);
 
             if (launchSpeed > 0.0f)
             {
-                body.AddForce(cameraRay.direction * launchSpeed, VoxelBodyForceMode.VelocityChange);
+                Client.AddForce(
+                    VoxelBodyForceCommand.Force(
+                        guid,
+                        (float3)cameraRay.direction * launchSpeed,
+                        VoxelBodyForceMode.VelocityChange),
+                    WorldId);
                 Announce($"Shot {clipboard.SourceName}");
                 return;
             }
@@ -995,14 +1170,18 @@ namespace Titania.Interaction
             Announce($"Dropped {clipboard.SourceName}");
         }
 
-        private void WriteClipboardInto(VoxelEntity entity, int3 origin, int3x3 rotation)
+        /// <summary>
+        /// Fills the record buffer with the whole copy buffer, placed at <paramref name="origin"/>
+        /// and turned by <paramref name="rotation"/>. Writes nothing; the caller sends the batch.
+        /// </summary>
+        private void FillRecordsFromClipboard(int3 origin, int3x3 rotation)
         {
-            EntityClipboard.Voxel[] voxels = clipboard.Voxels;
+            VoxelRecord[] voxels = clipboard.Voxels;
+            ClearRecords();
             for (int i = 0; i < voxels.Length; i++)
             {
-                int3 position = origin + VoxelPlacement.Rotate(rotation, voxels[i].Offset);
-                entity.SetBlock(position, new Block(voxels[i].BlockId));
-                entity.SetMeta(position, new Meta { data = voxels[i].MetaData });
+                int3 position = origin + VoxelPlacement.Rotate(rotation, voxels[i].Position);
+                AddRecord(position, voxels[i].Block, voxels[i].Meta);
             }
         }
 
@@ -1034,13 +1213,6 @@ namespace Titania.Interaction
                 CurrentViewAxis());
         }
 
-        // AllEntities builds a fresh list on every read, so it is pulled once per preview rebuild
-        // or per placement rather than per voxel.
-        private void RefreshEntityCache()
-        {
-            entityCache = targetWorld != null ? targetWorld.AllEntities : null;
-        }
-
         #endregion
 
         #region Cursor preview
@@ -1053,7 +1225,7 @@ namespace Titania.Interaction
         {
             cursorPreview ??= new VoxelCursorPreview(transform);
 
-            if (!AcceptsPlayerInput || CursorPreviewSuppressed || !hitted || hitTarget == null)
+            if (!AcceptsPlayerInput || CursorPreviewSuppressed || !hitted || hitTarget == null || hitView == null)
             {
                 cursorPreview.Hide();
                 return;
@@ -1105,7 +1277,7 @@ namespace Titania.Interaction
             GenerateStamp(placing: false);
             foreach (int3 cell in shapeCells)
             {
-                if (!hitTarget.GetBlock(cell).isEmpty)
+                if (!hitView.Data.GetBlock(cell).isEmpty)
                 {
                     cursorPreview.Add(cell, BreakColor);
                 }
@@ -1114,7 +1286,7 @@ namespace Titania.Interaction
             GenerateStamp(placing: true);
             foreach (int3 cell in shapeCells)
             {
-                if (hitTarget.GetBlock(cell).isEmpty)
+                if (hitView.Data.GetBlock(cell).isEmpty)
                 {
                     cursorPreview.Add(cell, PlaceColor);
                 }
@@ -1170,7 +1342,7 @@ namespace Titania.Interaction
             int3 basePosition = hit + hitNormal;
             int3x3 rotation = VoxelPlacement.AlignedRotation(
                 clipboard.PickNormal, clipboard.PickViewAxis, -hitNormal, viewAxis);
-            RefreshEntityCache();
+            IReadOnlyList<EntityView> views = Views;
             EnsurePasteVisibleOffsets(rotation);
 
             float fadeStart = pasteVisibleRadius * 0.65f;
@@ -1187,7 +1359,7 @@ namespace Titania.Interaction
             for (int i = 0; i < pasteVisibleOffsets.Count; i++)
             {
                 bool cellBlocked = VoxelPlacement.IsOccupied(
-                    entityCache, hitTarget, basePosition + pasteVisibleOffsets[i]);
+                    views, hitView, basePosition + pasteVisibleOffsets[i]);
                 pasteVisibleBlocked[i] = cellBlocked;
                 anyBlocked |= cellBlocked;
             }
@@ -1238,11 +1410,11 @@ namespace Titania.Interaction
 
             float radius = Mathf.Max(1.0f, pastePreviewRadius);
             int radiusSquared = Mathf.CeilToInt(radius * radius);
-            EntityClipboard.Voxel[] voxels = clipboard.Voxels;
+            VoxelRecord[] voxels = clipboard.Voxels;
 
             for (int i = 0; i < voxels.Length; i++)
             {
-                int3 offset = VoxelPlacement.Rotate(rotation, voxels[i].Offset);
+                int3 offset = VoxelPlacement.Rotate(rotation, voxels[i].Position);
                 if (LengthSquared(offset) <= radiusSquared)
                 {
                     pasteVisibleOffsets.Add(offset);

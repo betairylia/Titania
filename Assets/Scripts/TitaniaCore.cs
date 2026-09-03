@@ -6,6 +6,7 @@ using UnityEngine;
 using Caelix;
 using Caelix.Rendering.Meshing;
 using Caelix.Simulation;
+using Titania.Interaction;
 using Vector3 = System.Numerics.Vector3;
 
 namespace Dynamics
@@ -65,6 +66,10 @@ namespace Dynamics
 
             host.EnsureInitialized();
             world = host.World;
+
+            // Titania's own command, query, and event types. Registered before anything sends one,
+            // and before the chime handler below, so ids agree on both ends.
+            TitaniaNetTypes.EnsureRegistered(host);
             // renderer = FindFirstObjectByType<CaelixRenderer>();
             // meshingRenderer = FindFirstObjectByType<VoxelMeshRendererComponent>();
             // rayCaster = FindFirstObjectByType<VoxelRayCast>();
