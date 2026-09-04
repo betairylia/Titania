@@ -790,6 +790,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: DevConsole
       objectReference: {fileID: 0}
+    - target: {fileID: 927502023041013503, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 927502023041013503, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 1235377780743516801, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 1235377780743516801, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
@@ -799,8 +811,20 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1295449646526717075, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
+      propertyPath: m_PixelPerfect
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295449646526717075, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7381293524286429453, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
+      propertyPath: m_text
+      value: <color=#FFCCAA><noparse>Press ` open console</noparse></color>
+      objectReference: {fileID: 0}
+    - target: {fileID: 7381293524286429453, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 7381293524286429453, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
       propertyPath: m_hasFontAssetChanged
@@ -886,6 +910,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8432554099636589287, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
+      propertyPath: m_UiScaleMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8432554099636589287, guid: 225ab2e3513f2b747a380ce4523ab8d8, type: 3}
+      propertyPath: m_ReferencePixelsPerUnit
+      value: 100
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -920,7 +952,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 5
+  m_Intensity: 25
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -2426,7 +2458,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1161193842
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2465,7 +2497,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c6a6bfa3fd34e77bdb2bb2dc63ff1d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix::Caelix.VL32FileLoader
-  vl32FilePath: F:\RP_Games\Caelix-family\Caelix\StressTest~\san-miguel.2048.vl32
+  vl32FilePath: F:\RP_Games\Caelix-family\Caelix\StressTest~\san-miguel.4096.vl32
   swapYAndZ: 0
   loadAsStone: 1
 --- !u!114 &1161193845
@@ -2621,7 +2653,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1262035196
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3139,6 +3171,7 @@ GameObject:
   - component: {fileID: 1323362756}
   - component: {fileID: 1323362758}
   - component: {fileID: 1323362757}
+  - component: {fileID: 1323362759}
   m_Layer: 0
   m_Name: Caelix
   m_TagString: Untagged
@@ -3168,7 +3201,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1323362751}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 21d979c72cc16984587e02446140a1e7, type: 3}
   m_Name: 
@@ -3195,6 +3228,7 @@ MonoBehaviour:
   physicsWorld: {fileID: 1323362758}
   rayCaster: {fileID: 330585551}
   rayTracedRenderer: {fileID: 1323362753}
+  rayQueryRenderer: {fileID: 1323362759}
   meshingRenderer: {fileID: 1323362756}
   targetTPS: 60
   driveFixedTimestep: 1
@@ -3286,6 +3320,26 @@ MonoBehaviour:
   enableContactProfiling: 1
   contactProfilingLogInterval: 60
   contactProfilingAverage: 1
+--- !u!114 &1323362759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323362751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1c8b22090813394cadbdebc2f1f4715, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Caelix::Caelix.Rendering.RayQuery.CaelixRayQueryRenderer
+  host: {fileID: 0}
+  brickMat: {fileID: 2100000, guid: f5f7eddbc97938f47aa80c5e85b42965, type: 2}
+  autoTick: 0
+  pageCapacityLimitBricks: 2097152
+  instanceCount: 0
+  poolPages: 0
+  poolLiveBricks: 0
+  poolCapacityBricks: 0
 --- !u!1 &1335252741
 GameObject:
   m_ObjectHideFlags: 0

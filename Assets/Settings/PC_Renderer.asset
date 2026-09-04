@@ -14,10 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Caelix::CaelixRendererFeature
   m_Active: 1
   tracer: {fileID: 4807578003741378534, guid: bff544cbe0384a8409d64cfca7bef279, type: 3}
+  backend: 1
+  rayQueryTracer: {fileID: 7200000, guid: aaa84b0e36880b34b9357a9facf9a0c9, type: 3}
   indirectPipelineShader: {fileID: 4800000, guid: 96cc1c6f5c8a4f8a98fd70a9d7d3ad4e, type: 3}
   indirectATrousShader: {fileID: 4800000, guid: a60ea48abaf34144a879c32616e87010, type: 3}
   postProcessMaterialFlip: {fileID: 2100000, guid: 8840ef036211180419e16f4e18e1b94d, type: 2}
-  maximumAverageFrames: 10
+  maximumAverageFrames: 12
   buildAccelerationStructure: 1
   bounceCountOpaque: 4
   bounceCountTransparent: 2
@@ -32,12 +34,12 @@ MonoBehaviour:
       radius: 7
       distanceSigma: 18
     aTrous:
-      iterations: 6
+      iterations: 5
       useFaceHash: 0
       jitterTaps: 1
       normalPower: 64
       depthTolerance: 0.2
-      relativeDepthTolerance: 0.005
+      relativeDepthTolerance: 0.0003
       radianceSigma: 4
   resolveDeltaCheckerboard: 1
   colorResolve:
