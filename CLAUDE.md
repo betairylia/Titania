@@ -48,6 +48,8 @@ are about to modify* (game changes → Titania; engine changes → Caelix; physi
   `python Tools/generate_block_palette.py [--list]` → `Tools/BlockPalette.png`. One 16 px square per
   `BlockDefinitions.csv` row that has an albedo (colourless `*_H`/`*_T` rows skipped, duplicate
   colours kept), packed CSV-order into a near-square grid on black. `--cell/--cols/--bg/--out`.
+  `--annotated` renders the human-readable version with labelled category sections
+  (natural / electronic / crystal / solid / emissive) → `Tools/BlockPalette_Annotated.png`.
 - **Tests**: NUnit Editor tests live in the package-specific `Tests` folders. The packages are registered as
   `testable`, so they run in this project's Unity Test Runner (in-editor; ask the user to run them).
 - **In-game**: working scene is `Assets/Caelix/Scenes/SampleScene.unity`. Dev console on

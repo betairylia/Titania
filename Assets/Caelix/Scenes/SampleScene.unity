@@ -390,7 +390,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &222511519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -398,7 +398,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 222511518}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
   m_Name: 
@@ -418,7 +418,7 @@ MonoBehaviour:
     FieldOfView: 60.000004
     OrthographicSize: 5
     NearClipPlane: 0.3
-    FarClipPlane: 1000
+    FarClipPlane: 6000
     Dutch: 0
     ModeOverride: 0
     PhysicalProperties:
@@ -442,8 +442,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 222511518}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.03315951, y: -0.61029994, z: -0.025582358, w: -0.7910626}
-  m_LocalPosition: {x: 833.09564, y: 62.21909, z: 353.72598}
+  m_LocalRotation: {x: 0.023644466, y: 0.6570543, z: -0.020626534, w: 0.75319}
+  m_LocalPosition: {x: 3340.4204, y: 919.3835, z: 1525.0676}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -952,7 +952,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 25
+  m_Intensity: 5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -1202,7 +1202,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fead0b37c6f403c9e0314ce949936df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Titania.SimpleInfWorldLoader
-  allowParallelization: 0
   loadCenter: {fileID: 330585546}
   sectorLoadBounds:
     x: 16
@@ -2458,7 +2457,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1161193842
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2704,14 +2703,64 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1262035195}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
-  voxFilePath: Vox/monu9.vox
+  voxFilePath: Vox/Titania/Caelix_Aelthir_Fairytale_Citadel_v3.vox
   LoadAsStone: 0
-  blockConversionPalette: []
+  blockConversionPalette:
+  - voxPaletteId: 1
+    voxColor:
+      serializedVersion: 2
+      rgba: 4290230199
+    targetBlockId: 32775
+  - voxPaletteId: 2
+    voxColor:
+      serializedVersion: 2
+      rgba: 4287081164
+    targetBlockId: 33811
+  - voxPaletteId: 3
+    voxColor:
+      serializedVersion: 2
+      rgba: 4284240455
+    targetBlockId: 32777
+  - voxPaletteId: 4
+    voxColor:
+      serializedVersion: 2
+      rgba: 4290432051
+    targetBlockId: 33792
+  - voxPaletteId: 5
+    voxColor:
+      serializedVersion: 2
+      rgba: 4281891912
+    targetBlockId: 32771
+  - voxPaletteId: 6
+    voxColor:
+      serializedVersion: 2
+      rgba: 4284005009
+    targetBlockId: 32770
+  - voxPaletteId: 7
+    voxColor:
+      serializedVersion: 2
+      rgba: 4282601316
+    targetBlockId: 32774
+  - voxPaletteId: 8
+    voxColor:
+      serializedVersion: 2
+      rgba: 4288901873
+    targetBlockId: 32772
+  - voxPaletteId: 9
+    voxColor:
+      serializedVersion: 2
+      rgba: 4288466576
+    targetBlockId: 428
+  - voxPaletteId: 10
+    voxColor:
+      serializedVersion: 2
+      rgba: 4285911547
+    targetBlockId: 33957
 --- !u!114 &1262035201
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2719,7 +2768,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1262035195}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
   m_Name: 
@@ -3208,7 +3257,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Caelix::CaelixRenderer
   host: {fileID: 1323362755}
   brickMat: {fileID: 2100000, guid: f5f7eddbc97938f47aa80c5e85b42965, type: 2}
+  brickStorage: 0
+  pageCapacityLimitBricks: 262144
   instanceCount: 1024
+  poolPages: 0
+  poolLiveBricks: 0
+  poolCapacityBricks: 0
   numAABB: 0
   repeat: {x: 0, y: 0}
   useRandomAABB: 0
@@ -3333,7 +3387,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Caelix::Caelix.Rendering.RayQuery.CaelixRayQueryRenderer
   host: {fileID: 0}
-  brickMat: {fileID: 2100000, guid: f5f7eddbc97938f47aa80c5e85b42965, type: 2}
+  brickMat: {fileID: 0}
   autoTick: 0
   pageCapacityLimitBricks: 2097152
   instanceCount: 0
@@ -3742,6 +3796,7 @@ Transform:
   - {fileID: 418377514}
   - {fileID: 1096133962}
   - {fileID: 1262035198}
+  - {fileID: 2087966551}
   - {fileID: 1017118447}
   - {fileID: 353108811}
   - {fileID: 640496240}
@@ -4155,7 +4210,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1664823312
 Transform:
   m_ObjectHideFlags: 0
@@ -4585,6 +4640,194 @@ Transform:
   - {fileID: 912271789}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2087966550
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2087966551}
+  - component: {fileID: 2087966554}
+  - component: {fileID: 2087966553}
+  - component: {fileID: 2087966552}
+  m_Layer: 0
+  m_Name: Last Bloom Sanctuary
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &2087966551
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087966550}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1451126157}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2087966552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087966550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0f6f86841d24f719cbe0b58bb487ec4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Caelix::Caelix.VoxFileLoader
+  voxFilePath: Vox/Titania/last-bloom-sanctuary.vox
+  LoadAsStone: 0
+  blockConversionPalette:
+  - voxPaletteId: 1
+    voxColor:
+      serializedVersion: 2
+      rgba: 4281545523
+    targetBlockId: 32768
+  - voxPaletteId: 2
+    voxColor:
+      serializedVersion: 2
+      rgba: 4279907148
+    targetBlockId: 32769
+  - voxPaletteId: 3
+    voxColor:
+      serializedVersion: 2
+      rgba: 4284005009
+    targetBlockId: 32770
+  - voxPaletteId: 4
+    voxColor:
+      serializedVersion: 2
+      rgba: 4281891912
+    targetBlockId: 32771
+  - voxPaletteId: 5
+    voxColor:
+      serializedVersion: 2
+      rgba: 4288901873
+    targetBlockId: 32772
+  - voxPaletteId: 7
+    voxColor:
+      serializedVersion: 2
+      rgba: 4282601316
+    targetBlockId: 32774
+  - voxPaletteId: 8
+    voxColor:
+      serializedVersion: 2
+      rgba: 4290230199
+    targetBlockId: 32775
+  - voxPaletteId: 9
+    voxColor:
+      serializedVersion: 2
+      rgba: 4287927444
+    targetBlockId: 32776
+  - voxPaletteId: 10
+    voxColor:
+      serializedVersion: 2
+      rgba: 4284240455
+    targetBlockId: 32777
+  - voxPaletteId: 11
+    voxColor:
+      serializedVersion: 2
+      rgba: 4283053862
+    targetBlockId: 33192
+  - voxPaletteId: 13
+    voxColor:
+      serializedVersion: 2
+      rgba: 4288642398
+    targetBlockId: 33200
+  - voxPaletteId: 15
+    voxColor:
+      serializedVersion: 2
+      rgba: 4294900724
+    targetBlockId: 33194
+  - voxPaletteId: 16
+    voxColor:
+      serializedVersion: 2
+      rgba: 4293302656
+    targetBlockId: 427
+  - voxPaletteId: 17
+    voxColor:
+      serializedVersion: 2
+      rgba: 4288466576
+    targetBlockId: 428
+  - voxPaletteId: 18
+    voxColor:
+      serializedVersion: 2
+      rgba: 4284994047
+    targetBlockId: 429
+  - voxPaletteId: 19
+    voxColor:
+      serializedVersion: 2
+      rgba: 4283784177
+    targetBlockId: 430
+  - voxPaletteId: 20
+    voxColor:
+      serializedVersion: 2
+      rgba: 4291602615
+    targetBlockId: 431
+  - voxPaletteId: 34
+    voxColor:
+      serializedVersion: 2
+      rgba: 4291607295
+    targetBlockId: 33803
+  - voxPaletteId: 39
+    voxColor:
+      serializedVersion: 2
+      rgba: 4287081164
+    targetBlockId: 33811
+  - voxPaletteId: 52
+    voxColor:
+      serializedVersion: 2
+      rgba: 4285911547
+    targetBlockId: 33957
+  - voxPaletteId: 54
+    voxColor:
+      serializedVersion: 2
+      rgba: 4293846470
+    targetBlockId: 33959
+--- !u!114 &2087966553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087966550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7ab615e27f4e0ab874145c3883cf33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Caelix.Physics::Caelix.VoxelBody
+  _accuratePhysics: 1
+--- !u!114 &2087966554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087966550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9fe72780a21d749a954e4765894756, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Caelix.Core::Caelix.VoxelEntity
+  isStatic: 1
+  isProtected: 0
+  excludeFromWorldSave: 0
+  host: {fileID: 0}
+  persistentGuidValue:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
 --- !u!1 &2093278290
 GameObject:
   m_ObjectHideFlags: 0

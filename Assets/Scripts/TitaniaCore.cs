@@ -57,7 +57,7 @@ namespace Dynamics
 
         void Start()
         {
-            host = CaelixHost.Any;
+            host = CaelixHost.Current;
             if (host == null)
             {
                 Debug.LogError("TitaniaCore: no CaelixHost in the scene.", this);

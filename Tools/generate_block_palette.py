@@ -135,5 +135,84 @@ def main():
         print("skipped %d colourless row(s): %s" % (len(skipped), ", ".join(skipped)))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--annotated" not in sys.argv:
     main()
+
+
+# ---------------------------------------------------------------------------
+# Annotated layout (--annotated): labelled category sections, for humans.
+# Categories are derived from the CSV row order / name prefix / id range.
+# ---------------------------------------------------------------------------
+
+def categorise(name, block_id, emission):
+    if name.startswith("ACL_"):
+        return "EMISSIVE BLOCKS"
+    if name.startswith("PC"):
+        return "SOLID BLOCKS"
+    if block_id < 0x8000:
+        return "CRYSTAL BLOCKS (transparent)"
+    if name in ("CONDUCTOR", "MOTOR", "M_CORE") or name.startswith("ELEC_") or name.startswith("M_"):
+        return "ELECTRONIC BLOCKS"
+    return "NATURAL BLOCKS"
+
+
+CATEGORY_ORDER = ["NATURAL BLOCKS", "ELECTRONIC BLOCKS", "CRYSTAL BLOCKS (transparent)",
+                  "SOLID BLOCKS", "EMISSIVE BLOCKS"]
+
+
+def read_rows(csv_path):
+    rows = []
+    with open(csv_path, "r") as handle:
+        for row in csv.DictReader(handle):
+            if any(not (row.get(c) or "").strip() for c in ALBEDO_COLUMNS):
+                continue
+            rgb = tuple(to_byte(float(row[c])) for c in ALBEDO_COLUMNS)
+            rows.append((row["name"], int(row["id"], 16), rgb))
+    return rows
+
+
+def build_annotated(rows, cell=40, gap=6, cols=13, background=(16, 16, 20)):
+    from PIL import ImageDraw, ImageFont
+    try:
+        font = ImageFont.truetype("segoeui.ttf", 18)
+    except OSError:
+        font = ImageFont.load_default()
+    groups = {}
+    for name, bid, rgb in rows:
+        groups.setdefault(categorise(name, bid, None), []).append(rgb)
+    margin, title_h, section_gap = 32, 34, 28
+    width = margin * 2 + cols * (cell + gap) - gap
+    height = margin
+    for cat in CATEGORY_ORDER:
+        n = len(groups.get(cat, []))
+        if not n:
+            continue
+        height += title_h + math.ceil(n / cols) * (cell + gap) + section_gap
+    img = Image.new("RGB", (width, height), background)
+    draw = ImageDraw.Draw(img)
+    y = margin
+    for cat in CATEGORY_ORDER:
+        colors = groups.get(cat, [])
+        if not colors:
+            continue
+        draw.text((margin, y), cat, fill=(235, 235, 240), font=font)
+        tw = draw.textlength(cat, font=font)
+        draw.line((margin + tw + 12, y + 11, width - margin, y + 11), fill=(60, 60, 68), width=1)
+        y += title_h
+        for i, rgb in enumerate(colors):
+            x = margin + (i % cols) * (cell + gap)
+            yy = y + (i // cols) * (cell + gap)
+            draw.rectangle((x, yy, x + cell - 1, yy + cell - 1), fill=rgb)
+        y += math.ceil(len(colors) / cols) * (cell + gap) + section_gap
+    return img
+
+
+if __name__ == "__main__" and "--annotated" in sys.argv:
+    sys.argv.remove("--annotated")
+    out = os.path.join(REPO_ROOT, "Tools", "BlockPalette_Annotated.png")
+    for i, a in enumerate(sys.argv):
+        if a == "--out" and i + 1 < len(sys.argv):
+            out = sys.argv[i + 1]
+    build_annotated(read_rows(DEFAULT_CSV)).save(out)
+    print("wrote", out)
+    sys.exit(0)
