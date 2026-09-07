@@ -3026,7 +3026,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c6a6bfa3fd34e77bdb2bb2dc63ff1d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix::Caelix.VL32FileLoader
-  vl32FilePath: F:\RP_Games\Caelix-family\Caelix\StressTest~\san-miguel.2048.vl32
+  vl32FilePath: F:\RP_Games\Caelix-family\VoxelTestScenes\san-miguel.2048.vl32
   swapYAndZ: 0
   loadAsStone: 1
 --- !u!114 &1161193845
@@ -3077,7 +3077,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c6a6bfa3fd34e77bdb2bb2dc63ff1d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix::Caelix.VL32FileLoader
-  vl32FilePath: F:\RP_Games\Caelix-family\Caelix\StressTest~\san-miguel.8192.vl32
+  vl32FilePath: F:\RP_Games\Caelix-family\VoxelTestScenes\san-miguel.8192.vl32
   swapYAndZ: 0
   loadAsStone: 1
 --- !u!4 &1229203752 stripped

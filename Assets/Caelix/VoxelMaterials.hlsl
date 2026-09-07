@@ -4,7 +4,7 @@
 
 #include "Packages/ink.irylia.caelix/Runtime/Rendering/Shaders/def/CaelixUtils.hlsl"
 
-#define GET_MATERIAL GetMaterial
+#define GET_MATERIAL GetMaterial_Color
 
 struct VoxelMaterial
 {

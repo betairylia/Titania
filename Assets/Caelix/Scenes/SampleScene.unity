@@ -510,7 +510,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 6000
+  far clip plane: 32768
   field of view: 60.000004
   orthographic: 0
   orthographic size: 5
@@ -2448,6 +2448,7 @@ GameObject:
   - component: {fileID: 1161193846}
   - component: {fileID: 1161193845}
   - component: {fileID: 1161193844}
+  - component: {fileID: 1161193848}
   - component: {fileID: 1161193847}
   - component: {fileID: 1161193843}
   - component: {fileID: 1161193842}
@@ -2547,7 +2548,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c6a6bfa3fd34e77bdb2bb2dc63ff1d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix::Caelix.VL32FileLoader
-  vl32FilePath: F:\RP_Games\Caelix-family\Caelix\StressTest~\san-miguel.8192.vl32
+  vl32FilePath: F:\RP_Games\Caelix-family\VoxelTestScenes\epic-citadel-castle.8192.alpha.vl32
+  swapYAndZ: 0
+  loadAsStone: 0
+--- !u!114 &1161193848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1161193841}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6a6bfa3fd34e77bdb2bb2dc63ff1d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Caelix::Caelix.VL32FileLoader
+  vl32FilePath: F:\RP_Games\Caelix-family\VoxelTestScenes\san-miguel.8192.vl32
   swapYAndZ: 0
   loadAsStone: 1
 --- !u!4 &1229203752 stripped
@@ -3289,7 +3305,7 @@ MonoBehaviour:
   doAlienPropagation: 1
   alienMotionDirtyMask: 0
   alienIncludeMovingBricks: 0
-  freeze: 0
+  freeze: 1
   autoLoadOnStart: 0
   saveLoadPath: 
 --- !u!114 &1323362756
@@ -3968,7 +3984,7 @@ MonoBehaviour:
     FieldOfView: 60.000004
     OrthographicSize: 5
     NearClipPlane: 0.3
-    FarClipPlane: 6000
+    FarClipPlane: 32768
     Dutch: 0
     ModeOverride: 0
     PhysicalProperties:
@@ -3997,7 +4013,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FreeCam
   movementSpeed: 10
-  fastMovementSpeed: 150
+  fastMovementSpeed: 500
   freeLookSensitivity: 3
   zoomSensitivity: 10
   fastZoomSensitivity: 50
@@ -4210,7 +4226,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1664823312
 Transform:
   m_ObjectHideFlags: 0

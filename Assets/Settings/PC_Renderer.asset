@@ -51,7 +51,7 @@ MonoBehaviour:
   temporalRadianceDepthRejection: 1
   temporalRadianceDepthTolerance: 0.1
   temporalRadianceRelativeDepthTolerance: 0.005
-  temporalRadianceNormalRejection: 1
+  temporalRadianceNormalRejection: 0
   temporalRadianceNormalThreshold: 0.85
   temporalRadianceBilinearHistory: 1
   debugView: 0
