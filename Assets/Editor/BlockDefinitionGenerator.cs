@@ -208,7 +208,11 @@ namespace Titania.Editor
             builder.AppendLine();
             builder.AppendLine("#include \"Packages/ink.irylia.caelix/Runtime/Rendering/Shaders/def/CaelixUtils.hlsl\"");
             builder.AppendLine();
+            builder.AppendLine("#if defined(CAELIX_PACKED_SCENE_COLOR)");
+            builder.AppendLine("#define GET_MATERIAL GetMaterial_Color");
+            builder.AppendLine("#else");
             builder.AppendLine("#define GET_MATERIAL GetMaterial");
+            builder.AppendLine("#endif");
             builder.AppendLine();
             builder.AppendLine("struct VoxelMaterial");
             builder.AppendLine("{");
@@ -250,22 +254,7 @@ namespace Titania.Editor
             builder.AppendLine("    }");
             builder.AppendLine("}");
             builder.AppendLine();
-            builder.AppendLine("// Pure color voxels");
-            builder.AppendLine("static VoxelMaterial GetMaterial_Color(int ID)");
-            builder.AppendLine("{");
-            builder.AppendLine("    VoxelMaterial mat;");
-            builder.AppendLine();
-            builder.AppendLine("    float3 color = float3(((ID >> 11) & 0x1F) / 31.0, ((ID >> 6) & 0x1F) / 31.0, ((ID >> 1) & 0x1F) / 31.0);");
-            builder.AppendLine("    mat.albedo = color * (1 - (ID & 0x1));");
-            builder.AppendLine("    mat.emission = color * (ID & 0x1) * 1.0;");
-            builder.AppendLine();
-            builder.AppendLine("    mat.smoothness = 0.0;");
-            builder.AppendLine("    mat.metallic = 0.0;");
-            builder.AppendLine("    mat.IOR = 1;");
-            builder.AppendLine("    mat.extinction = 0;");
-            builder.AppendLine();
-            builder.AppendLine("    return mat;");
-            builder.AppendLine("}");
+            builder.AppendLine("#include \"Packages/ink.irylia.caelix/Runtime/Rendering/Shaders/def/CaelixPackedSceneMaterial.hlsl\"");
 
             return builder.ToString();
         }

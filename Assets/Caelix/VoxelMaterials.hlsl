@@ -4,7 +4,11 @@
 
 #include "Packages/ink.irylia.caelix/Runtime/Rendering/Shaders/def/CaelixUtils.hlsl"
 
+#if defined(CAELIX_PACKED_SCENE_COLOR)
 #define GET_MATERIAL GetMaterial_Color
+#else
+#define GET_MATERIAL GetMaterial
+#endif
 
 struct VoxelMaterial
 {
@@ -3826,19 +3830,4 @@ static VoxelMaterial GetMaterial(int ID)
     }
 }
 
-// Pure color voxels
-static VoxelMaterial GetMaterial_Color(int ID)
-{
-    VoxelMaterial mat;
-
-    float3 color = float3(((ID >> 11) & 0x1F) / 31.0, ((ID >> 6) & 0x1F) / 31.0, ((ID >> 1) & 0x1F) / 31.0);
-    mat.albedo = color * (1 - (ID & 0x1));
-    mat.emission = color * (ID & 0x1) * 1.0;
-
-    mat.smoothness = 0.0;
-    mat.metallic = 0.0;
-    mat.IOR = 1;
-    mat.extinction = 0;
-
-    return mat;
-}
+#include "Packages/ink.irylia.caelix/Runtime/Rendering/Shaders/def/CaelixPackedSceneMaterial.hlsl"
