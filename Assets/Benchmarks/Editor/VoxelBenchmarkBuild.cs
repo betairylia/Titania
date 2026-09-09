@@ -23,7 +23,7 @@ namespace Titania.Benchmarks
             var host = new GameObject("Benchmark Host").AddComponent<CaelixHost>();
             var renderer = new GameObject("Voxel Renderer").AddComponent<CaelixRayQueryRenderer>();
             renderer.brickMat = AssetDatabase.LoadAssetAtPath<Material>(
-                "Packages/ink.irylia.caelix/Runtime/Resources/Caelix_BrickRTTest.mat");
+                "Packages/ink.irylia.caelix/Runtime/Resources/Caelix_AabbInstance.mat");
             if (renderer.brickMat == null) throw new InvalidOperationException("Brick material missing");
             var settings = new SerializedObject(host);
             settings.FindProperty("rayQueryRenderer").objectReferenceValue = renderer;

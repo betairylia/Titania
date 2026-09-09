@@ -3232,7 +3232,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1323362752}
   - component: {fileID: 1323362755}
-  - component: {fileID: 1323362753}
   - component: {fileID: 1323362756}
   - component: {fileID: 1323362758}
   - component: {fileID: 1323362757}
@@ -3259,30 +3258,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1323362753
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1323362751}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21d979c72cc16984587e02446140a1e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Caelix::CaelixRenderer
-  host: {fileID: 1323362755}
-  brickMat: {fileID: 2100000, guid: f5f7eddbc97938f47aa80c5e85b42965, type: 2}
-  brickStorage: 0
-  pageCapacityLimitBricks: 262144
-  instanceCount: 1024
-  poolPages: 0
-  poolLiveBricks: 0
-  poolCapacityBricks: 0
-  numAABB: 0
-  repeat: {x: 0, y: 0}
-  useRandomAABB: 0
-  autoTick: 0
 --- !u!114 &1323362755
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3297,7 +3272,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Caelix::Caelix.CaelixWorld
   physicsWorld: {fileID: 1323362758}
   rayCaster: {fileID: 330585551}
-  rayTracedRenderer: {fileID: 1323362753}
   rayQueryRenderer: {fileID: 1323362759}
   meshingRenderer: {fileID: 1323362756}
   targetTPS: 60
@@ -3342,7 +3316,7 @@ MonoBehaviour:
   showOnStart: 0
   toggleKey: 112
   orbitToggleKey: 111
-  rayTracingRenderer: {fileID: 1323362753}
+  rayQueryRenderer: {fileID: 1323362759}
   meshRendererComponent: {fileID: 1323362756}
   voxelWorld: {fileID: 0}
   showSectorBorders: 0

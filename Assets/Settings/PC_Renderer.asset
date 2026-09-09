@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: CaelixRendererFeature
   m_EditorClassIdentifier: Caelix::CaelixRendererFeature
   m_Active: 1
-  tracer: {fileID: 4807578003741378534, guid: bff544cbe0384a8409d64cfca7bef279, type: 3}
-  backend: 1
   rayQueryTracer: {fileID: 7200000, guid: aaa84b0e36880b34b9357a9facf9a0c9, type: 3}
   indirectPipelineShader: {fileID: 4800000, guid: 96cc1c6f5c8a4f8a98fd70a9d7d3ad4e, type: 3}
   indirectATrousShader: {fileID: 4800000, guid: a60ea48abaf34144a879c32616e87010, type: 3}
@@ -81,7 +79,7 @@ MonoBehaviour:
   m_Name: CaelixBudgetRendererFeature
   m_EditorClassIdentifier: Caelix::CaelixBudgetRendererFeature
   m_Active: 0
-  tracer: {fileID: 4807578003741378534, guid: 55d674198709c7a42904c5ab6c830c59, type: 3}
+  rayQueryTracer: {fileID: 7200000, guid: 9d93b644d152c0b45962f5bb07dca943, type: 3}
   budgetShadeShader: {fileID: 4800000, guid: 45eadce9c9914824caf5b6ae9b3501d3, type: 3}
   postProcessMaterialFlip: {fileID: 2100000, guid: 8840ef036211180419e16f4e18e1b94d, type: 2}
   maximumAverageFrames: 40
