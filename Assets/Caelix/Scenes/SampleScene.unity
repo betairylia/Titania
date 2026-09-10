@@ -2299,7 +2299,7 @@ GameObject:
   - component: {fileID: 1096133960}
   - component: {fileID: 1096133963}
   m_Layer: 0
-  m_Name: FractalCave
+  m_Name: (DynamicBenchmark) FractalCave
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2333,16 +2333,16 @@ MonoBehaviour:
   isStatic: 1
   isProtected: 0
   excludeFromWorldSave: 0
-  host: {fileID: 0}
+  host: {fileID: 1323362755}
   persistentGuidValue:
     x: 0
     y: 0
     z: 0
     w: 0
   numSectors:
-    x: 8
+    x: 2
     y: 8
-    z: 8
+    z: 2
   CorruptionTick: 0
 --- !u!4 &1096133962
 Transform:
@@ -3232,10 +3232,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1323362752}
   - component: {fileID: 1323362755}
+  - component: {fileID: 1323362759}
   - component: {fileID: 1323362756}
   - component: {fileID: 1323362758}
   - component: {fileID: 1323362757}
-  - component: {fileID: 1323362759}
   m_Layer: 0
   m_Name: Caelix
   m_TagString: Untagged

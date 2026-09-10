@@ -326,9 +326,9 @@ public static class TitaniaConsoleCommands
         }
 
         string raw = args[0];
-        if (!raw.EndsWith(".vxw", StringComparison.OrdinalIgnoreCase))
+        if (!raw.EndsWith(".cxw", StringComparison.OrdinalIgnoreCase))
         {
-            raw += ".vxw";
+            raw += ".cxw";
         }
 
         string full = Path.IsPathRooted(raw)
