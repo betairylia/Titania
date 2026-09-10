@@ -35,18 +35,6 @@ namespace Caelix
         }
         
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void SetMeta(ref this Sector sector, int x, int y, int z, Meta meta)
-        {
-            sector.SetVoxelSlot((SectorSlotId)TitaniaSectorSlots.Meta, x, y, z, meta);
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static Meta GetMeta(ref this Sector sector, int x, int y, int z)
-        {
-            return sector.GetVoxelSlot<Meta>((SectorSlotId)TitaniaSectorSlots.Meta, x, y, z);
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void SetMeta(this VoxelEntity entity, int3 pos, Meta meta)
         {
             entity.SetSlot<Meta>((SectorSlotId)TitaniaSectorSlots.Meta, pos, meta);
