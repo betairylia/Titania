@@ -3242,7 +3242,7 @@ MonoBehaviour:
   chunkSize: 32
   material: {fileID: 2100000, guid: f1d0eaa48aa684e359fccb40c8db214a, type: 2}
   trackedEntityCount: 0
-  sectorRendererCount: 0
+  groupRendererCount: 0
   regenerateAll: 0
   autoTick: 0
 --- !u!114 &1323362757
