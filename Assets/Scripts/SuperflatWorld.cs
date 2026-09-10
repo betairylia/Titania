@@ -14,32 +14,34 @@ namespace Titania
     public class SuperflatWorld : VoxelEntity
     {
         [BurstCompile]
-        public struct FillWorldSectorJob : IJob
+        public struct FillRegionJob : IJob
         {
-            public int3 sectorPos;
-            public SectorHandle sector;
+            /// <summary>The region to fill. Positions below are entity-local.</summary>
+            public VoxelRegion region;
             public int height;
             public ushort blockId;
 
             public void Execute()
             {
-                int sectorSize = Sector.SIZE_IN_BRICKS * Sector.SIZE_IN_BLOCKS;
+                int regionSize = VoxelRegion.SizeInBlocks;
+                int3 origin = region.Origin;
                 Block block = new Block(blockId);
 
-                for (int x = 0; x < sectorSize; x++)
+                for (int x = 0; x < regionSize; x++)
                 {
-                    for (int z = 0; z < sectorSize; z++)
+                    for (int z = 0; z < regionSize; z++)
                     {
-                        for (int y = 0; y < sectorSize; y++)
+                        for (int y = 0; y < regionSize; y++)
                         {
-                            int worldY = y + sectorPos.y * Sector.SECTOR_SIZE_IN_BLOCKS;
+                            int3 p = origin + new int3(x, y, z);
+                            int worldY = p.y;
                             if (worldY < 0 || worldY >= height)
                             {
-                                sector.SetBlock(x, y, z, Block.Empty);
+                                region.SetBlock(p, Block.Empty);
                             }
                             else
                             {
-                                sector.SetBlock(x, y, z, block);
+                                region.SetBlock(p, block);
                             }
                         }
                     }
@@ -48,7 +50,7 @@ namespace Titania
         }
 
         [Header("World Size")]
-        [Tooltip("Number of sectors to generate on each axis.")]
+        [Tooltip("Number of regions to generate on each axis.")]
         public Vector3Int numSectors = Vector3Int.one;
 
         [Header("Terrain")]
@@ -74,16 +76,16 @@ namespace Titania
                 {
                     for (int y = 0; y < numSectors.y; y++)
                     {
-                        int3 sectorPos = new int3(x, y, z);
-                        if (!Sectors.ContainsKey(sectorPos))
+                        int3 regionPos = new int3(x, y, z);
+                        EnsureRegion(regionPos);
+                        if (!TryOpenRegion(regionPos, out VoxelRegion region))
                         {
-                            AddEmptySectorAt(sectorPos);
+                            continue;
                         }
 
-                        var job = new FillWorldSectorJob
+                        var job = new FillRegionJob
                         {
-                            sectorPos = sectorPos,
-                            sector = Sectors[sectorPos],
+                            region = region,
                             height = height,
                             blockId = blockId
                         };
@@ -96,11 +98,7 @@ namespace Titania
             JobHandle.CompleteAll(fillWorldJobs);
             fillWorldJobs.Dispose();
 
-            int totalBricks = 0;
-            foreach (var sector in Sectors)
-            {
-                totalBricks += sector.Value.NonEmptyBrickCount;
-            }
+            int totalBricks = AllocatedBrickCount;
 
             Debug.Log($"Generated superflat world: {totalBricks} bricks ({totalBricks * 2 / 1024} MiB).", this);
         }

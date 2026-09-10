@@ -120,12 +120,8 @@ namespace Dynamics
             wireWorld = null;
         }
 
-        // private List<VoxelCollisionSolver.ContactPoint> contacts = new();
-        
         // private void FixedUpdate()
         // {
-        //     var nativeBuf = new NativeList<VoxelCollisionSolver.ContactPoint>(Allocator.TempJob);
-            
         //     // Collision test
         //     for (int i = 0; i < world.AllEntities.Count; i++)
         //     {

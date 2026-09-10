@@ -107,8 +107,8 @@ namespace Dynamics
 
     /// <summary>
     /// Voxel-fern growth automaton. Registered on the automata stage after <see cref="WireWorld"/> /
-    /// <see cref="PlantWorld"/>; it chains (returns true) so it never writes the same sector snapshots
-    /// concurrently. Reads are same-entity and local; committed-state in, snapshot out (one voxel/tick).
+    /// <see cref="PlantWorld"/>; it chains (returns true) so it never writes the same pending buffers
+    /// concurrently. Reads are same-entity and local; committed-state in, pending out (one voxel/tick).
     ///
     /// Pull-based rules (each voxel decides its own next state from committed neighbours):
     ///  - a PLANT tip matures to inert plant this tick (frond tips may speckle to a FLOWER leaflet);
@@ -121,7 +121,8 @@ namespace Dynamics
     [BurstCompile]
     public struct FernWorldJob : IJobParallelForDefer
     {
-        public NativeArray<BrickInfo> brickInfos;
+        public NativeArray<RequiredBrick> bricks;
+        [ReadOnly] public AutomataReadContext ctx;
 
         public ushort plantId;
         public ushort flowerId;
@@ -134,9 +135,8 @@ namespace Dynamics
 
         public void Execute(int index)
         {
-            BrickInfo brickInfo = brickInfos[index];
-            SectorHandle workingSector = brickInfo.Sector;
-            var reader = new SectorNeighborhoodReaderHelper(brickInfo.Sector, brickInfo.Neighbors);
+            RequiredBrick brick = bricks[index];
+            AutomataBrick access = ctx.OpenBrick(brick);
 
             for (int x = 0; x < 8; x++)
             {
@@ -144,16 +144,17 @@ namespace Dynamics
                 {
                     for (int z = 0; z < 8; z++)
                     {
-                        int3 p = brickInfo.BrickOrigin + new int3(x, y, z);
-                        ushort id = reader.GetBlock(p).id;
+                        // Entity-local block position; reads span the brick plus one voxel per face.
+                        int3 p = access.Origin + new int3(x, y, z);
+                        ushort id = access.GetBlock(p).id;
 
                         if (id == plantId)
                         {
-                            MatureTip(p, ref reader, workingSector);
+                            MatureTip(p, ref access);
                         }
                         else if (id == 0)
                         {
-                            GrowAir(p, ref reader, workingSector);
+                            GrowAir(p, ref access);
                         }
                         // FLOWER voxels are terminal — nothing to do.
                     }
@@ -162,9 +163,9 @@ namespace Dynamics
         }
 
         /// <summary>A PLANT growth tip does its one job — leave mature plant behind — then clears its Tip bit.</summary>
-        private void MatureTip(int3 p, ref SectorNeighborhoodReaderHelper reader, SectorHandle working)
+        private void MatureTip(int3 p, ref AutomataBrick access)
         {
-            short m = reader.GetSlot<Meta>(metaSlot, p).data;
+            short m = access.GetSlot<Meta>(metaSlot, p).data;
             if (!FernMeta.IsTip(m))
             {
                 return; // already mature / inert
@@ -172,26 +173,26 @@ namespace Dynamics
 
             if (FernMeta.IsFrond(m) && IsLeaflet(p, FernMeta.Genome(m)))
             {
-                working.SetBlock(p.x, p.y, p.z, new Block(flowerId)); // feathered leaflet along the frond
+                access.SetBlock(p, new Block(flowerId)); // feathered leaflet along the frond
             }
 
-            working.SetSlot(metaSlot, p.x, p.y, p.z, new Meta { data = 0 });
+            access.SetSlot(metaSlot, p, new Meta { data = 0 });
         }
 
-        private void GrowAir(int3 p, ref SectorNeighborhoodReaderHelper reader, SectorHandle working)
+        private void GrowAir(int3 p, ref AutomataBrick access)
         {
             // Rule 1: stem succession — the voxel directly above a stem tip.
-            if (TryReadTip(p + new int3(0, -1, 0), ref reader, out short belowMeta, out bool belowFrond) && !belowFrond)
+            if (TryReadTip(p + new int3(0, -1, 0), ref access, out short belowMeta, out bool belowFrond) && !belowFrond)
             {
                 int budget = FernMeta.Budget(belowMeta);
                 int genome = FernMeta.Genome(belowMeta);
                 if (budget - 1 >= 1)
                 {
-                    PlaceTip(p, working, plantId, FernMeta.EncodeStemTip(budget - 1, FernMeta.Node(belowMeta) + 1, genome));
+                    PlaceTip(p, ref access, plantId, FernMeta.EncodeStemTip(budget - 1, FernMeta.Node(belowMeta) + 1, genome));
                 }
                 else
                 {
-                    PlaceTerminal(p, working); // FLOWER crown
+                    PlaceTerminal(p, ref access); // FLOWER crown
                 }
 
                 return;
@@ -202,14 +203,14 @@ namespace Dynamics
             for (int k = 0; k < FernMeta.FrondDirCount; k++)
             {
                 int3 stemPos = p - FernMeta.FrondOffset(k);
-                if (TryReadTip(stemPos, ref reader, out short stemMeta, out bool stemFrond) && !stemFrond)
+                if (TryReadTip(stemPos, ref access, out short stemMeta, out bool stemFrond) && !stemFrond)
                 {
                     int node = FernMeta.Node(stemMeta);
                     int genome = FernMeta.Genome(stemMeta);
                     if (node >= FrondStartNode && FrondActive(stemPos, k, genome))
                     {
                         int fLen = FrondLength(FernMeta.Budget(stemMeta), stemPos, k, genome);
-                        PlaceTip(p, working, plantId, FernMeta.EncodeFrondTip(k, fLen, genome));
+                        PlaceTip(p, ref access, plantId, FernMeta.EncodeFrondTip(k, fLen, genome));
                         return;
                     }
                 }
@@ -219,18 +220,18 @@ namespace Dynamics
             for (int k = 0; k < FernMeta.FrondDirCount; k++)
             {
                 int3 parentPos = p - FernMeta.FrondOffset(k);
-                if (TryReadTip(parentPos, ref reader, out short frondMeta, out bool frondFrond)
+                if (TryReadTip(parentPos, ref access, out short frondMeta, out bool frondFrond)
                     && frondFrond && FernMeta.FrondDir(frondMeta) == k)
                 {
                     int budget = FernMeta.Budget(frondMeta);
                     int genome = FernMeta.Genome(frondMeta);
                     if (budget - 1 >= 1)
                     {
-                        PlaceTip(p, working, plantId, FernMeta.EncodeFrondTip(k, budget - 1, genome));
+                        PlaceTip(p, ref access, plantId, FernMeta.EncodeFrondTip(k, budget - 1, genome));
                     }
                     else
                     {
-                        PlaceTerminal(p, working); // FLOWER leaflet tip
+                        PlaceTerminal(p, ref access); // FLOWER leaflet tip
                     }
 
                     return;
@@ -252,28 +253,28 @@ namespace Dynamics
             return math.clamp(baseLen + jitter, 1, FernMeta.MaxFrondLength);
         }
 
-        private void PlaceTip(int3 p, SectorHandle working, ushort blockId, short meta)
+        private void PlaceTip(int3 p, ref AutomataBrick access, ushort blockId, short meta)
         {
-            working.SetBlock(p.x, p.y, p.z, new Block(blockId));
-            working.SetSlot(metaSlot, p.x, p.y, p.z, new Meta { data = meta });
+            access.SetBlock(p, new Block(blockId));
+            access.SetSlot(metaSlot, p, new Meta { data = meta });
         }
 
-        private void PlaceTerminal(int3 p, SectorHandle working)
+        private void PlaceTerminal(int3 p, ref AutomataBrick access)
         {
-            working.SetBlock(p.x, p.y, p.z, new Block(flowerId));
-            working.SetSlot(metaSlot, p.x, p.y, p.z, new Meta { data = 0 });
+            access.SetBlock(p, new Block(flowerId));
+            access.SetSlot(metaSlot, p, new Meta { data = 0 });
         }
 
-        private bool TryReadTip(int3 pos, ref SectorNeighborhoodReaderHelper reader, out short meta, out bool isFrond)
+        private bool TryReadTip(int3 pos, ref AutomataBrick access, out short meta, out bool isFrond)
         {
             meta = 0;
             isFrond = false;
-            if (reader.GetBlock(pos).id != plantId)
+            if (access.GetBlock(pos).id != plantId)
             {
                 return false;
             }
 
-            meta = reader.GetSlot<Meta>(metaSlot, pos).data;
+            meta = access.GetSlot<Meta>(metaSlot, pos).data;
             if (!FernMeta.IsTip(meta))
             {
                 return false;
@@ -319,7 +320,8 @@ namespace Dynamics
         {
             var job = new FernWorldJob
             {
-                brickInfos = inputs.BricksRequiredUpdate.AsDeferredJobArray(),
+                bricks = inputs.BricksRequiredUpdate.AsDeferredJobArray(),
+                ctx = inputs.ReadContext,
                 plantId = plantId,
                 flowerId = flowerId,
                 leafletThreshold = (int)(math.saturate(LeafletChance) * 256f),
@@ -328,7 +330,7 @@ namespace Dynamics
             };
             handle = job.Schedule(inputs.BricksRequiredUpdate, 16, chained);
 
-            return true; // chain after the other automata: shared snapshots must not be written concurrently
+            return true; // chain after the other automata: shared pending buffers must not be written concurrently
         }
     }
 }

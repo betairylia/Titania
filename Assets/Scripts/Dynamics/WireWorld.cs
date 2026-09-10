@@ -177,7 +177,7 @@ namespace Dynamics
     [BurstCompile]
     public struct WireWorldJob : IJobParallelForDefer
     {
-        public NativeArray<BrickInfo> brickInfos;
+        public NativeArray<RequiredBrick> bricks;
         [ReadOnly] public AutomataReadContext ctx;
 
         /// <summary>Motor thrusts produced this tick; drained next tick into the force command stream.</summary>
@@ -187,11 +187,9 @@ namespace Dynamics
 
         public void Execute(int index)
         {
-            BrickInfo brickInfo = brickInfos[index];
-            SectorHandle workingSector = brickInfo.Sector;
-
-            VoxelNeighborhoodReader reader = ctx.CreateReader(brickInfo);
-            var localReader = new SectorNeighborhoodReaderHelper(brickInfo.Sector, brickInfo.Neighbors);
+            RequiredBrick brick = bricks[index];
+            AutomataBrick access = ctx.OpenBrick(brick);
+            AutomataReader reader = ctx.CreateReader(brick, access);
 
             for (int x = 0; x < 8; x++)
             {
@@ -199,40 +197,40 @@ namespace Dynamics
                 {
                     for (int z = 0; z < 8; z++)
                     {
-                        int3 blockPos = brickInfo.BrickOrigin + new int3(x, y, z);
-                        ushort currentId = reader.GetLocalBlock(blockPos).id;
+                        // Entity-local block position: the brick key names the brick, and everything
+                        // below reads and writes in the entity's own voxel frame.
+                        int3 blockPos = access.Origin + new int3(x, y, z);
+                        ushort currentId = access.GetBlock(blockPos).id;
 
-                        ushort nextId = NextState(currentId, blockPos, brickInfo, ref reader, ref localReader,
+                        ushort nextId = NextState(currentId, blockPos, brick, ref reader, ref access,
                             out bool motorFired, out int3 motorDirLocal, out bool writeMeta, out short nextMeta);
 
-                        workingSector.SetBlock(blockPos.x, blockPos.y, blockPos.z, new Block(nextId));
+                        access.SetBlock(blockPos, new Block(nextId));
                         if (writeMeta)
                         {
-                            workingSector.SetSlot(metaSlot, blockPos.x, blockPos.y, blockPos.z,
-                                new Meta { data = nextMeta });
+                            access.SetSlot(metaSlot, blockPos, new Meta { data = nextMeta });
                         }
 
                         if (motorFired)
                         {
-                            EmitMotorThrust(brickInfo, blockPos, motorDirLocal);
+                            EmitMotorThrust(brick, blockPos, motorDirLocal);
                         }
                     }
                 }
             }
         }
 
-        private void EmitMotorThrust(BrickInfo brickInfo, int3 sectorLocalVoxel, int3 dirLocal)
+        private void EmitMotorThrust(in RequiredBrick brick, int3 entityLocalVoxel, int3 dirLocal)
         {
-            int3 entityLocalVoxel = brickInfo.SectorPos * Sector.SECTOR_SIZE_IN_BLOCKS + sectorLocalVoxel;
-            float3 worldPos = math.transform(brickInfo.LocalToWorld, entityLocalVoxel + new float3(0.5f));
+            float3 worldPos = math.transform(brick.LocalToWorld, entityLocalVoxel + new float3(0.5f));
             // Direction is in the entity's local voxel frame; rotate it into world space so the thrust
             // tracks the structure as it tumbles. Magnitude/normalisation is applied at drain time so the
             // impulse stays live-tunable and cancelled (near-zero) directions can be reported.
-            float3 worldDir = math.rotate(brickInfo.LocalToWorld.rot, new float3(dirLocal.x, dirLocal.y, dirLocal.z));
+            float3 worldDir = math.rotate(brick.LocalToWorld.rot, new float3(dirLocal.x, dirLocal.y, dirLocal.z));
 
             motorEvents.Enqueue(new MotorEvent
             {
-                EntityId = brickInfo.EntityId,
+                EntityId = brick.Entity,
                 WorldPosition = worldPos,
                 WorldDir = worldDir
             });
@@ -245,9 +243,9 @@ namespace Dynamics
         private ushort NextState(
             ushort currentId,
             int3 blockPos,
-            BrickInfo brickInfo,
-            ref VoxelNeighborhoodReader reader,
-            ref SectorNeighborhoodReaderHelper localReader,
+            in RequiredBrick brick,
+            ref AutomataReader reader,
+            ref AutomataBrick access,
             out bool motorFired,
             out int3 motorDirLocal,
             out bool writeMeta,
@@ -317,7 +315,7 @@ namespace Dynamics
 
                                 if (WireBits.IsChimeSubtype(WireBits.Subtype(neighborId)) && chimeCount < 2)
                                 {
-                                    short meta = ReadMeta(brickInfo, neighborPos, ref localReader,
+                                    short meta = ReadMeta(brick, neighborPos, ref access,
                                         out float3 chimeWorldPos);
                                     if (chimeCount == 0)
                                     {
@@ -399,44 +397,32 @@ namespace Dynamics
         }
 
         private short ReadMeta(
-            BrickInfo brickInfo,
-            int3 sectorLocalVoxel,
-            ref SectorNeighborhoodReaderHelper localReader,
+            in RequiredBrick brick,
+            int3 entityLocalVoxel,
+            ref AutomataBrick access,
             out float3 worldPosition)
         {
-            int3 selfLocalVoxel = brickInfo.SectorPos * Sector.SECTOR_SIZE_IN_BLOCKS + sectorLocalVoxel;
-            worldPosition = math.transform(brickInfo.LocalToWorld, selfLocalVoxel + new float3(0.5f));
-            if (!localReader.GetBlock(sectorLocalVoxel).isEmpty)
+            worldPosition = math.transform(brick.LocalToWorld, entityLocalVoxel + new float3(0.5f));
+            if (!access.GetBlock(entityLocalVoxel).isEmpty)
             {
-                return localReader.GetSlot<Meta>(metaSlot, sectorLocalVoxel).data;
+                return access.GetSlot<Meta>(metaSlot, entityLocalVoxel).data;
             }
 
             NativeArray<AlienEntityView> aliens = ctx.AlienQuery.EntitiesInDeterministicOrder;
             for (int i = 0; i < aliens.Length; i++)
             {
                 AlienEntityView alien = aliens[i];
-                if (alien.EntityId == brickInfo.EntityId || !alien.ContainsWorldPoint(worldPosition))
+                if (alien.EntityId == brick.Entity || !alien.ContainsWorldPoint(worldPosition))
                 {
                     continue;
                 }
 
                 float3 alienLocalPoint = math.mul(alien.WorldToLocal, new float4(worldPosition, 1f)).xyz;
                 int3 alienVoxel = (int3)math.floor(alienLocalPoint);
-                int sectorShift = Sector.SHIFT_IN_BLOCKS + Sector.SHIFT_IN_BRICKS;
-                int3 sectorPos = alienVoxel >> sectorShift;
-                if (!alien.Sectors.TryGetValue(sectorPos, out SectorHandle sector))
-                {
-                    continue;
-                }
-
-                int mask = Sector.BRICK_MASK | (Sector.SECTOR_MASK << Sector.SHIFT_IN_BLOCKS);
-                int x = alienVoxel.x & mask;
-                int y = alienVoxel.y & mask;
-                int z = alienVoxel.z & mask;
-                if (!sector.GetBlock(x, y, z).isEmpty)
+                if (!alien.GetBlockAtLocalVoxel(alienVoxel).isEmpty)
                 {
                     worldPosition = math.transform(alien.LocalToWorld, alienVoxel + new float3(0.5f));
-                    return sector.GetSlot<Meta>(metaSlot, x, y, z).data;
+                    return alien.GetSlotAtLocalVoxel<Meta>(metaSlot, alienVoxel).data;
                 }
             }
 
@@ -488,7 +474,7 @@ namespace Dynamics
 
             var job = new WireWorldJob
             {
-                brickInfos = inputs.BricksRequiredUpdate.AsDeferredJobArray(),
+                bricks = inputs.BricksRequiredUpdate.AsDeferredJobArray(),
                 ctx = inputs.ReadContext,
                 motorEvents = motorEvents.AsParallelWriter(),
                 noteEvents = noteEvents.AsParallelWriter(),

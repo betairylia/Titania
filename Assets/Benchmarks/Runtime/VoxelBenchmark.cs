@@ -46,7 +46,7 @@ namespace Titania.Benchmarks
         readonly FrameTiming[] timings = new FrameTiming[1];
         readonly Stopwatch lifetime = Stopwatch.StartNew();
         string output, scenario, renderMode, editMode;
-        NativeArray<SectorHandle> editSectors;
+        NativeArray<VoxelRegion> editRegions;
         NativeArray<int> editCounts;
         double bulkBindingMs;
         int warmup, measured, size, tiles, step, drainFrames, gpuSamples;
@@ -116,11 +116,16 @@ namespace Titania.Benchmarks
                 if (HasEdits && editMode == "bulk")
                 {
                     long bindStart = Stopwatch.GetTimestamp();
-                    editSectors = new NativeArray<SectorHandle>(tiles, Allocator.Persistent);
+                    editRegions = new NativeArray<VoxelRegion>(tiles, Allocator.Persistent);
                     editCounts = new NativeArray<int>(tiles, Allocator.Persistent);
                     var data = host.World.GetEntity(Terrain);
                     for (int tile = 0; tile < tiles; tile++)
-                        editSectors[tile] = data.sectors[new int3(tile, 0, 0)];
+                    {
+                        Require(data.TryOpenRegion(new int3(tile, 0, 0), out VoxelRegion region),
+                            "Bulk edit fixture is missing a region");
+                        editRegions[tile] = region;
+                    }
+
                     bulkBindingMs = Elapsed(bindStart);
                 }
                 renderCamera = Camera.main;
@@ -131,7 +136,7 @@ namespace Titania.Benchmarks
                 Write("manifest.json", new {
                     schema = 1, fixtureVersion = 1, scenario, renderMode, editMode, warmup, measured, size, tiles,
                     editImplementation = EditImplementation,
-                    bulkBindingMs, bulkJobsPerTick = editSectors.IsCreated ? tiles : 0,
+                    bulkBindingMs, bulkJobsPerTick = editRegions.IsCreated ? tiles : 0,
                     unity = Application.unityVersion, gpu = SystemInfo.graphicsDeviceName,
                     graphicsApi = SystemInfo.graphicsDeviceType.ToString(), driver = SystemInfo.graphicsDeviceVersion,
                     cpu = SystemInfo.processorType, cores = SystemInfo.processorCount,
@@ -288,9 +293,9 @@ namespace Titania.Benchmarks
                 Block value = (tick / size) % 2 == 0 ? Block.Empty : Solid;
                 if (editMode == "bulk")
                 {
-                    // Handle table is reused. No entity-map lookup or managed call per voxel.
-                    // Each job owns one distinct sector, including its allocator and dirty flags.
-                    new EditPlaneJob { Sectors = editSectors, Counts = editCounts,
+                    // Region table is reused. No entity-map lookup or managed call per voxel.
+                    // Each job owns one distinct region, including its allocator and dirty flags.
+                    new EditPlaneJob { Regions = editRegions, Counts = editCounts,
                         Size = size, Y = y, Value = value }.Schedule(tiles, 1).Complete();
                     for (int tile = 0; tile < tiles; tile++) changed += editCounts[tile];
                 }
@@ -353,34 +358,35 @@ namespace Titania.Benchmarks
 
             void SetExistingBlock(int3 p, Block value)
             {
-                // Mirrors the existing-sector path of Data.SetBlock. Its sector-creation
+                // Mirrors the existing-region path of Data.SetBlock. Its region-creation
                 // branch reaches a managed static ID counter, which Burst cannot compile.
-                int shift = Sector.SHIFT_IN_BLOCKS + Sector.SHIFT_IN_BRICKS;
-                int3 sectorPos = p >> shift;
-                if (!Data.sectors.ContainsKey(sectorPos))
-                    throw new InvalidOperationException("Point benchmark requires an existing sector");
-                int mask = Sector.BRICK_MASK | (Sector.SECTOR_MASK << Sector.SHIFT_IN_BLOCKS);
-                Data.sectors[sectorPos].SetBlock(p.x & mask, p.y & mask, p.z & mask, value);
+                // TryOpenRegion is a hash lookup plus a struct copy, and stays Burst compilable.
+                if (!Data.TryOpenRegion(VoxelRegion.Of(p), out VoxelRegion region))
+                    throw new InvalidOperationException("Point benchmark requires an existing region");
+                region.SetBlock(p, value);
             }
         }
 
         [BurstCompile(CompileSynchronously = true)]
         struct EditPlaneJob : IJobParallelFor
         {
-            // ReadOnly protects the handle table. The pointees are mutable, disjoint sectors.
-            [ReadOnly] public NativeArray<SectorHandle> Sectors;
+            // ReadOnly protects the region table. The storage behind each entry is mutable and
+            // the regions are disjoint.
+            [ReadOnly] public NativeArray<VoxelRegion> Regions;
             [WriteOnly] public NativeArray<int> Counts;
             public int Size, Y;
             public Block Value;
             public void Execute(int index)
             {
-                SectorHandle sector = Sectors[index];
+                VoxelRegion region = Regions[index];
+                int3 origin = region.Origin;
                 int changed = 0;
                 for (int x = 0; x < Size; x++)
                 for (int z = 0; z < Size; z++)
                 {
-                    if (sector.GetBlock(x, Y, z).data == Value.data) continue;
-                    sector.SetBlock(x, Y, z, Value);
+                    int3 p = origin + new int3(x, Y, z);
+                    if (region.GetBlock(p).data == Value.data) continue;
+                    region.SetBlock(p, Value);
                     changed++;
                 }
                 Counts[index] = changed;
@@ -541,7 +547,7 @@ namespace Titania.Benchmarks
         {
             Application.logMessageReceived -= OnLog;
             hook?.Dispose();
-            if (editSectors.IsCreated) editSectors.Dispose();
+            if (editRegions.IsCreated) editRegions.Dispose();
             if (editCounts.IsCreated) editCounts.Dispose();
             if (renderTarget != null) { renderTarget.Release(); Destroy(renderTarget); }
         }

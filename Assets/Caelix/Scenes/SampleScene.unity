@@ -1091,7 +1091,6 @@ GameObject:
   m_Component:
   - component: {fileID: 418377514}
   - component: {fileID: 418377515}
-  - component: {fileID: 418377512}
   - component: {fileID: 418377511}
   - component: {fileID: 418377510}
   - component: {fileID: 418377516}
@@ -1141,19 +1140,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d09795f2121446ab62c72aa507e60a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Caelix.Physics::Caelix.Simulation.TemporaryCharacterCollider
---- !u!114 &418377512
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 418377509}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
-  doTick: 0
 --- !u!4 &418377514
 Transform:
   m_ObjectHideFlags: 0
@@ -2296,7 +2282,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1096133962}
   - component: {fileID: 1096133961}
-  - component: {fileID: 1096133960}
   - component: {fileID: 1096133963}
   m_Layer: 0
   m_Name: (DynamicBenchmark) FractalCave
@@ -2305,19 +2290,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!114 &1096133960
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1096133959}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
-  doTick: 0
 --- !u!114 &1096133961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2343,7 +2315,7 @@ MonoBehaviour:
     x: 2
     y: 8
     z: 2
-  CorruptionTick: 0
+  CorruptionTick: 1
 --- !u!4 &1096133962
 Transform:
   m_ObjectHideFlags: 0
@@ -2451,7 +2423,6 @@ GameObject:
   - component: {fileID: 1161193848}
   - component: {fileID: 1161193847}
   - component: {fileID: 1161193843}
-  - component: {fileID: 1161193842}
   m_Layer: 0
   m_Name: StressTest
   m_TagString: Untagged
@@ -2459,19 +2430,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!114 &1161193842
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1161193841}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
-  doTick: 0
 --- !u!114 &1161193843
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2657,7 +2615,6 @@ GameObject:
   - component: {fileID: 1262035198}
   - component: {fileID: 1262035202}
   - component: {fileID: 1262035203}
-  - component: {fileID: 1262035199}
   - component: {fileID: 1262035196}
   - component: {fileID: 1262035200}
   - component: {fileID: 1262035201}
@@ -2699,19 +2656,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1451126157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1262035199
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1262035195}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
-  doTick: 0
 --- !u!114 &1262035200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3494,7 +3438,6 @@ GameObject:
   - component: {fileID: 1413039596}
   - component: {fileID: 1413039595}
   - component: {fileID: 1413039593}
-  - component: {fileID: 1413039597}
   - component: {fileID: 1413039599}
   - component: {fileID: 1413039600}
   m_Layer: 0
@@ -3556,19 +3499,6 @@ Transform:
   - {fileID: 415558895}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1413039597
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1413039592}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
-  doTick: 0
 --- !u!143 &1413039599
 CharacterController:
   m_ObjectHideFlags: 0
@@ -3621,7 +3551,6 @@ GameObject:
   - component: {fileID: 1417524166}
   - component: {fileID: 1417524167}
   - component: {fileID: 1417524163}
-  - component: {fileID: 1417524165}
   m_Layer: 0
   m_Name: GroundPlate
   m_TagString: Untagged
@@ -3708,19 +3637,6 @@ MonoBehaviour:
   voxFilePath: Vox/monu9.vox
   LoadAsStone: 0
   blockConversionPalette: []
---- !u!114 &1417524165
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1417524158}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
-  doTick: 0
 --- !u!114 &1417524166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4096,7 +4012,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1638671887}
   - component: {fileID: 1638671886}
-  - component: {fileID: 1638671885}
   - component: {fileID: 1638671884}
   - component: {fileID: 1638671888}
   m_Layer: 0
@@ -4121,19 +4036,6 @@ MonoBehaviour:
   voxFilePath: Vox/monu9.vox
   LoadAsStone: 0
   blockConversionPalette: []
---- !u!114 &1638671885
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1638671883}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
-  doTick: 1
 --- !u!114 &1638671886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4828,7 +4730,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2093278292}
   - component: {fileID: 2093278293}
-  - component: {fileID: 2093278294}
   - component: {fileID: 2093278295}
   - component: {fileID: 2093278297}
   m_Layer: 0
@@ -4875,19 +4776,6 @@ MonoBehaviour:
     z: 0
     w: 0
   numSectors: {x: 16, y: 2, z: 16}
---- !u!114 &2093278294
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2093278290}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffe2dd8b1caf1c047b5721dfe87582f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldUpdaterSample
-  doTick: 1
 --- !u!114 &2093278295
 MonoBehaviour:
   m_ObjectHideFlags: 0

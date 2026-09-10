@@ -84,13 +84,14 @@ namespace Dynamics
     ///  4. [Flower blooms]      air with a flowering, growing grass beside it (same Y) and grass directly
     ///                          overhead -> becomes a flower.
     ///
-    /// Reads see committed (tick-start) state and writes land in the sector snapshot, so information
-    /// moves exactly one voxel per tick, as the engine's automata contract expects.
+    /// Reads see committed (tick-start) state and writes land in the brick's pending buffer, so
+    /// information moves exactly one voxel per tick, as the engine's automata contract expects.
     /// </summary>
     [BurstCompile]
     public struct PlantWorldJob : IJobParallelForDefer
     {
-        public NativeArray<BrickInfo> brickInfos;
+        public NativeArray<RequiredBrick> bricks;
+        [ReadOnly] public AutomataReadContext ctx;
 
         public ushort grassId;
         public ushort flowerId;
@@ -104,9 +105,8 @@ namespace Dynamics
 
         public void Execute(int index)
         {
-            BrickInfo brickInfo = brickInfos[index];
-            SectorHandle workingSector = brickInfo.Sector;
-            var reader = new SectorNeighborhoodReaderHelper(brickInfo.Sector, brickInfo.Neighbors);
+            RequiredBrick brick = bricks[index];
+            AutomataBrick access = ctx.OpenBrick(brick);
 
             for (int x = 0; x < 8; x++)
             {
@@ -114,25 +114,26 @@ namespace Dynamics
                 {
                     for (int z = 0; z < 8; z++)
                     {
-                        int3 p = brickInfo.BrickOrigin + new int3(x, y, z);
-                        ushort id = reader.GetBlock(p).id;
+                        // Entity-local block position; reads span the brick plus one voxel per face.
+                        int3 p = access.Origin + new int3(x, y, z);
+                        ushort id = access.GetBlock(p).id;
 
                         if (id == grassId)
                         {
-                            UpdateGrass(p, ref reader, workingSector);
+                            UpdateGrass(p, ref access);
                         }
                         else if (id == 0)
                         {
-                            UpdateAir(p, brickInfo, ref reader, workingSector);
+                            UpdateAir(p, ref access);
                         }
                     }
                 }
             }
         }
 
-        private void UpdateGrass(int3 p, ref SectorNeighborhoodReaderHelper reader, SectorHandle working)
+        private void UpdateGrass(int3 p, ref AutomataBrick access)
         {
-            short meta = reader.GetSlot<Meta>(metaSlot, p).data;
+            short meta = access.GetSlot<Meta>(metaSlot, p).data;
             int potential = GrassMeta.GetPotential(meta);
             bool growth = GrassMeta.GetGrowth(meta);
 
@@ -143,54 +144,54 @@ namespace Dynamics
             //   Rule 2: a growing lower-neighbour pointing at it, while this voxel still has potential
             //           to spend (so the pulse dies at the tip and the stalk stops).
             // Net effect: roughly one voxel of growth per current pulse — drive it with a clock to grow.
-            bool newGrowth = HasElecHeadNeighbor(p, ref reader)
-                             || (potential > 0 && HasGrowingSourcePointingAt(p, ref reader, false, out _));
+            bool newGrowth = HasElecHeadNeighbor(p, ref access)
+                             || (potential > 0 && HasGrowingSourcePointingAt(p, ref access, false, out _));
 
             if (newGrowth != growth)
             {
-                working.SetSlot(metaSlot, p.x, p.y, p.z, new Meta { data = GrassMeta.WithGrowth(meta, newGrowth) });
+                access.SetSlot(metaSlot, p, new Meta { data = GrassMeta.WithGrowth(meta, newGrowth) });
             }
         }
 
-        private void UpdateAir(int3 p, BrickInfo brickInfo, ref SectorNeighborhoodReaderHelper reader, SectorHandle working)
+        private void UpdateAir(int3 p, ref AutomataBrick access)
         {
             // Rule 3: grow one voxel of grass where a growing lower grass with spare potential is aimed.
             // Grass growth takes precedence over flowering for a contested air cell.
-            if (HasGrowingSourcePointingAt(p, ref reader, true, out short sourceMeta))
+            if (HasGrowingSourcePointingAt(p, ref access, true, out short sourceMeta))
             {
                 int srcPotential = GrassMeta.GetPotential(sourceMeta);
                 int srcDir = GrassMeta.GetDir(sourceMeta);
 
-                int3 entityVoxel = brickInfo.SectorPos * Sector.SECTOR_SIZE_IN_BLOCKS + p;
-                var rng = new Unity.Mathematics.Random(Seed(entityVoxel));
+                // p is already entity-local, which is what the per-voxel seed has always hashed.
+                var rng = new Unity.Mathematics.Random(Seed(p));
 
                 int newPotential = srcPotential - 1;                                     // >= 0 (source had potential > 0)
                 int newDir = rng.NextFloat() < 0.5f ? srcDir : rng.NextInt(1, 10);       // 50% inherit / 50% fresh 1..9
                 bool newFlower = rng.NextFloat() < flowerProbability;
 
-                working.SetBlock(p.x, p.y, p.z, new Block(grassId));
-                working.SetSlot(metaSlot, p.x, p.y, p.z,
+                access.SetBlock(p, new Block(grassId));
+                access.SetSlot(metaSlot, p,
                     new Meta { data = GrassMeta.Encode(newPotential, newDir, newFlower, false) });
                 return;
             }
 
             // Rule 4: bloom a flower in a sheltered pocket — a flowering, growing grass beside it (same
             // Y) with grass directly overhead.
-            if (reader.GetBlock(p + new int3(0, 1, 0)).id != grassId)
+            if (access.GetBlock(p + new int3(0, 1, 0)).id != grassId)
             {
                 return;
             }
 
-            if (IsFloweringGrass(p + new int3(1, 0, 0), ref reader)
-                || IsFloweringGrass(p + new int3(-1, 0, 0), ref reader)
-                || IsFloweringGrass(p + new int3(0, 0, 1), ref reader)
-                || IsFloweringGrass(p + new int3(0, 0, -1), ref reader))
+            if (IsFloweringGrass(p + new int3(1, 0, 0), ref access)
+                || IsFloweringGrass(p + new int3(-1, 0, 0), ref access)
+                || IsFloweringGrass(p + new int3(0, 0, 1), ref access)
+                || IsFloweringGrass(p + new int3(0, 0, -1), ref access))
             {
-                working.SetBlock(p.x, p.y, p.z, new Block(flowerId));
+                access.SetBlock(p, new Block(flowerId));
             }
         }
 
-        private bool HasElecHeadNeighbor(int3 p, ref SectorNeighborhoodReaderHelper reader)
+        private bool HasElecHeadNeighbor(int3 p, ref AutomataBrick access)
         {
             for (int dx = -1; dx <= 1; dx++)
             {
@@ -203,7 +204,7 @@ namespace Dynamics
                             continue;
                         }
 
-                        ushort nid = reader.GetBlock(p + new int3(dx, dy, dz)).id;
+                        ushort nid = access.GetBlock(p + new int3(dx, dy, dz)).id;
                         if (nid >= ElecHeadLo && nid <= ElecHeadHi)
                         {
                             return true;
@@ -221,7 +222,7 @@ namespace Dynamics
         /// shared "who grew me / who feeds my signal" query for the climb (rule 2) and grow (rule 3)
         /// rules; it follows the stalk even when it leans.
         /// </summary>
-        private bool HasGrowingSourcePointingAt(int3 p, ref SectorNeighborhoodReaderHelper reader,
+        private bool HasGrowingSourcePointingAt(int3 p, ref AutomataBrick access,
             bool requireSourcePotential, out short sourceMeta)
         {
             for (int dx = -1; dx <= 1; dx++)
@@ -229,12 +230,12 @@ namespace Dynamics
                 for (int dz = -1; dz <= 1; dz++)
                 {
                     int3 sp = p + new int3(dx, -1, dz);
-                    if (reader.GetBlock(sp).id != grassId)
+                    if (access.GetBlock(sp).id != grassId)
                     {
                         continue;
                     }
 
-                    short sm = reader.GetSlot<Meta>(metaSlot, sp).data;
+                    short sm = access.GetSlot<Meta>(metaSlot, sp).data;
                     if (!GrassMeta.GetGrowth(sm))
                     {
                         continue;
@@ -264,14 +265,14 @@ namespace Dynamics
             return false;
         }
 
-        private bool IsFloweringGrass(int3 q, ref SectorNeighborhoodReaderHelper reader)
+        private bool IsFloweringGrass(int3 q, ref AutomataBrick access)
         {
-            if (reader.GetBlock(q).id != grassId)
+            if (access.GetBlock(q).id != grassId)
             {
                 return false;
             }
 
-            short m = reader.GetSlot<Meta>(metaSlot, q).data;
+            short m = access.GetSlot<Meta>(metaSlot, q).data;
             return GrassMeta.GetFlower(m) && GrassMeta.GetGrowth(m);
         }
 
@@ -288,7 +289,7 @@ namespace Dynamics
     /// <summary>
     /// Managed tick hook that schedules <see cref="PlantWorldJob"/> each automata tick. Registered from
     /// <see cref="TitaniaCore"/> after <see cref="WireWorld"/>; it chains (returns true) so the two
-    /// automata never write the same sector snapshots concurrently.
+    /// automata never write the same pending buffers concurrently.
     /// </summary>
     public class PlantWorld : ITickHook<CaelixWorld.AutomataStageInputs>
     {
@@ -316,7 +317,8 @@ namespace Dynamics
 
             var job = new PlantWorldJob
             {
-                brickInfos = inputs.BricksRequiredUpdate.AsDeferredJobArray(),
+                bricks = inputs.BricksRequiredUpdate.AsDeferredJobArray(),
+                ctx = inputs.ReadContext,
                 grassId = grassId,
                 flowerId = flowerId,
                 flowerProbability = math.saturate(FlowerProbability),
@@ -325,7 +327,7 @@ namespace Dynamics
             };
             handle = job.Schedule(inputs.BricksRequiredUpdate, 16, chained);
 
-            return true; // chain after WireWorld: shared sector snapshots must not be written concurrently
+            return true; // chain after WireWorld: shared pending buffers must not be written concurrently
         }
     }
 }

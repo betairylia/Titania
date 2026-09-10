@@ -15,7 +15,7 @@ namespace Titania
     public class SimpleWorld : VoxelEntity
     {
         [BurstCompile]
-        public struct FillWorldSectorJob : IJob
+        public struct FillRegionJob : IJob
         {
             // Platform params
             const int platformX = 947;
@@ -24,17 +24,18 @@ namespace Titania
             const float platformRadius = 200;
             const float platformFalloff = 20;
 
-            public int3 sectorPos;
-            public SectorHandle sector;
+            /// <summary>The region to fill. Positions below are entity-local.</summary>
+            public VoxelRegion region;
 
             public void Execute()
             {
-                for (int x = 0; x < Sector.SIZE_IN_BRICKS * Sector.SIZE_IN_BLOCKS; x++)
+                int3 origin = region.Origin;
+                for (int x = 0; x < VoxelRegion.SizeInBlocks; x++)
                 {
-                    for (int z = 0; z < Sector.SIZE_IN_BRICKS * Sector.SIZE_IN_BLOCKS; z++)
+                    for (int z = 0; z < VoxelRegion.SizeInBlocks; z++)
                     {
-                        int wx = x + sectorPos.x * Sector.SECTOR_SIZE_IN_BLOCKS;
-                        int wz = z + sectorPos.z * Sector.SECTOR_SIZE_IN_BLOCKS;
+                        int wx = origin.x + x;
+                        int wz = origin.z + z;
 
                         // float3 grad1, grad2;
                         // float3 gradd1, gradd2, gradd3;
@@ -75,9 +76,10 @@ namespace Titania
                                                 / platformFalloff;
                         height = math.lerp(height, platformY, math.saturate(platformCoeff));
  
-                        for (int y = 0; y < Sector.SIZE_IN_BRICKS * Sector.SIZE_IN_BLOCKS; y++)
+                        for (int y = 0; y < VoxelRegion.SizeInBlocks; y++)
                         {
-                            int wy = y + sectorPos.y * Sector.SECTOR_SIZE_IN_BLOCKS;
+                            int wy = origin.y + y;
+                            int3 p = new int3(wx, wy, wz);
 
                             // var n = Unity.Mathematics.noise.snoise(
                             //     new float3(wx / 32.0f, wy / 32.0f, wz / 32.0f));
@@ -93,11 +95,11 @@ namespace Titania
                             // if (n is > 0 and < 16)
                             if (n > 0)
                             {
-                                sector.SetBlock(x, y, z, Blocks.STONE);
+                                region.SetBlock(p, Blocks.STONE);
                             }
                             else if (wy < 63)
                             {
-                                sector.SetBlock(x, y, z, Blocks.M_2X);
+                                region.SetBlock(p, Blocks.M_2X);
                             }
                             else if (wy < 70 && (height + 1) > wy)
                             {
@@ -108,10 +110,10 @@ namespace Titania
                                     float distToTree = noise.cellular(wp * treeDensity).x / treeDensity;
                                     if (distToTree < 0.5f)
                                     {
-                                        sector.SetBlock(x, y, z, Blocks.PLANT);
+                                        region.SetBlock(p, Blocks.PLANT);
                                         int p_height = wx % 6 + 7;
                                         int p_genome = wz % 8;
-                                        sector.SetSlot<Meta>((SectorSlotId)SectorSlots.TitaniaSectorSlots.Meta, x, y, z, new Meta
+                                        region.SetSlot<Meta>((SectorSlotId)SectorSlots.TitaniaSectorSlots.Meta, p, new Meta
                                         {
                                             data = FernMeta.EncodeStemTip(p_height, 0, p_genome)
                                         });
@@ -121,8 +123,8 @@ namespace Titania
                                     //     float grassProb = noise.snoise(wp / 4.0f) - math.min(0, distToTree - 4.0f) + noise.snoise(wp);
                                     //     if(grassProb > 0.5)
                                     //     {
-                                    //         sector.SetBlock(x, y, z, Blocks.GRASS);
-                                    //         sector.SetSlot<Meta>((SectorSlotId)SectorSlots.TitaniaSectorSlots.Meta, x, y, z, new Meta
+                                    //         region.SetBlock(p, Blocks.GRASS);
+                                    //         region.SetSlot<Meta>((SectorSlotId)SectorSlots.TitaniaSectorSlots.Meta, p, new Meta
                                     //         {
                                     //             data = GrassMeta.Encode(3, (wx + wz) % 9 + 1, false, true)
                                     //         });
@@ -155,15 +157,15 @@ namespace Titania
                     for (int k = 0; k < numSectors.y; k++)
                     {
                         var secPos = new int3(i, k, j);
-                        if (!Sectors.ContainsKey(secPos))
+                        EnsureRegion(secPos);
+                        if (!TryOpenRegion(secPos, out VoxelRegion region))
                         {
-                            AddEmptySectorAt(secPos);
+                            continue;
                         }
 
-                        var job = new FillWorldSectorJob()
+                        var job = new FillRegionJob()
                         {
-                            sectorPos = secPos,
-                            sector = Sectors[secPos]
+                            region = region
                         };
                         
                         fillWorldJobs.Add(job.Schedule());
@@ -175,11 +177,7 @@ namespace Titania
             fillWorldJobs.Dispose();
             Debug.Log("Done!");
 
-            int totalBricks = 0;
-            foreach (var kvp in Sectors)
-            {
-                totalBricks += kvp.Value.NonEmptyBrickCount;
-            }
+            int totalBricks = AllocatedBrickCount;
 
             Debug.Log($"Total: {totalBricks} Bricks ({totalBricks * 2 / 1024} MiB)");
         }

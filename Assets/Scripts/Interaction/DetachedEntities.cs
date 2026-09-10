@@ -10,13 +10,13 @@ namespace Titania.Interaction
     /// </summary>
     public static class DetachedEntities
     {
-        // Detached single-voxel entities put their voxel at the centre of their first sector rather
-        // than at local (0,0,0). The origin is a sector corner, where the voxel touches the corner of
-        // eight sectors at once; sitting in the middle keeps the whole Moore neighbourhood inside one
-        // allocated sector. The entity transform is offset to compensate, so the voxel still appears
+        // Detached single-voxel entities put their voxel at the centre of their first region rather
+        // than at local (0,0,0). The origin is a region corner, where the voxel touches the corner of
+        // eight regions at once; sitting in the middle keeps the whole Moore neighbourhood inside one
+        // allocated region. The entity transform is offset to compensate, so the voxel still appears
         // exactly where it was placed.
         public static readonly int3 BlockPosition =
-            new int3(Sector.SECTOR_SIZE_IN_BLOCKS / 2);
+            new int3(VoxelRegion.SizeInBlocks / 2);
 
         /// <summary>
         /// The pose a detached entity needs so that <see cref="BlockPosition"/> in its

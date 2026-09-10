@@ -28,10 +28,10 @@ namespace Titania
             SolidToWorldFloor
         }
 
-        private const int SectorSize = Sector.SECTOR_SIZE_IN_BLOCKS;
+        private const int SectorSize = VoxelRegion.SizeInBlocks;
 
         [Header("World Volume")]
-        [Tooltip("Dimensions in 128-voxel sectors. 32 x 8 x 32 is 4K x 1K x 4K.")]
+        [Tooltip("Dimensions in regions. 32 x 8 x 32 is 4K x 1K x 4K.")]
         public Vector3Int sizeInSectors = new Vector3Int(32, 8, 32);
 
         [Tooltip("The complete density field is deterministic for a given seed.")]
@@ -99,7 +99,7 @@ namespace Titania
         public float monumentFractalDetail = 1.2f;
 
         [Header("Benchmark")]
-        [Tooltip("Initial brick capacity for terrain sectors. Sky-only monument sectors reserve much less.")]
+        [Tooltip("Initial brick capacity for terrain regions. Sky-only monument regions reserve much less.")]
         [Range(1, 256)]
         public int initialBrickCapacity = 64;
 
@@ -191,7 +191,7 @@ namespace Titania
                 return;
             }
 
-            if (generationStarted || Sectors.Count > 0)
+            if (generationStarted || RegionCount > 0)
             {
                 Debug.LogWarning("Restart Play mode before regenerating this world.", this);
                 return;
@@ -251,19 +251,14 @@ namespace Titania
                 monumentOuterRadius,
                 generateGyroidMonument);
 
-            NativeArray<int3> sectorPositions = default;
-            NativeArray<SectorHandle> sectorHandles = default;
+            NativeArray<VoxelRegion> regions = default;
             NativeArray<SectorGenerationStats> sectorStats = default;
             var stopwatch = System.Diagnostics.Stopwatch.StartNew();
 
             try
             {
                 int allocatedSectorCount = positions.Count;
-                sectorPositions = new NativeArray<int3>(
-                    allocatedSectorCount,
-                    Allocator.TempJob,
-                    NativeArrayOptions.UninitializedMemory);
-                sectorHandles = new NativeArray<SectorHandle>(
+                regions = new NativeArray<VoxelRegion>(
                     allocatedSectorCount,
                     Allocator.TempJob,
                     NativeArrayOptions.UninitializedMemory);
@@ -279,17 +274,17 @@ namespace Titania
                     int capacity = terrainLayer
                         ? initialBrickCapacity
                         : math.min(initialBrickCapacity, 16);
-                    SectorHandle sector = SectorHandle.AllocEmpty(capacity);
-                    AddSectorAt(sectorPosition, sector);
-                    sectorPositions[i] = sectorPosition;
-                    sectorHandles[i] = sector;
+                    // Created detached with the tuned brick capacity, then handed to the entity;
+                    // EnsureRegion would always start at one brick and grow.
+                    VoxelRegion region = VoxelRegion.Create(sectorPosition, capacity);
+                    AttachRegion(ref region);
+                    regions[i] = region;
                 }
 
                 float2 seedOffset2 = SeedToOffset(seed);
                 var generationJob = new GenerateWorldJob
                 {
-                    SectorPositions = sectorPositions,
-                    SectorHandles = sectorHandles,
+                    Regions = regions,
                     Stats = sectorStats,
                     WorldMin = worldMin,
                     WorldMaxExclusive = worldMaxExclusive,
@@ -343,11 +338,7 @@ namespace Titania
                     }
                 }
 
-                int brickCount = 0;
-                foreach (var pair in Sectors)
-                {
-                    brickCount += pair.Value.NonEmptyBrickCount;
-                }
+                int brickCount = AllocatedBrickCount;
 
                 stopwatch.Stop();
                 report = new GenerationReport
@@ -387,14 +378,9 @@ namespace Titania
                     sectorStats.Dispose();
                 }
 
-                if (sectorHandles.IsCreated)
+                if (regions.IsCreated)
                 {
-                    sectorHandles.Dispose();
-                }
-
-                if (sectorPositions.IsCreated)
-                {
-                    sectorPositions.Dispose();
+                    regions.Dispose();
                 }
             }
         }
@@ -594,11 +580,10 @@ namespace Titania
         [BurstCompile(FloatMode = FloatMode.Fast, FloatPrecision = FloatPrecision.Low)]
         private struct GenerateWorldJob : IJobParallelFor
         {
+            // ReadOnly protects the table itself. Each entry is a view over one region's own
+            // storage, and the regions a parallel job touches are disjoint.
             [ReadOnly]
-            public NativeArray<int3> SectorPositions;
-
-            [ReadOnly]
-            public NativeArray<SectorHandle> SectorHandles;
+            public NativeArray<VoxelRegion> Regions;
 
             [WriteOnly]
             public NativeArray<SectorGenerationStats> Stats;
@@ -653,9 +638,8 @@ namespace Titania
 
             public void Execute(int index)
             {
-                int3 sectorPosition = SectorPositions[index];
-                SectorHandle sector = SectorHandles[index];
-                int3 sectorOrigin = sectorPosition * SectorSize;
+                VoxelRegion region = Regions[index];
+                int3 sectorOrigin = region.Origin;
                 int sectorMinY = sectorOrigin.y;
                 int sectorMaxY = sectorMinY + SectorSize - 1;
                 bool terrainLayer = sectorMinY < TerrainContentTop;
@@ -688,7 +672,8 @@ namespace Titania
                             if (GenerateWater != 0)
                             {
                                 WriteWaterColumn(
-                                    sector,
+                                    region,
+                                    sectorOrigin,
                                     x,
                                     z,
                                     sectorMinY,
@@ -698,7 +683,8 @@ namespace Titania
                             }
 
                             WriteTerrainColumn(
-                                sector,
+                                region,
+                                sectorOrigin,
                                 x,
                                 z,
                                 sectorMinY,
@@ -712,7 +698,8 @@ namespace Titania
                         if (GenerateMonument != 0)
                         {
                             WriteMonumentColumn(
-                                sector,
+                                region,
+                                sectorOrigin,
                                 x,
                                 z,
                                 sectorMinY,
@@ -733,7 +720,8 @@ namespace Titania
             }
 
             private void WriteWaterColumn(
-                SectorHandle sector,
+                VoxelRegion region,
+                int3 regionOrigin,
                 int x,
                 int z,
                 int sectorMinY,
@@ -750,13 +738,14 @@ namespace Titania
                 int toY = math.min(SeaLevel, sectorMaxY);
                 for (int wy = fromY; wy <= toY; wy++)
                 {
-                    sector.SetBlock(x, wy - sectorMinY, z, new Block(Water));
+                    region.SetBlock(new int3(regionOrigin.x + x, wy, regionOrigin.z + z), new Block(Water));
                     voxelWrites++;
                 }
             }
 
             private void WriteTerrainColumn(
-                SectorHandle sector,
+                VoxelRegion region,
+                int3 regionOrigin,
                 int x,
                 int z,
                 int sectorMinY,
@@ -807,7 +796,7 @@ namespace Titania
                         density,
                         terrain,
                         sampledDensity ? rock.Geology : 0f);
-                    sector.SetBlock(x, wy - sectorMinY, z, new Block(block));
+                    region.SetBlock(new int3(regionOrigin.x + x, wy, regionOrigin.z + z), new Block(block));
                     voxelWrites++;
                 }
             }
@@ -966,7 +955,8 @@ namespace Titania
             }
 
             private void WriteMonumentColumn(
-                SectorHandle sector,
+                VoxelRegion region,
+                int3 regionOrigin,
                 int x,
                 int z,
                 int sectorMinY,
@@ -1075,7 +1065,7 @@ namespace Titania
                         block = warp > 0.08f ? MonumentLight : MonumentDark;
                     }
 
-                    sector.SetBlock(x, wy - sectorMinY, z, new Block(block));
+                    region.SetBlock(new int3(regionOrigin.x + x, wy, regionOrigin.z + z), new Block(block));
                     voxelWrites++;
                 }
             }

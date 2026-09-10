@@ -11,31 +11,31 @@ namespace Titania
 {
     public class SimpleInfWorldLoader : InfiniteLoader
     {
-        private HashSet<(JobHandle, int3, SectorHandle)> allSectorsRemain = new();
-        
-        public override void LoadSector(int3 secPos)
-        {
-            if (entity.Sectors.ContainsKey(secPos))
-            {
-                return;
-            }
-            
-            if (secPos.y < 0)
-            {
-                return;
-            }
-            
-            SectorHandle sec = SectorHandle.AllocEmpty(1, Allocator.Persistent);
+        // Each pending entry owns a DETACHED region until its job finishes and the entity takes it.
+        private HashSet<(JobHandle, VoxelRegion)> allSectorsRemain = new();
 
-            var job = new SimpleWorld.FillWorldSectorJob()
+        public override void LoadRegion(int3 regionPos)
+        {
+            if (entity.HasRegion(regionPos))
             {
-                sectorPos = secPos,
-                sector = sec
+                return;
+            }
+
+            if (regionPos.y < 0)
+            {
+                return;
+            }
+
+            VoxelRegion region = VoxelRegion.Create(regionPos, 1);
+
+            var job = new SimpleWorld.FillRegionJob()
+            {
+                region = region
             };
 
-            allSectorsRemain.Add((job.Schedule(), secPos, sec));
-            // entity.SetBlock(sectorPos * 128 + 64 * Vector3Int.one,
-            //     new Block(sectorPos.x % 32, sectorPos.y % 32, sectorPos.z % 32, false));
+            allSectorsRemain.Add((job.Schedule(), region));
+            // entity.SetBlock(regionPos * 128 + 64 * Vector3Int.one,
+            //     new Block(regionPos.x % 32, regionPos.y % 32, regionPos.z % 32, false));
         }
 
         public override void Tick()
@@ -48,7 +48,8 @@ namespace Titania
                 if (tuple.Item1.IsCompleted)
                 {
                     tuple.Item1.Complete();
-                    MarkSectorLoaded(tuple.Item2, tuple.Item3);
+                    VoxelRegion region = tuple.Item2;
+                    MarkRegionLoaded(ref region);
                     allSectorsRemain.Remove(tuple);
                 }
             }
@@ -58,7 +59,9 @@ namespace Titania
         {
             foreach (var tuple in allSectorsRemain)
             {
-                tuple.Item3.Dispose(Allocator.Persistent);
+                // Still detached: the entity never took ownership of these.
+                VoxelRegion region = tuple.Item2;
+                region.Dispose();
             }
         }
         private void OnGUI()
